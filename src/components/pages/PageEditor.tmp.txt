@@ -1,0 +1,13 @@
+      // Clear previous timeout
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current)
+      }
+
+      // Auto-save after 3 seconds of inactivity (HU-011)
+      // OPTIMIZED: Don't set isSaving here to prevent re-renders on every keystroke
+      saveTimeoutRef.current = setTimeout(() => {
+        setIsSaving(true)
+        updateNote(page.id, { content: html })
+        // Keep the saving indicator visible for a moment
+        setTimeout(() => setIsSaving(false), 500)
+      }, 3000)

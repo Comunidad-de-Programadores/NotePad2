@@ -1,0 +1,872 @@
+{
+  "app": {
+    "name": "Bloc de Notas 2",
+    "welcome": "Bienvenido a Bloc de Notas 2"
+  },
+  "tutorial": {
+    "title": "Tutorial Interactivo",
+    "skip": "Saltar tutorial",
+    "next": "Siguiente",
+    "prev": "Anterior",
+    "finish": "Finalizar",
+    "progress": "Paso {{current}} de {{total}}",
+    "restart": "Ver tutorial nuevamente",
+    "restartDescription": "Vuelve a ver el tutorial interactivo desde el principio",
+    "steps": {
+      "welcome": {
+        "title": "¡Bienvenido a Bloc de Notas 2!",
+        "description": "Te guiaremos paso a paso para que aprendas a usar la aplicación. Hemos creado un proyecto de ejemplo para que explores las funcionalidades."
+      },
+      "create-project": {
+        "title": "Crear tu primer proyecto",
+        "description": "Los proyectos te ayudan a organizar tus notas. Ya hemos creado el proyecto 'Bienvenido' para ti. Puedes crear más proyectos haciendo clic en el botón '+ Nuevo Proyecto' en la barra lateral."
+      },
+      "create-page": {
+        "title": "Crear tu primera página",
+        "description": "Las páginas son donde escribes tus notas. Ya hemos creado páginas de ejemplo en tu proyecto. Puedes crear más usando el botón '+ Nueva Página' o presionando Ctrl/Cmd + N."
+      },
+      "add-blocks": {
+        "title": "Agregar bloques con '/'",
+        "description": "Escribe '/' en cualquier parte del editor para abrir el menú de bloques. Desde aquí puedes insertar títulos, listas, código, tablas y más."
+      },
+      "format-text": {
+        "title": "Formatear texto",
+        "description": "Selecciona texto para ver la barra de formato. Puedes aplicar negrita, cursiva, subrayado, colores y más. También puedes usar atajos de teclado como Ctrl+B para negrita."
+      },
+      "create-variable": {
+        "title": "Crear una variable",
+        "description": "Las variables te permiten reutilizar contenido dinámico. Haz clic en el botón de variables en la barra lateral derecha para crear y gestionar tus variables."
+      },
+      "explore-settings": {
+        "title": "Explorar configuración",
+        "description": "Personaliza la aplicación a tu gusto. En Configuración puedes cambiar el tema, idioma, atajos de teclado y mucho más. Usa Ctrl/Cmd + , para abrir la configuración rápidamente."
+      },
+      "finish": {
+        "title": "¡Todo listo! 🎉",
+        "description": "Ya conoces lo básico de Bloc de Notas 2. Explora el proyecto 'Bienvenido' para ver más ejemplos. Puedes volver a ver este tutorial en cualquier momento desde Configuración."
+      }
+    }
+  },
+  "sidebar": {
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "favorites": "Favoritos",
+    "archived": "Archivados",
+    "settings": "Configuración",
+    "newProject": "Nuevo Proyecto",
+    "newNote": "Nueva Nota",
+    "search": "Buscar...",
+    "searchPlaceholder": "Buscar proyectos y páginas...",
+    "noResults": "No se encontraron resultados",
+    "pages": "Páginas",
+    "navigate": "Navegar",
+    "select": "Seleccionar",
+    "collapse": "Contraer",
+    "expand": "Expandir",
+    "close": "Cerrar"
+  },
+  "notes": {
+    "title": "Notas",
+    "new": "Nueva Nota",
+    "edit": "Editar Nota",
+    "delete": "Eliminar Nota",
+    "favorite": "Favorito",
+    "archive": "Archivar",
+    "search": "Buscar notas...",
+    "empty": "No hay notas",
+    "emptyDescription": "Crea tu primera nota para comenzar"
+  },
+  "favorites": {
+    "title": "Favoritos",
+    "empty": {
+      "title": "Sin favoritos aún",
+      "description": "Marca tus páginas favoritas haciendo clic en la estrella para acceder rápidamente a ellas desde aquí."
+    }
+  },
+  "pages": {
+    "title": "Páginas",
+    "newPage": "+ Nueva Página",
+    "untitled": "Sin título",
+    "titlePlaceholder": "Escribe un título...",
+    "titleMaxLength": "El título no puede exceder 200 caracteres",
+    "contentPlaceholder": "Escribe algo o escribe / para comandos",
+    "saved": "Guardado",
+    "saving": "Guardando...",
+    "selectIcon": "Selecciona un icono",
+    "properties": "Propiedades",
+    "showProperties": "Mostrar propiedades",
+    "hideProperties": "Ocultar propiedades",
+    "addProperty": "Agregar propiedad",
+    "customProperty": "Propiedad personalizada",
+    "propertyName": "Nombre de la propiedad",
+    "propertyType": "Tipo",
+    "propertyValue": "Valor",
+    "propertyTypes": {
+      "text": "Texto",
+      "number": "Número",
+      "date": "Fecha",
+      "select": "Selección"
+    },
+    "defaultProperties": {
+      "createdAt": "Fecha de creación",
+      "updatedAt": "Última modificación",
+      "tags": "Etiquetas",
+      "favorite": "Favorito",
+      "relatedLinks": "Enlaces relacionados"
+    },
+    "templates": {
+      "title": "Selecciona una plantilla",
+      "blank": "Página en blanco",
+      "blankDescription": "Comienza desde cero",
+      "tableOfContents": "Tabla de contenidos",
+      "tableOfContentsDescription": "Organiza secciones con índice",
+      "meeting": "Reunión",
+      "meetingDescription": "Notas de reunión con agenda y action items",
+      "dailyJournal": "Diario Personal",
+      "dailyJournalDescription": "Reflexiones diarias, objetivos y gratitud",
+      "projectPlan": "Plan de Proyecto",
+      "projectPlanDescription": "Planificación con objetivos, timeline y recursos",
+      "documentation": "Documentación",
+      "documentationDescription": "Documentación técnica con TOC y referencias",
+      "bugReport": "Reporte de Bug",
+      "bugReportDescription": "Estructura para reportar errores sistemáticamente",
+      "tasks": "Tareas",
+      "tasksDescription": "Lista de tareas pendientes"
+    },
+    "empty": "No hay páginas en este proyecto",
+    "emptyDescription": "Crea tu primera página para comenzar",
+    "createPage": "Crear Página",
+    "editPage": "Editar Página",
+    "deletePage": "Eliminar Página",
+    "revealInExplorer": "Mostrar en explorador",
+    "copyPath": "Copiar ruta del archivo",
+    "deleteConfirmTitle": "¿Eliminar página \"{{title}}\"?",
+    "deleteConfirmDescription": "Esta página y todo su contenido se eliminarán permanentemente.",
+    "deleteConfirmWarning": "Esta acción no se puede deshacer."
+  },
+  "projects": {
+    "title": "Proyectos",
+    "new": "Nuevo Proyecto",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "duplicate": "Duplicar",
+    "archive": "Archivar",
+    "restore": "Restaurar",
+    "openFolder": "Abrir carpeta",
+    "openTerminal": "Abrir en terminal",
+    "copyPath": "Copiar ruta",
+    "storage": "Almacenamiento",
+    "empty": "No hay proyectos",
+    "emptyDescription": "Crea tu primer proyecto para organizar tus notas",
+    "name": "Nombre del proyecto",
+    "namePlaceholder": "Ej: Proyecto Personal",
+    "nameRequired": "El nombre es obligatorio",
+    "nameMaxLength": "El nombre no puede exceder 100 caracteres",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Describe tu proyecto (opcional)",
+    "descriptionMaxLength": "La descripción no puede exceder 500 caracteres",
+    "color": "Color",
+    "icon": "Icono",
+    "selectEmoji": "Selecciona un emoji",
+    "selectColor": "Selecciona un color",
+    "createProject": "Crear Proyecto",
+    "createProjectDescription": "Organiza tus notas en un nuevo proyecto",
+    "editProject": "Editar Proyecto",
+    "editProjectDescription": "Actualiza la información de tu proyecto",
+    "deleteProject": "Eliminar Proyecto",
+    "deleteConfirmTitle": "¿Eliminar proyecto \"{{name}}\"?",
+    "deleteConfirmDescription": "Este proyecto contiene:",
+    "deleteConfirmPages": "{{count}} páginas",
+    "deleteConfirmBlocks": "{{count}} bloques de contenido",
+    "deleteConfirmWarning": "Esta acción no se puede deshacer.",
+    "deleteConfirmEmpty": "Este proyecto está vacío. ¿Deseas eliminarlo?",
+    "maxProjectsReached": "Has alcanzado el límite máximo de 50 proyectos",
+    "projectCreated": "Proyecto creado exitosamente"
+  },
+  "editor": {
+    "placeholder": "Escribe algo...",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "strike": "Tachado",
+    "strikethrough": "Tachado",
+    "code": "Código",
+    "heading1": "Título 1",
+    "heading2": "Título 2",
+    "heading3": "Título 3",
+    "bulletList": "Lista con viñetas",
+    "orderedList": "Lista numerada",
+    "taskList": "Lista de tareas",
+    "blockquote": "Cita",
+    "codeBlock": "Bloque de código",
+    "link": "Enlace",
+    "image": "Imagen",
+    "color": "Color",
+    "textColor": "Color de Texto",
+    "backgroundColor": "Color de Fondo",
+    "clearFormatting": "Limpiar formato",
+    "comment": "Comentario",
+    "createLink": "Crear Enlace",
+    "editLink": "Editar Enlace",
+    "removeLink": "Eliminar Enlace",
+    "linkText": "Texto",
+    "linkTextPlaceholder": "Texto del enlace",
+    "linkUrl": "URL",
+    "linkUrlRequired": "La URL es obligatoria",
+    "linkUrlInvalid": "Por favor ingresa una URL válida",
+    "openInNewTab": "Abrir en nueva pestaña",
+    "linkTypes": "Tipos de enlaces soportados",
+    "linkTypeExternal": "Externo",
+    "linkTypeAnchor": "Ancla",
+    "linkTypeEmail": "Correo",
+    "comments": "Comentarios",
+    "noComments": "No hay comentarios",
+    "selectTextToComment": "Selecciona texto para agregar un comentario",
+    "resolvedComments": "Comentarios resueltos",
+    "resolve": "Resolver",
+    "unresolve": "No resuelto",
+    "edited": "editado"
+  },
+  "settings": {
+    "title": "Configuración",
+    "description": "Personaliza tu experiencia con Bloc de Notas 2",
+    "tabs": {
+      "appearance": "Apariencia",
+      "language": "Idioma y Región",
+      "shortcuts": "Atajos de Teclado",
+      "assets": "Gestión de Assets",
+      "data": "Datos y Almacenamiento",
+      "about": "Acerca de",
+      "help": "Ayuda y Documentación",
+      "feedback": "Reportar Problema"
+    },
+    "appearance": {
+      "title": "Apariencia",
+      "description": "Personaliza la apariencia de la aplicación",
+      "theme": "Tema",
+      "themes": {
+        "light": "Claro",
+        "dark": "Oscuro",
+        "system": "Sistema"
+      },
+      "accentColor": "Color de acento",
+      "editorFont": "Fuente del editor",
+      "fontSize": "Tamaño de fuente",
+      "pageWidth": "Ancho de página",
+      "pageWidths": {
+        "normal": "Normal",
+        "wide": "Ancho",
+        "full": "Completo"
+      },
+      "lineHeight": "Interlineado",
+      "lineHeights": {
+        "compact": "Compacto",
+        "normal": "Normal",
+        "relaxed": "Relajado"
+      },
+      "showLineNumbers": "Mostrar números de línea",
+      "showLineNumbersDesc": "Muestra números de línea en bloques de código",
+      "resetToDefaults": "Restaurar valores predeterminados"
+    },
+    "language": {
+      "title": "Idioma y Región",
+      "description": "Configura el idioma y formatos regionales",
+      "selectLanguage": "Seleccionar idioma",
+      "current": "es",
+      "region": "Región",
+      "regionDescription": "Determina el formato de fechas, números y moneda",
+      "formatPreview": "Vista previa de formatos",
+      "dateFormat": "Formato de fecha",
+      "timeFormat": "Formato de hora",
+      "numberFormat": "Formato de número"
+    },
+    "shortcuts": {
+      "title": "Atajos de Teclado",
+      "description": "Visualiza y personaliza los atajos de teclado",
+      "searchPlaceholder": "Buscar atajos...",
+      "exportCheatsheet": "Exportar referencia",
+      "categories": {
+        "all": "Todos",
+        "navigation": "Navegación",
+        "editing": "Edición",
+        "formatting": "Formato",
+        "blocks": "Bloques",
+        "variables": "Variables"
+      },
+      "table": {
+        "action": "Acción",
+        "shortcut": "Atajo",
+        "description": "Descripción",
+        "customizable": "Personalizable"
+      },
+      "yes": "Sí",
+      "no": "No",
+      "noResults": "No se encontraron atajos",
+      "info": {
+        "title": "Información sobre atajos personalizables",
+        "description": "En esta versión, los atajos personalizables son de solo lectura. La personalización estará disponible en una futura actualización."
+      },
+      "resetToDefaults": "Restaurar valores predeterminados"
+    },
+    "assets": {
+      "compression": "Compresión de Imágenes",
+      "autoCompress": "Comprimir imágenes automáticamente",
+      "autoCompressDesc": "Comprime las imágenes al importarlas para ahorrar espacio",
+      "quality": "Calidad de compresión",
+      "lowerQuality": "Menor calidad",
+      "higherQuality": "Mayor calidad",
+      "resizeLarge": "Redimensionar imágenes grandes",
+      "resizeLargeDesc": "Reduce el tamaño de imágenes mayores a 2000px",
+      "cleanup": "Limpieza de Assets",
+      "scanUnused": "Escanear archivos no usados",
+      "scanning": "Escaneando...",
+      "all": "Todos",
+      "used": "Usados",
+      "unused": "No usados",
+      "noAssets": "No hay assets para mostrar",
+      "selectProjectFirst": "Selecciona un proyecto primero",
+      "noFilteredAssets": "No hay assets con este filtro",
+      "selectAll": "Seleccionar todos",
+      "selectedCount": "{{count}} seleccionados",
+      "archive": "Archivar",
+      "delete": "Eliminar",
+      "deleteConfirm": "¿Estás seguro de eliminar {{count}} archivo(s)?",
+      "deleteError": "Error al eliminar archivos",
+      "archiveError": "Error al archivar archivos",
+      "scanError": "Error al escanear assets",
+      "noProjectSelected": "Selecciona un proyecto primero",
+      "usedInPages": "Usado en {{count}} página(s)",
+      "notUsed": "No usado",
+      "orphaned": "Huérfano"
+    },
+    "data": {
+      "title": "Datos y Almacenamiento",
+      "description": "Gestiona tus datos, backups y exportaciones",
+      "stats": {
+        "projects": "Proyectos",
+        "pages": "Páginas",
+        "blocks": "Bloques",
+        "images": "Imágenes",
+        "videos": "Videos",
+        "variables": "Variables",
+        "storage": "Espacio usado"
+      },
+      "location": {
+        "title": "Ubicación de datos"
+      },
+      "backup": {
+        "title": "Copias de seguridad",
+        "automatic": "Backups automáticos",
+        "automaticDesc": "Crea copias de seguridad automáticamente",
+        "frequency": {
+          "daily": "Diario",
+          "weekly": "Semanal",
+          "monthly": "Mensual"
+        },
+        "backupNow": "Crear backup ahora",
+        "restore": "Restaurar backup",
+        "lastBackup": "Último backup"
+      },
+      "export": {
+        "title": "Exportar datos",
+        "description": "Exporta todos tus datos en diferentes formatos",
+        "formats": {
+          "json": "JSON",
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF"
+        }
+      },
+      "danger": {
+        "title": "Zona de peligro",
+        "warning": "Esta acción eliminará permanentemente todos tus datos. Esta acción no se puede deshacer.",
+        "deleteAll": "Eliminar todos los datos",
+        "confirmDelete": "Haz clic de nuevo para confirmar",
+        "clickAgain": "Haz clic en el botón de nuevo para confirmar la eliminación"
+      },
+      "restoreSuccess": "Backup restaurado exitosamente",
+      "restoreError": "Error al restaurar el backup. Por favor verifica el archivo.",
+      "pdfExportNotImplemented": "La exportación a PDF estará disponible en una futura actualización"
+    },
+    "about": {
+      "version": "Versión",
+      "buildDate": "Fecha de compilación",
+      "author": "Autor",
+      "license": "Licencia",
+      "viewOnGithub": "Ver en GitHub",
+      "reportIssue": "Reportar un problema",
+      "builtWith": "Construido con",
+      "features": "Características",
+      "support": {
+        "title": "¿Te gusta Bloc de Notas 2?",
+        "description": "Apoya el desarrollo de esta aplicación con una donación",
+        "buyMeCoffee": "Invítame un café"
+      },
+      "madeWith": "Hecho con",
+      "by": "por",
+      "allRightsReserved": "Todos los derechos reservados"
+    },
+    "help": {
+      "title": "Ayuda y Documentación",
+      "description": "Aprende a usar todas las características de Bloc de Notas 2",
+      "searchPlaceholder": "Buscar artículos de ayuda...",
+      "articles": "artículos",
+      "noResults": "No se encontraron resultados",
+      "tryDifferentSearch": "Intenta con diferentes palabras clave o navega las secciones abajo",
+      "sections": {
+        "getting-started": "Primeros Pasos",
+        "features": "Características y Capacidades",
+        "shortcuts": "Atajos de Teclado",
+        "tips": "Tips y Trucos",
+        "faq": "Preguntas Frecuentes",
+        "troubleshooting": "Solución de Problemas"
+      },
+      "quickLinks": {
+        "title": "Acceso Rápido",
+        "shortcuts": "Ver Todos los Atajos",
+        "shortcutsDesc": "Referencia completa de atajos de teclado",
+        "whatsNew": "Novedades",
+        "whatsNewDesc": "Ver las últimas actualizaciones y changelog"
+      },
+      "resources": {
+        "title": "Recursos Externos",
+        "github": "Repositorio de GitHub",
+        "reportIssue": "Reportar un Problema",
+        "documentation": "Documentación en Línea"
+      },
+      "gettingStarted": {
+        "welcome": {
+          "title": "Bienvenido a Bloc de Notas 2",
+          "content": "Bloc de Notas 2 es una potente aplicación de notas inspirada en Notion. Combina edición de texto enriquecido, organización de proyectos y variables dinámicas para ayudarte a trabajar eficientemente. Comienza creando un proyecto o explorando el tutorial interactivo."
+        },
+        "firstNote": {
+          "title": "Creando tu Primera Nota",
+          "content": "Crea una nueva página presionando Ctrl/Cmd + N o haciendo clic en el botón '+ Nueva Página' en la barra lateral. Dale un título y comienza a escribir. Tus cambios se guardan automáticamente mientras trabajas."
+        },
+        "organize": {
+          "title": "Organizando con Proyectos",
+          "content": "Los proyectos te ayudan a organizar páginas relacionadas juntas. Crea proyectos desde la barra lateral, personalízalos con colores e iconos, y gestiona tus páginas dentro de cada proyecto. Puedes tener hasta 50 proyectos."
+        },
+        "templates": {
+          "title": "Usando Plantillas",
+          "content": "Ahorra tiempo con plantillas predefinidas. Al crear una nueva página, elige entre plantillas como Notas de Reunión, Diario Personal, Plan de Proyecto o Reporte de Bug. Cada plantilla proporciona un punto de partida estructurado."
+        }
+      },
+      "features": {
+        "blocks": {
+          "title": "Trabajando con Bloques",
+          "content": "Escribe '/' en cualquier parte del editor para abrir el menú de bloques. Inserta títulos, listas, bloques de código, tablas, citas y más. Los bloques son los elementos fundamentales de tu contenido y pueden reorganizarse fácilmente."
+        },
+        "variables": {
+          "title": "Variables Dinámicas",
+          "content": "Las variables te permiten reutilizar contenido dinámico en tus páginas. Crea variables para fechas, nombres, información de proyectos o cualquier texto que uses frecuentemente. Accede al panel de variables desde la barra lateral derecha o presiona Ctrl/Cmd + Shift + V."
+        },
+        "formatting": {
+          "title": "Formato de Texto",
+          "content": "Selecciona cualquier texto para ver la barra de formato. Aplica negrita, cursiva, subrayado, tachado, formato de código y colores. Usa atajos de teclado para formatear más rápido: Ctrl/Cmd + B para negrita, Ctrl/Cmd + I para cursiva."
+        },
+        "comments": {
+          "title": "Comentarios y Colaboración",
+          "content": "Agrega comentarios al texto seleccionado para dejar notas, retroalimentación o colaborar con otros. Selecciona texto y haz clic en el botón de comentario. Marca los comentarios como resueltos cuando sean atendidos."
+        },
+        "search": {
+          "title": "Buscar y Reemplazar",
+          "content": "Usa Ctrl/Cmd + F para buscar dentro de la página actual. El panel de búsqueda soporta búsqueda sensible a mayúsculas, coincidencia de palabras completas y expresiones regulares. También puedes reemplazar texto individualmente o todo a la vez."
+        },
+        "export": {
+          "title": "Exportar e Importar",
+          "content": "Exporta tus páginas a formatos Markdown, HTML, PDF, Word o JSON. Importa contenido desde archivos externos para migrar rápidamente tus notas existentes. Encuentra las opciones de exportación en el menú de la página."
+        }
+      },
+      "shortcuts": {
+        "overview": {
+          "title": "Resumen de Atajos de Teclado",
+          "content": "Bloc de Notas 2 incluye numerosos atajos de teclado para aumentar tu productividad. Ve la lista completa en la pestaña de Atajos de Teclado. Los atajos comunes incluyen Ctrl/Cmd + K para la paleta de comandos, Ctrl/Cmd + N para nueva página, y F1 para ayuda."
+        },
+        "navigation": {
+          "title": "Atajos de Navegación",
+          "content": "Navega rápidamente: Ctrl/Cmd + K abre la paleta de comandos, Ctrl/Cmd + P busca páginas, Ctrl/Cmd + , abre configuración, y F1 abre ayuda. Usa las flechas para navegar la barra lateral y Enter para seleccionar."
+        },
+        "editing": {
+          "title": "Atajos de Edición",
+          "content": "Formatea texto más rápido: Ctrl/Cmd + B para negrita, Ctrl/Cmd + I para cursiva, Ctrl/Cmd + U para subrayado, Ctrl/Cmd + Shift + X para tachado. Usa Ctrl/Cmd + F para buscar y Ctrl/Cmd + H para buscar y reemplazar."
+        }
+      },
+      "tips": {
+        "productivity": {
+          "title": "Tips de Productividad",
+          "content": "Domina estos tips: Usa la paleta de comandos (Ctrl/Cmd + K) para acceder rápidamente a cualquier función. Crea plantillas para tipos de notas recurrentes. Usa variables para información que cambia frecuentemente. Activa el modo enfoque (Ctrl/Cmd + Shift + F) para escritura sin distracciones."
+        },
+        "markdown": {
+          "title": "Atajos de Markdown",
+          "content": "Usa sintaxis Markdown mientras escribes: Escribe # seguido de espacio para un título, - o * para listas con viñetas, 1. para listas numeradas, [] para listas de tareas, > para citas, y ``` para bloques de código. El editor los formateará automáticamente."
+        },
+        "organization": {
+          "title": "Mejores Prácticas de Organización",
+          "content": "Mantén tu espacio de trabajo organizado: Crea proyectos por categoría o propósito. Usa títulos descriptivos para las páginas. Agrega propiedades a las páginas para mejor contexto. Archiva proyectos completados. Usa la función de favoritos para páginas de acceso frecuente."
+        }
+      },
+      "faq": {
+        "offline": {
+          "title": "¿Bloc de Notas 2 funciona sin internet?",
+          "content": "¡Sí! Bloc de Notas 2 es una aplicación de escritorio que funciona completamente sin conexión. Todos tus datos se almacenan localmente en tu computadora. No necesitas conexión a internet para usar ninguna función."
+        },
+        "sync": {
+          "title": "¿Cómo se guardan mis datos?",
+          "content": "Tus datos se guardan automáticamente en tu almacenamiento local mientras escribes. No se requiere guardado manual. También puedes crear copias de seguridad manuales desde la configuración de Datos y Almacenamiento. Exporta tus datos regularmente para mayor seguridad."
+        },
+        "mobile": {
+          "title": "¿Hay una versión móvil?",
+          "content": "Bloc de Notas 2 está optimizado para navegadores móviles con un diseño responsivo. Aunque es principalmente una aplicación de escritorio, puedes acceder desde tablets y smartphones a través de tu navegador con soporte completo de PWA."
+        },
+        "import": {
+          "title": "¿Puedo importar notas de otras aplicaciones?",
+          "content": "¡Sí! Puedes importar contenido desde archivos Markdown, HTML, texto plano, documentos de Word y exportaciones JSON. Ve a la función de Importar en el menú de la página para migrar tus notas existentes desde otras aplicaciones."
+        }
+      },
+      "troubleshooting": {
+        "notSaving": {
+          "title": "Mis cambios no se guardan",
+          "content": "Si tus cambios no se guardan, verifica: 1) Asegúrate de tener espacio de almacenamiento suficiente. 2) Revisa la consola del navegador por errores. 3) Intenta refrescar la página. 4) Limpia el caché del navegador y reinicia. 5) Restaura desde una copia de seguridad reciente si es necesario."
+        },
+        "slow": {
+          "title": "La aplicación está lenta",
+          "content": "Para mejorar el rendimiento: 1) Cierra proyectos y páginas no utilizados. 2) Limita el número de imágenes grandes. 3) Archiva proyectos antiguos. 4) Limpia el caché del navegador. 5) Verifica actualizaciones del navegador. Las páginas grandes con muchos bloques pueden cargar más lento."
+        },
+        "reset": {
+          "title": "¿Cómo reseteo a los valores predeterminados?",
+          "content": "Para resetear la configuración: Ve a Configuración > Apariencia y haz clic en 'Restaurar valores predeterminados'. Para un reseteo completo incluyendo todos los datos, usa la opción 'Eliminar todos los datos' en Configuración > Datos y Almacenamiento (¡Advertencia: Esto no se puede deshacer, haz backup primero!)."
+        }
+      }
+    },
+    "feedback": {
+      "title": "Reportar Problema o Sugerencia",
+      "description": {
+        "main": "Ayúdanos a mejorar Bloc de Notas 2 reportando bugs, sugiriendo nuevas características o haciendo preguntas"
+      },
+      "issueType": "Tipo de reporte",
+      "types": {
+        "bug": "Bug / Error",
+        "bugDescription": "Reportar un error o comportamiento inesperado",
+        "feature": "Nueva Característica",
+        "featureDescription": "Sugerir una nueva funcionalidad",
+        "question": "Pregunta / Ayuda",
+        "questionDescription": "Hacer una pregunta o solicitar ayuda"
+      },
+      "titleLabel": "Título",
+      "titlePlaceholder": "Describe el problema o sugerencia en pocas palabras",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Describe detalladamente el problema, tu sugerencia o pregunta...",
+      "stepsToReproduce": "Pasos para reproducir",
+      "stepsPlaceholder": "1. Ve a...\n2. Haz clic en...\n3. Observa que...",
+      "screenshots": "Capturas de pantalla",
+      "optional": "(opcional)",
+      "dragDrop": "Arrastra imágenes aquí o haz clic para seleccionar",
+      "dropHere": "Suelta las imágenes aquí",
+      "imageFormats": "PNG, JPG, GIF, WebP",
+      "maxFiles": "máximo {{count}} archivos",
+      "systemInfo": "Información del sistema",
+      "autoIncluded": "se incluirá automáticamente",
+      "systemInfo.version": "Versión",
+      "systemInfo.platform": "Plataforma",
+      "systemInfo.browser": "Navegador",
+      "systemInfo.language": "Idioma",
+      "systemInfo.screen": "Resolución",
+      "systemInfo.timestamp": "Fecha y hora",
+      "submitViaGitHub": "Reportar en GitHub",
+      "submitViaEmail": "Enviar por Email",
+      "submitNote": "Al hacer clic en GitHub, se abrirá una nueva pestaña con el formulario prellenado",
+      "checkExisting": {
+        "title": "Revisa los reportes existentes",
+        "message": "Antes de reportar, verifica si tu problema ya fue reportado para evitar duplicados",
+        "link": "Ver reportes existentes"
+      },
+      "success": {
+        "title": "¡Gracias por tu reporte!",
+        "message": "Tu reporte ha sido abierto en GitHub. Apreciamos tu contribución para mejorar Bloc de Notas 2"
+      },
+      "errors": {
+        "titleRequired": "El título es obligatorio",
+        "titleTooLong": "El título no puede exceder 100 caracteres",
+        "descriptionRequired": "La descripción es obligatoria",
+        "descriptionTooLong": "La descripción no puede exceder 2000 caracteres",
+        "stepsRequired": "Los pasos para reproducir son obligatorios para reportes de bugs"
+      },
+      "screenshotsNote": "Por favor adjunta las capturas de pantalla después de crear el issue en GitHub"
+    }
+  },
+  "changelog": {
+    "title": "Novedades",
+    "showAll": "Mostrar todas las versiones",
+    "versions": "versiones",
+    "sections": {
+      "added": "Nuevas Características",
+      "improved": "Mejoras",
+      "fixed": "Correcciones de Errores",
+      "changed": "Cambios",
+      "removed": "Eliminado"
+    },
+    "v0_1_0": {
+      "added": {
+        "onboarding": "Tutorial interactivo de bienvenida para nuevos usuarios",
+        "helpDocumentation": "Documentación de ayuda completa con búsqueda",
+        "richTextEditor": "Editor de texto enriquecido con integración de TipTap",
+        "projectManagement": "Sistema de organización de proyectos y páginas",
+        "variablesSystem": "Sistema de variables dinámicas para contenido reutilizable",
+        "searchReplace": "Funcionalidad avanzada de búsqueda y reemplazo",
+        "commandPalette": "Paleta de comandos (Ctrl/Cmd + K)",
+        "exportImport": "Exportación a Markdown, HTML, PDF, Word y JSON",
+        "templates": "Plantillas predefinidas (Reunión, Diario Personal, Plan de Proyecto, etc.)",
+        "darkMode": "Modo oscuro con detección del tema del sistema",
+        "i18n": "Soporte de internacionalización (Español e Inglés)",
+        "pwaSupport": "Soporte de Progressive Web App (PWA) para móviles",
+        "comments": "Sistema de comentarios para colaboración"
+      },
+      "improved": {
+        "responsiveDesign": "Diseño totalmente responsivo para móvil y tablet",
+        "keyboardShortcuts": "Atajos de teclado extensivos para productividad",
+        "accessibility": "Accesibilidad mejorada con etiquetas ARIA"
+      }
+    }
+  },
+  "search": {
+    "find": "Buscar",
+    "replace": "Reemplazar",
+    "searchPlaceholder": "Buscar en página...",
+    "replacePlaceholder": "Reemplazar con...",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "of": "de",
+    "noResults": "Sin resultados",
+    "caseSensitive": "Distinguir mayúsculas",
+    "wholeWord": "Palabra completa",
+    "regex": "Regex",
+    "replaceAll": "Reemplazar todo",
+    "skip": "Saltar",
+    "showReplace": "Mostrar reemplazar",
+    "hideReplace": "Ocultar reemplazar",
+    "confirmReplaceAll": "Confirmar reemplazar todo",
+    "confirmReplaceAllMessage": "¿Reemplazar {{count}} coincidencias?",
+    "commandPalette": "Paleta de comandos",
+    "commandPlaceholder": "Buscar en todo...",
+    "pages": "PÁGINAS",
+    "commands": "COMANDOS",
+    "createNewPage": "Crear página nueva",
+    "toggleDarkMode": "Alternar modo oscuro"
+  },
+  "export": {
+    "title": "Exportar Documento",
+    "subtitle": "Exportar a diferentes formatos",
+    "selectFormat": "Formato de Exportación",
+    "options": "Opciones de Exportación",
+    "includeSubPages": "Incluir sub-páginas",
+    "includeToc": "Incluir tabla de contenidos",
+    "imageHandling": "Manejo de imágenes",
+    "openAfter": "Abrir después de exportar",
+    "openAfterDesc": "Abre el archivo en una nueva pestaña",
+    "template": "Plantilla de formato",
+    "exporting": "Exportando...",
+    "complete": "Exportación completada!",
+    "error": "Error durante la exportación",
+    "formats": {
+      "markdown": "Markdown",
+      "markdownDesc": "Formato de texto plano con sintaxis Markdown (.md)",
+      "html": "HTML",
+      "htmlDesc": "Archivo HTML auto-contenido (.html)",
+      "pdf": "PDF",
+      "pdfDesc": "Documento PDF con formato profesional (.pdf)",
+      "docx": "Microsoft Word",
+      "docxDesc": "Documento de Word con estilos (.docx)",
+      "json": "JSON",
+      "jsonDesc": "Estructura completa para re-importación (.json)"
+    },
+    "imageOptions": {
+      "link": "Enlaces (mantener URLs)",
+      "embed": "Embebidas en Markdown",
+      "base64": "Base64 (embebidas)"
+    },
+    "templates": {
+      "default": "Por defecto",
+      "professional": "Profesional",
+      "minimal": "Minimalista"
+    },
+    "progress": {
+      "preparing": "Preparando exportación...",
+      "converting": "Convirtiendo contenido...",
+      "generating": "Generando archivo...",
+      "addingSubPages": "Añadiendo sub-páginas..."
+    }
+  },
+  "import": {
+    "title": "Importar Contenido",
+    "subtitle": "Importar documentos desde varios formatos",
+    "selectFormat": "Formato de Archivo",
+    "selectFile": "Seleccionar Archivo",
+    "dropZone": "Arrastra un archivo o haz clic para seleccionar",
+    "dropZoneActive": "Suelta el archivo aquí",
+    "fileSelected": "Archivo seleccionado",
+    "supportedFormats": "Formatos soportados",
+    "options": "Opciones de Importación",
+    "targetAction": "Acción destino",
+    "preserveFormatting": "Preservar formato original",
+    "preserveFormattingDesc": "Mantener estilos y formatos del documento original",
+    "cleanHtml": "Limpiar HTML",
+    "cleanHtmlDesc": "Remover estilos externos y scripts",
+    "preview": "Vista Previa",
+    "previewDesc": "Revisa el contenido antes de importar",
+    "importing": "Importando...",
+    "generating": "Generando...",
+    "complete": "Importación completada!",
+    "error": "Error durante la importación",
+    "validation": {
+      "fileTooLarge": "El archivo excede el límite de 50MB",
+      "invalidExtension": "Extensión de archivo inválida",
+      "invalidStructure": "Estructura JSON inválida",
+      "missingFields": "Faltan campos requeridos"
+    },
+    "formats": {
+      "markdown": "Markdown",
+      "markdownDesc": "Archivos Markdown (.md)",
+      "html": "HTML",
+      "htmlDesc": "Archivos HTML (.html)",
+      "docx": "Microsoft Word",
+      "docxDesc": "Documentos de Word (.docx)",
+      "txt": "Texto Plano",
+      "txtDesc": "Archivos de texto (.txt)",
+      "json": "JSON",
+      "jsonDesc": "Exportación JSON de BlocNotas (.json)"
+    },
+    "targetActions": {
+      "newPage": "Crear nueva página",
+      "appendToCurrent": "Agregar a página actual"
+    },
+    "result": {
+      "success": "Página importada exitosamente",
+      "error": "Error al importar el archivo",
+      "warnings": "Advertencias durante la importación"
+    }
+  },
+  "donation": {
+    "title": "Apoya Bloc de Notas 2",
+    "description": "Esta aplicación es completamente gratuita y sin anuncios. Si te resulta útil, considera hacer una donación para apoyar su desarrollo continuo.",
+    "amounts": {
+      "coffee": "Un café",
+      "pizza": "Una pizza",
+      "generous": "Apoyo generoso"
+    },
+    "customAmount": "Monto personalizado",
+    "enterAmount": "Ingresa un monto",
+    "paymentMethods": "Métodos de pago",
+    "showCrypto": "Mostrar",
+    "hideCrypto": "Ocultar",
+    "cryptoOptions": "Opciones de Crypto",
+    "scanQR": "Escanea el código QR o copia la dirección:",
+    "neverShowAgain": "No volver a mostrar este mensaje",
+    "maybeLater": "Tal vez después",
+    "thanks": "Gracias por usar Bloc de Notas 2"
+  },
+  "workspace": {
+    "title": "Espacio de trabajo",
+    "welcome": "¡Bienvenido a Bloc de Notas 2!",
+    "setupTitle": "Configuración del espacio de trabajo",
+    "chooseLocation": "Elige dónde guardar tus archivos",
+    "wizard": {
+      "step": "Paso",
+      "welcome": {
+        "title": "¡Bienvenido a Bloc de Notas 2!",
+        "description": "Configuremos tu espacio de trabajo"
+      },
+      "location": {
+        "title": "Ubicación del Workspace",
+        "description": "Elige dónde guardar tus archivos"
+      },
+      "confirmation": {
+        "title": "Confirmación",
+        "description": "Verifica tu configuración"
+      }
+    },
+    "recommended": "Ubicación recomendada",
+    "custom": "Ubicación personalizada",
+    "selectFolder": "Seleccionar carpeta",
+    "changeFolder": "Cambiar carpeta",
+    "creating": "Creando workspace..."
+  },
+  "git": {
+    "title": "Git",
+    "notInitialized": "Este proyecto no tiene Git inicializado",
+    "initialize": "Inicializa Git para comenzar a usar control de versiones",
+    "tabs": {
+      "changes": "Cambios",
+      "history": "Historial",
+      "branches": "Ramas",
+      "remote": "Remoto"
+    },
+    "status": {
+      "modified": "modificado",
+      "staged": "preparado",
+      "conflicts": "conflictos",
+      "ahead": "adelante",
+      "behind": "atrás"
+    },
+    "commit": {
+      "success": "Commit exitoso",
+      "title": "Commit",
+      "message": "Mensaje de commit"
+    },
+    "stash": {
+      "applied": "Stash aplicado",
+      "appliedAndRemoved": "Stash aplicado y eliminado",
+      "deleted": "Stash eliminado",
+      "created": "Stash creado",
+      "error": "No se pudo aplicar el stash",
+      "enterMessage": "Por favor ingresa un mensaje para el stash"
+    },
+    "changes": {
+      "discarded": "Cambios descartados"
+    },
+    "conflicts": {
+      "resolved": "Conflicto resuelto",
+      "aborted": "Merge abortado"
+    },
+    "remote": {
+      "fetchComplete": "Fetch completado"
+    },
+    "error": "Error",
+    "unknownError": "Error desconocido"
+  },
+  "pwa": {
+    "installTitle": "Instalar Bloc de Notas 2",
+    "installDescription": "Instala la aplicación para una mejor experiencia",
+    "install": "Instalar",
+    "later": "Ahora no"
+  },
+  "editor": {
+    "placeholders": {
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "emptyPage": "Escribe algo o escribe '/' para comandos...",
+      "paragraph": "Escribe '/' para comandos",
+      "code": "Escribe tu código...",
+      "todo": "Tarea pendiente"
+    }
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "yes": "Sí",
+    "no": "No",
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "untitled": "Sin título",
+    "characters": "caracteres",
+    "clear": "Limpiar",
+    "pathCopied": "Ruta copiada al portapapeles"
+  }
+}

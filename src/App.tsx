@@ -1,0 +1,55 @@
+import { useEffect } from 'react'
+import { ThemeProvider } from '@/contexts/ThemeProvider'
+import { ToastProvider } from '@/contexts/ToastProvider'
+import { WorkspaceProvider } from '@/contexts/WorkspaceProvider'
+import { ErrorBoundaryWrapper } from '@/components/ui/error-boundary'
+import { MainLayout } from '@/components/layout/MainLayout'
+import { CreateProjectModal } from '@/components/projects/CreateProjectModal'
+import { CreatePageModal } from '@/components/pages/CreatePageModal'
+import { useAppStore } from '@/store/useAppStore'
+import { useNotesStore } from '@/store/useNotesStore'
+import { Home } from './pages/Home'
+
+function App() {
+  console.log('[App] Rendering...');
+  const { setShowCreateProjectModal, setShowCreatePageModal } = useAppStore()
+  const { selectedProjectId } = useNotesStore()
+
+  // Global keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ctrl/Cmd + Shift + N to create new project
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'N') {
+        e.preventDefault()
+        setShowCreateProjectModal(true)
+      }
+
+      // Ctrl/Cmd + N to create new page (when a project is selected)
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key === 'n' && selectedProjectId) {
+        e.preventDefault()
+        setShowCreatePageModal(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [setShowCreateProjectModal, setShowCreatePageModal, selectedProjectId])
+
+  return (
+    <ErrorBoundaryWrapper>
+      <ThemeProvider>
+        <ToastProvider position="top-right">
+          <WorkspaceProvider>
+            <MainLayout>
+              <Home />
+            </MainLayout>
+            <CreateProjectModal />
+            <CreatePageModal />
+          </WorkspaceProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </ErrorBoundaryWrapper>
+  )
+}
+
+export default App

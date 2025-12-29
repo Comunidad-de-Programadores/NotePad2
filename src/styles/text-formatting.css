@@ -1,0 +1,296 @@
+/**
+ * Text Formatting Styles (HU-022, HU-023)
+ * Colors for text and background highlighting
+ */
+
+/* Text Colors - Light Mode */
+.text-color-default {
+  color: inherit;
+}
+
+.text-color-gray {
+  color: #6b6b6b;
+}
+
+.text-color-brown {
+  color: #9f6b53;
+}
+
+.text-color-orange {
+  color: #d9730d;
+}
+
+.text-color-yellow {
+  color: #cb912f;
+}
+
+.text-color-green {
+  color: #448361;
+}
+
+.text-color-blue {
+  color: #337ea9;
+}
+
+.text-color-purple {
+  color: #9065b0;
+}
+
+.text-color-pink {
+  color: #c14c8a;
+}
+
+.text-color-red {
+  color: #d44c47;
+}
+
+/* Text Colors - Dark Mode */
+.dark .text-color-gray {
+  color: #9b9b9b;
+}
+
+.dark .text-color-brown {
+  color: #c9a386;
+}
+
+.dark .text-color-orange {
+  color: #ffa344;
+}
+
+.dark .text-color-yellow {
+  color: #ffd666;
+}
+
+.dark .text-color-green {
+  color: #6fbfa8;
+}
+
+.dark .text-color-blue {
+  color: #67b5e8;
+}
+
+.dark .text-color-purple {
+  color: #b896d6;
+}
+
+.dark .text-color-pink {
+  color: #e985bc;
+}
+
+.dark .text-color-red {
+  color: #ff7c78;
+}
+
+/* Background Colors - Light Mode */
+.bg-color-default {
+  background-color: transparent;
+}
+
+.bg-color-gray {
+  background-color: rgba(107, 107, 107, 0.1);
+}
+
+.bg-color-brown {
+  background-color: rgba(159, 107, 83, 0.1);
+}
+
+.bg-color-orange {
+  background-color: rgba(217, 115, 13, 0.1);
+}
+
+.bg-color-yellow {
+  background-color: rgba(203, 145, 47, 0.1);
+}
+
+.bg-color-green {
+  background-color: rgba(68, 131, 97, 0.1);
+}
+
+.bg-color-blue {
+  background-color: rgba(51, 126, 169, 0.1);
+}
+
+.bg-color-purple {
+  background-color: rgba(144, 101, 176, 0.1);
+}
+
+.bg-color-pink {
+  background-color: rgba(193, 76, 138, 0.1);
+}
+
+.bg-color-red {
+  background-color: rgba(212, 76, 71, 0.1);
+}
+
+/* Background Colors - Dark Mode */
+.dark .bg-color-gray {
+  background-color: rgba(155, 155, 155, 0.1);
+}
+
+.dark .bg-color-brown {
+  background-color: rgba(201, 163, 134, 0.1);
+}
+
+.dark .bg-color-orange {
+  background-color: rgba(255, 163, 68, 0.1);
+}
+
+.dark .bg-color-yellow {
+  background-color: rgba(255, 214, 102, 0.1);
+}
+
+.dark .bg-color-green {
+  background-color: rgba(111, 191, 168, 0.1);
+}
+
+.dark .bg-color-blue {
+  background-color: rgba(103, 181, 232, 0.1);
+}
+
+.dark .bg-color-purple {
+  background-color: rgba(184, 150, 214, 0.1);
+}
+
+.dark .bg-color-pink {
+  background-color: rgba(233, 133, 188, 0.1);
+}
+
+.dark .bg-color-red {
+  background-color: rgba(255, 124, 120, 0.1);
+}
+
+/* Inline Code Styling (HU-022) */
+code {
+  background-color: rgba(var(--color-accent-rgb), 0.1);
+  border-radius: 3px;
+  padding: 0.2em 0.4em;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 0.85em;
+}
+
+/* Link Styling (HU-024) */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:visited {
+  opacity: 0.7;
+}
+
+/* Mark (Highlight) Styling */
+mark {
+  border-radius: 2px;
+  padding: 0.1em 0.2em;
+}
+
+/* Format Combinations */
+strong {
+  font-weight: 600;
+}
+
+em {
+  font-style: italic;
+}
+
+u {
+  text-decoration: underline;
+}
+
+s,
+del {
+  text-decoration: line-through;
+}
+
+/* Search Results Highlighting (HU-025) */
+.search-result {
+  background-color: rgba(255, 235, 59, 0.3); /* Yellow tint for other results */
+  border-radius: 2px;
+  padding: 0.1em 0;
+  transition: background-color 0.2s;
+}
+
+.search-result-active {
+  background-color: rgba(255, 193, 7, 0.6); /* Bright yellow for current result */
+  border-radius: 2px;
+  padding: 0.1em 0;
+  box-shadow: 0 0 0 1px rgba(255, 193, 7, 0.8);
+  animation: search-pulse 0.3s ease-in-out;
+}
+
+@keyframes search-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(255, 193, 7, 0.8);
+  }
+}
+
+/* Dark mode search results */
+.dark .search-result {
+  background-color: rgba(255, 193, 7, 0.2);
+}
+
+.dark .search-result-active {
+  background-color: rgba(255, 193, 7, 0.4);
+  box-shadow: 0 0 0 1px rgba(255, 193, 7, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .search-result {
+    background-color: rgba(255, 193, 7, 0.2);
+  }
+
+  :root:not(.light) .search-result-active {
+    background-color: rgba(255, 193, 7, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 193, 7, 0.6);
+  }
+}
+
+/* Focus Mode Styles (HU-048) */
+.focus-mode-editor {
+  /* All direct children (blocks) get reduced opacity */
+}
+
+.focus-mode-editor > * {
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+
+/* Active block (has selection or cursor) gets full opacity and subtle highlight */
+.focus-mode-editor > *:has(.ProseMirror-selectednode),
+.focus-mode-editor > *:has(.ProseMirror-focused),
+.focus-mode-editor > .ProseMirror-focused,
+.focus-mode-editor > :focus-within {
+  opacity: 1;
+  background-color: rgba(var(--color-accent-rgb), 0.03);
+  border-radius: 4px;
+  padding: 8px;
+  margin: -8px;
+}
+
+/* For ProseMirror editor in focus mode */
+.focus-mode .ProseMirror > * {
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+
+.focus-mode .ProseMirror > *:has(.ProseMirror-selectednode),
+.focus-mode .ProseMirror > *:has(.has-focus),
+.focus-mode .ProseMirror > .has-focus {
+  opacity: 1 !important;
+  background-color: rgba(var(--color-accent-rgb), 0.03);
+  border-radius: 4px;
+  padding: 8px;
+  margin: -8px;
+}
