@@ -22,7 +22,6 @@ export interface KeyboardShortcut {
   action: string
   key: string
   modifiers: ('ctrl' | 'cmd' | 'shift' | 'alt')[]
-  isCustomizable: boolean
   description: string
 }
 
@@ -74,7 +73,6 @@ export interface AssetSettings {
 export interface Settings {
   appearance: AppearanceSettings
   language: string
-  region: string
   keyboardShortcuts: Record<string, KeyboardShortcut>
   backup: BackupSettings
   donation: DonationSettings
@@ -120,7 +118,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'New Project',
     key: 'N',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Create a new project',
   },
   'new-page': {
@@ -129,7 +126,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'New Page',
     key: 'N',
     modifiers: ['ctrl'],
-    isCustomizable: true,
     description: 'Create a new page',
   },
   'command-palette': {
@@ -138,7 +134,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Command Palette',
     key: 'K',
     modifiers: ['ctrl'],
-    isCustomizable: true,
     description: 'Open command palette',
   },
   search: {
@@ -147,7 +142,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Search',
     key: 'F',
     modifiers: ['ctrl'],
-    isCustomizable: true,
     description: 'Open search panel',
   },
   settings: {
@@ -156,7 +150,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Settings',
     key: ',',
     modifiers: ['ctrl'],
-    isCustomizable: true,
     description: 'Open settings',
   },
 
@@ -167,7 +160,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Undo',
     key: 'Z',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Undo last action',
   },
   redo: {
@@ -176,7 +168,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Redo',
     key: 'Y',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Redo last action',
   },
   copy: {
@@ -185,7 +176,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Copy',
     key: 'C',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Copy selection',
   },
   cut: {
@@ -194,7 +184,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Cut',
     key: 'X',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Cut selection',
   },
   paste: {
@@ -203,7 +192,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Paste',
     key: 'V',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Paste from clipboard',
   },
 
@@ -214,7 +202,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Bold',
     key: 'B',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Toggle bold',
   },
   italic: {
@@ -223,7 +210,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Italic',
     key: 'I',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Toggle italic',
   },
   underline: {
@@ -232,7 +218,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Underline',
     key: 'U',
     modifiers: ['ctrl'],
-    isCustomizable: false,
     description: 'Toggle underline',
   },
   strikethrough: {
@@ -241,7 +226,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Strikethrough',
     key: 'S',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Toggle strikethrough',
   },
   code: {
@@ -250,7 +234,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Inline Code',
     key: 'E',
     modifiers: ['ctrl'],
-    isCustomizable: true,
     description: 'Toggle inline code',
   },
   link: {
@@ -259,7 +242,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Insert Link',
     key: 'K',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Insert or edit link',
   },
 
@@ -270,7 +252,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Heading 1',
     key: '1',
     modifiers: ['ctrl', 'alt'],
-    isCustomizable: true,
     description: 'Toggle heading 1',
   },
   'heading-2': {
@@ -279,7 +260,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Heading 2',
     key: '2',
     modifiers: ['ctrl', 'alt'],
-    isCustomizable: true,
     description: 'Toggle heading 2',
   },
   'heading-3': {
@@ -288,7 +268,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Heading 3',
     key: '3',
     modifiers: ['ctrl', 'alt'],
-    isCustomizable: true,
     description: 'Toggle heading 3',
   },
   'ordered-list': {
@@ -297,7 +276,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Ordered List',
     key: '7',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Toggle ordered list',
   },
   'bullet-list': {
@@ -306,7 +284,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Bullet List',
     key: '8',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Toggle bullet list',
   },
   'task-list': {
@@ -315,7 +292,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Task List',
     key: '9',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Toggle task list',
   },
   'code-block': {
@@ -324,7 +300,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Code Block',
     key: 'C',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Insert code block',
   },
   'toggle-block': {
@@ -333,7 +308,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Toggle Block',
     key: 'T',
     modifiers: ['ctrl', 'alt'],
-    isCustomizable: true,
     description: 'Insert toggle block',
   },
 
@@ -344,7 +318,6 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     action: 'Variables Panel',
     key: 'V',
     modifiers: ['ctrl', 'shift'],
-    isCustomizable: true,
     description: 'Toggle variables panel',
   },
 }

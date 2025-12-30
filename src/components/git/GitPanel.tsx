@@ -6,7 +6,9 @@
 import { useState, useEffect } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { useNotesStore } from '@/store/useNotesStore';
+import { useWorkspace } from '@/contexts/WorkspaceProvider';
 import { useGit } from '@/hooks/useGit';
+import { useAutoCommit } from '@/hooks/useAutoCommit';
 import {
   X,
   GitBranch,
@@ -31,12 +33,24 @@ import type { GitProjectConfig } from '@/types/git';
 export function GitPanel() {
   const { gitPanelOpen, gitPanelActiveTab, setGitPanelOpen, setGitPanelActiveTab } = useAppStore();
   const { selectedProjectId, projects, updateProject } = useNotesStore();
+  const { workspacePath } = useWorkspace();
   const { isRepo, isLoading, error, status, totalChanges, hasUncommittedChanges, isMergeInProgress, refresh } = useGit();
   const [showConflictModal, setShowConflictModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   const currentProject = projects.find((p) => p.id === selectedProjectId);
   const projectName = currentProject?.name || 'Unknown Project';
+
+  // Auto-commit integration
+  const projectPath = workspacePath && selectedProjectId
+    ? `${workspacePath}/Proyectos/${selectedProjectId}`
+    : '';
+
+  useAutoCommit({
+    enabled: !!isRepo && !!projectPath,
+    projectPath,
+    config: currentProject?.gitConfig || null,
+  });
 
   // Check for merge conflicts on mount and when status changes
   useEffect(() => {

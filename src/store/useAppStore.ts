@@ -66,7 +66,6 @@ interface AppState {
 
   // Settings (HU-036 to HU-038)
   appearance: AppearanceSettings
-  region: string
   keyboardShortcuts: Record<string, KeyboardShortcut>
   backup: BackupSettings
 
@@ -131,7 +130,6 @@ interface AppState {
   setShowSettingsModal: (show: boolean) => void
   setSettingsActiveTab: (tab: string) => void
   updateAppearance: (appearance: Partial<AppearanceSettings>) => void
-  updateKeyboardShortcut: (id: string, shortcut: KeyboardShortcut) => void
   resetKeyboardShortcuts: () => void
   updateBackup: (backup: Partial<BackupSettings>) => void
   resetAllSettings: () => void
@@ -184,7 +182,6 @@ export const useAppStore = create<AppState>()(
       showSettingsModal: false,
       settingsActiveTab: 'appearance',
       appearance: DEFAULT_APPEARANCE_SETTINGS,
-      region: 'es-ES',
       keyboardShortcuts: DEFAULT_KEYBOARD_SHORTCUTS,
       backup: DEFAULT_BACKUP_SETTINGS,
       showDonationModal: false,
@@ -240,15 +237,47 @@ export const useAppStore = create<AppState>()(
       setShowVariableModal: (show) => set({ showVariableModal: show }),
       setShowSettingsModal: (show) => set({ showSettingsModal: show }),
       setSettingsActiveTab: (tab) => set({ settingsActiveTab: tab }),
-      updateAppearance: (appearance) =>
+      updateAppearance: (appearance) => {
+        // Validate fontSize
+        const validFontSizes = [14, 16, 18, 20]
+        if (appearance.fontSize !== undefined && !validFontSizes.includes(appearance.fontSize)) {
+          console.warn('Invalid fontSize:', appearance.fontSize, '- must be one of', validFontSizes)
+          return
+        }
+
+        // Validate pageWidth
+        const validPageWidths = ['normal', 'wide', 'full']
+        if (appearance.pageWidth !== undefined && !validPageWidths.includes(appearance.pageWidth)) {
+          console.warn('Invalid pageWidth:', appearance.pageWidth, '- must be one of', validPageWidths)
+          return
+        }
+
+        // Validate lineHeight
+        const validLineHeights = ['compact', 'normal', 'relaxed']
+        if (appearance.lineHeight !== undefined && !validLineHeights.includes(appearance.lineHeight)) {
+          console.warn('Invalid lineHeight:', appearance.lineHeight, '- must be one of', validLineHeights)
+          return
+        }
+
+        // Validate editorFont
+        const validEditorFonts = ['sans', 'serif', 'mono']
+        if (appearance.editorFont !== undefined && !validEditorFonts.includes(appearance.editorFont)) {
+          console.warn('Invalid editorFont:', appearance.editorFont, '- must be one of', validEditorFonts)
+          return
+        }
+
+        // Validate accentColor
+        const validAccentColors = ['blue', 'purple', 'green', 'orange', 'pink', 'red', 'teal', 'yellow']
+        if (appearance.accentColor !== undefined && !validAccentColors.includes(appearance.accentColor)) {
+          console.warn('Invalid accentColor:', appearance.accentColor, '- must be one of', validAccentColors)
+          return
+        }
+
         set((state) => ({
           appearance: { ...state.appearance, ...appearance },
           theme: appearance.theme !== undefined ? appearance.theme : state.theme,
-        })),
-      updateKeyboardShortcut: (id, shortcut) =>
-        set((state) => ({
-          keyboardShortcuts: { ...state.keyboardShortcuts, [id]: shortcut },
-        })),
+        }))
+      },
       resetKeyboardShortcuts: () => set({ keyboardShortcuts: DEFAULT_KEYBOARD_SHORTCUTS }),
       updateBackup: (backup) =>
         set((state) => ({
@@ -267,7 +296,6 @@ export const useAppStore = create<AppState>()(
           {
             appearance: state.appearance,
             language: state.language,
-            region: state.region,
             keyboardShortcuts: state.keyboardShortcuts,
             backup: state.backup,
             assets: state.assets,
@@ -282,7 +310,6 @@ export const useAppStore = create<AppState>()(
           set({
             appearance: settings.appearance || DEFAULT_APPEARANCE_SETTINGS,
             language: settings.language || 'es',
-            region: settings.region || 'es-ES',
             keyboardShortcuts: settings.keyboardShortcuts || DEFAULT_KEYBOARD_SHORTCUTS,
             backup: settings.backup || DEFAULT_BACKUP_SETTINGS,
             assets: settings.assets || DEFAULT_ASSET_SETTINGS,

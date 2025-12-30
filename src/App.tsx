@@ -8,10 +8,15 @@ import { CreateProjectModal } from '@/components/projects/CreateProjectModal'
 import { CreatePageModal } from '@/components/pages/CreatePageModal'
 import { useAppStore } from '@/store/useAppStore'
 import { useNotesStore } from '@/store/useNotesStore'
+import { useAppearanceStyles } from '@/hooks/useAppearanceStyles'
 import { Home } from './pages/Home'
 
 function App() {
   console.log('[App] Rendering...');
+
+  // Apply dynamic appearance settings
+  useAppearanceStyles()
+
   const { setShowCreateProjectModal, setShowCreatePageModal } = useAppStore()
   const { selectedProjectId } = useNotesStore()
 

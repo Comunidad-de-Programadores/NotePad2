@@ -41,8 +41,8 @@ export function SettingsModal() {
   return (
     <Dialog.Root open={showSettingsModal} onOpenChange={setShowSettingsModal}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-overlay backdrop-blur-sm z-50 animate-fade-in" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-2xl z-50 w-[90vw] max-w-4xl max-h-[85vh] overflow-hidden flex flex-col animate-scale-in">
+        <Dialog.Overlay className="fixed inset-0 bg-black/70 z-[250] animate-fade-in" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-2xl z-[300] w-[90vw] max-w-4xl max-h-[85vh] overflow-hidden flex flex-col animate-scale-in">
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-border">
             <div className="flex items-center gap-3">
@@ -70,14 +70,14 @@ export function SettingsModal() {
             className="flex-1 flex overflow-hidden"
           >
             {/* Tab List (Sidebar) */}
-            <Tabs.List className="flex flex-col gap-1 p-4 bg-surface/50 border-r border-border w-56 overflow-y-auto">
+            <Tabs.List className="flex flex-col gap-1 p-4 bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 w-56 overflow-y-auto">
               {tabs.map((tab) => {
                 const Icon = tab.icon
                 return (
                   <Tabs.Trigger
                     key={tab.id}
                     value={tab.id}
-                    className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-all text-left data-[state=active]:bg-accent/10 data-[state=active]:text-accent data-[state=inactive]:text-text-secondary data-[state=inactive]:hover:bg-surface data-[state=inactive]:hover:text-text-primary"
+                    className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-all text-left data-[state=active]:bg-blue-100 dark:data-[state=active]:bg-blue-900/30 data-[state=active]:text-blue-600 dark:data-[state=active]:text-blue-400 data-[state=inactive]:text-gray-600 dark:data-[state=inactive]:text-gray-400 data-[state=inactive]:hover:bg-gray-200 dark:data-[state=inactive]:hover:bg-gray-700 data-[state=inactive]:hover:text-gray-900 dark:data-[state=inactive]:hover:text-gray-100"
                   >
                     <Icon className="w-4 h-4" />
                     <span>{tab.label}</span>

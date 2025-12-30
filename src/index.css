@@ -12,8 +12,9 @@
   --color-text-tertiary: #8a8a8a;        /* NUEVO - placeholders/terciario */
   --color-text-on-accent: #ffffff;       /* NUEVO - texto sobre accent (reemplaza text-white) */
 
-  --color-accent: #0066ff;
-  --color-accent-hover: #0052cc;
+  /* Accent colors - dynamic via useAppearanceStyles */
+  --color-accent: #0066ff;               /* Default - overridden by hook */
+  --color-accent-hover: #0052cc;         /* Default - overridden by hook */
   --color-accent-light: #e6f0ff;         /* NUEVO - fondos con accent */
   --color-accent-text: #0052cc;          /* NUEVO - texto color accent */
 
@@ -21,7 +22,7 @@
   --color-border-hover: #b8b8b8;         /* Cambiado de #d4d4d4 - mayor contraste */
   --color-border-strong: #a0a0a0;        /* NUEVO - separadores importantes */
 
-  --color-overlay: rgba(0, 0, 0, 0.4);   /* NUEVO - overlays de modales */
+  --color-overlay: rgba(0, 0, 0, 0.85);   /* Overlays de modales - sólido */
   --color-overlay-light: rgba(0, 0, 0, 0.2); /* NUEVO - overlays sutiles */
 
   /* Estados con variantes light */
@@ -45,6 +46,12 @@
   --font-size-base: 16px;
   --sidebar-width: 280px;
   --bottom-bar-height: 0px;
+
+  /* Dynamic appearance settings (controlled by useAppearanceStyles hook) */
+  --editor-font-size: 16px;
+  --editor-font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --editor-max-width: 680px;
+  --editor-line-height: 1.6;
 }
 
 /* HU-032: Mobile font size adjustment */
@@ -68,8 +75,9 @@
   --color-text-tertiary: #808080;        /* NUEVO - placeholders/terciario */
   --color-text-on-accent: #ffffff;       /* NUEVO - texto sobre accent */
 
-  --color-accent: #4d9fff;
-  --color-accent-hover: #66b2ff;
+  /* Accent colors - dynamic via useAppearanceStyles */
+  --color-accent: #4d9fff;               /* Default - overridden by hook */
+  --color-accent-hover: #66b2ff;         /* Default - overridden by hook */
   --color-accent-light: #1a3a5a;         /* NUEVO - fondos con accent */
   --color-accent-text: #66b2ff;          /* NUEVO - texto color accent */
 
@@ -77,7 +85,7 @@
   --color-border-hover: #525252;
   --color-border-strong: #606060;        /* NUEVO - separadores importantes */
 
-  --color-overlay: rgba(0, 0, 0, 0.7);   /* NUEVO - overlays de modales */
+  --color-overlay: rgba(0, 0, 0, 0.90);   /* Overlays de modales - sólido */
   --color-overlay-light: rgba(0, 0, 0, 0.4); /* NUEVO - overlays sutiles */
 
   /* Estados con variantes dark */
@@ -121,12 +129,27 @@ body {
     'calt' 1;
 }
 
+/* Enhanced hover states for buttons and interactive elements */
+button:hover:not(:disabled) {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-hover);
+  transition: all 150ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 /* ProseMirror editor styles */
 .ProseMirror {
   outline: none;
   min-height: 200px;
   padding: 1rem;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--editor-font-family);
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
+  max-width: var(--editor-max-width);
+  margin: 0 auto;
 }
 
 .ProseMirror p.is-editor-empty:first-child::before {
@@ -139,9 +162,9 @@ body {
 
 /* HU-011: Text Block (Paragraph) */
 .ProseMirror p {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: var(--editor-font-family);
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
   margin: 0.75em 0;
   color: var(--color-text-primary);
 }
@@ -198,6 +221,36 @@ body {
 
 .heading-anchor:hover {
   color: var(--color-accent);
+}
+
+/* Line numbers for editor (controlled by appearance.showLineNumbers) */
+.ProseMirror.show-line-numbers {
+  counter-reset: line;
+}
+
+.ProseMirror.show-line-numbers > p::before,
+.ProseMirror.show-line-numbers > h1::before,
+.ProseMirror.show-line-numbers > h2::before,
+.ProseMirror.show-line-numbers > h3::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  width: 2.5em;
+  text-align: right;
+  color: var(--color-text-secondary);
+  font-size: 0.85em;
+  user-select: none;
+  padding-right: 1em;
+  opacity: 0.5;
+}
+
+.ProseMirror.show-line-numbers > p,
+.ProseMirror.show-line-numbers > h1,
+.ProseMirror.show-line-numbers > h2,
+.ProseMirror.show-line-numbers > h3 {
+  position: relative;
+  padding-left: 3.5em;
 }
 
 /* HU-013: Lists styling */

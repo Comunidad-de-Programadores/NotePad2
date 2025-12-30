@@ -166,12 +166,16 @@ export const useNotesStore = create<NotesState>()(
           }
         }),
 
-      updateNote: (id, updates) =>
+      updateNote: (id, updates) => {
         set((state) => ({
           notes: state.notes.map((note) =>
             note.id === id ? { ...note, ...updates, updatedAt: new Date() } : note
           ),
-        })),
+        }))
+
+        // Emit save event for auto-commit
+        window.dispatchEvent(new CustomEvent('note:saved', { detail: { id, updates } }))
+      },
 
       deleteNote: (id) =>
         set((state) => {

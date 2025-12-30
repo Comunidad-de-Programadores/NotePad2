@@ -60,8 +60,8 @@ export function AppearanceTab() {
                 onClick={() => updateAppearance({ theme: option.value })}
                 className={`flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all ${
                   isSelected
-                    ? 'border-accent bg-accent/5 text-accent'
-                    : 'border-border bg-surface hover:bg-surface/80 text-text-secondary'
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
+                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <Icon className="w-6 h-6" />
@@ -74,7 +74,10 @@ export function AppearanceTab() {
 
       {/* Accent Color */}
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-text-primary">
+        <label
+          className="block text-sm font-medium text-text-primary"
+          title="Choose your preferred accent color for buttons and highlights"
+        >
           {t('settings.appearance.accentColor')}
         </label>
         <div className="grid grid-cols-8 gap-3">
@@ -99,7 +102,10 @@ export function AppearanceTab() {
 
       {/* Editor Font */}
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-text-primary">
+        <label
+          className="block text-sm font-medium text-text-primary"
+          title="Select the font family for your editor content"
+        >
           {t('settings.appearance.editorFont')}
         </label>
         <div className="grid grid-cols-1 gap-2">
@@ -111,8 +117,8 @@ export function AppearanceTab() {
                 onClick={() => updateAppearance({ editorFont: option.value })}
                 className={`flex items-center justify-between p-4 rounded-lg border-2 transition-all text-left ${
                   isSelected
-                    ? 'border-accent bg-accent/5'
-                    : 'border-border bg-surface hover:bg-surface/80'
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
                 <div>
@@ -132,7 +138,10 @@ export function AppearanceTab() {
 
       {/* Font Size */}
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-text-primary">
+        <label
+          className="block text-sm font-medium text-text-primary"
+          title="Adjust the base font size for editor text"
+        >
           {t('settings.appearance.fontSize')}
         </label>
         <div className="grid grid-cols-4 gap-3">
@@ -144,8 +153,8 @@ export function AppearanceTab() {
                 onClick={() => updateAppearance({ fontSize: size })}
                 className={`p-4 rounded-lg border-2 transition-all ${
                   isSelected
-                    ? 'border-accent bg-accent/5 text-accent'
-                    : 'border-border bg-surface hover:bg-surface/80 text-text-secondary'
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
+                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <span className="text-sm font-medium">{size}px</span>
@@ -157,7 +166,10 @@ export function AppearanceTab() {
 
       {/* Page Width */}
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-text-primary">
+        <label
+          className="block text-sm font-medium text-text-primary"
+          title="Set the maximum width for editor content"
+        >
           {t('settings.appearance.pageWidth')}
         </label>
         <div className="grid grid-cols-3 gap-3">
@@ -169,8 +181,8 @@ export function AppearanceTab() {
                 onClick={() => updateAppearance({ pageWidth: option.value })}
                 className={`flex flex-col items-center gap-1 p-4 rounded-lg border-2 transition-all ${
                   isSelected
-                    ? 'border-accent bg-accent/5 text-accent'
-                    : 'border-border bg-surface hover:bg-surface/80 text-text-secondary'
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
+                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <span className="text-sm font-medium">{option.label}</span>
@@ -183,7 +195,10 @@ export function AppearanceTab() {
 
       {/* Line Height */}
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-text-primary">
+        <label
+          className="block text-sm font-medium text-text-primary"
+          title="Adjust the spacing between lines for better readability"
+        >
           {t('settings.appearance.lineHeight')}
         </label>
         <div className="grid grid-cols-3 gap-3">
@@ -195,8 +210,8 @@ export function AppearanceTab() {
                 onClick={() => updateAppearance({ lineHeight: option.value })}
                 className={`flex flex-col items-center gap-1 p-4 rounded-lg border-2 transition-all ${
                   isSelected
-                    ? 'border-accent bg-accent/5 text-accent'
-                    : 'border-border bg-surface hover:bg-surface/80 text-text-secondary'
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
+                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <span className="text-sm font-medium">{option.label}</span>
@@ -209,7 +224,7 @@ export function AppearanceTab() {
 
       {/* Show Line Numbers */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between p-4 rounded-lg bg-surface">
+        <div className="flex items-center justify-between p-4 rounded-lg bg-gray-100 dark:bg-gray-800">
           <div>
             <div className="text-sm font-medium text-text-primary">
               {t('settings.appearance.showLineNumbers')}
@@ -219,7 +234,7 @@ export function AppearanceTab() {
           <button
             onClick={() => updateAppearance({ showLineNumbers: !appearance.showLineNumbers })}
             className={`w-12 h-6 rounded-full transition-all ${
-              appearance.showLineNumbers ? 'bg-accent' : 'bg-border'
+              appearance.showLineNumbers ? 'bg-blue-500 dark:bg-blue-600' : 'bg-gray-300 dark:bg-gray-600'
             }`}
           >
             <div
@@ -232,7 +247,7 @@ export function AppearanceTab() {
       </div>
 
       {/* Reset Button */}
-      <div className="pt-4 border-t border-border">
+      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
         <Button variant="outline" onClick={handleReset} className="gap-2">
           <RotateCcw className="w-4 h-4" />
           {t('settings.appearance.resetToDefaults')}
