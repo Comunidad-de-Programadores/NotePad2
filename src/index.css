@@ -676,65 +676,110 @@ body {
   background-color: rgba(255, 235, 59, 0.25);
 }
 
-/* HU-046: Drag Handle Styles */
-.ProseMirror .drag-handle {
-  position: absolute;
-  left: -30px;
-  top: 50%;
-  transform: translateY(-50%);
+/* ========================================
+   Drag & Drop - Nuevo Sistema
+   ======================================== */
+
+/* Editor sin outline molesto */
+.ProseMirror {
+  outline: none !important;
+}
+
+.ProseMirror:focus {
+  outline: none !important;
+}
+
+/* Bloques del editor con margen para controles */
+.ProseMirror > * {
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+.ProseMirror > *:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.dark .ProseMirror > *:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Controles de bloque (+ y grip) */
+.block-controls {
+  position: fixed;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 100; /* Alto z-index para estar siempre accesibles */
+  pointer-events: auto; /* CRÍTICO: permitir clicks */
+}
+
+.block-controls.visible {
+  opacity: 1;
+}
+
+.block-controls button {
   width: 20px;
   height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  cursor: grab;
+  border-radius: 4px;
   color: var(--color-text-secondary);
-  transition: opacity 0.2s ease;
-  z-index: 10;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.ProseMirror [data-drag-handle]:hover .drag-handle,
-.ProseMirror .drag-handle:hover {
-  opacity: 1;
+.block-controls button:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
 }
 
-.ProseMirror .drag-handle:active {
+.drag-handle-button {
+  cursor: grab;
+}
+
+.drag-handle-button:active {
   cursor: grabbing;
 }
 
-/* Dragging state */
-.ProseMirror [data-dragging="true"] {
-  opacity: 0.4;
-  transform: scale(1.02);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  transition: all 0.2s ease;
-}
-
-/* Drop indicator line */
-.ProseMirror .drop-indicator {
-  height: 2px;
-  background-color: var(--color-accent);
-  margin: 4px 0;
-  border-radius: 1px;
+/* Indicador de drop zone (línea azul estilo Notion) */
+.drop-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #2383E2; /* Azul vibrante como Notion */
+  border-radius: 2px;
   pointer-events: none;
+  z-index: 200;
+  box-shadow: 0 0 8px rgba(35, 131, 226, 0.5);
+  animation: drop-indicator-pulse 1s ease-in-out infinite;
 }
 
-/* Block hover state for drag handles */
-.ProseMirror > * {
-  position: relative;
+@keyframes drop-indicator-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
-.ProseMirror > *:hover {
-  position: relative;
+/* Overlay durante drag */
+.drag-overlay {
+  cursor: grabbing;
+  opacity: 0.95;
+  /* Removido: transform: rotate(2deg) - innecesario y distrae */
 }
 
-.ProseMirror > *:hover .drag-handle {
-  opacity: 0.6;
-}
-
-.ProseMirror > *:hover .drag-handle:hover {
-  opacity: 1;
+/* Bloque siendo arrastrado */
+.dragging-block {
+  opacity: 0.4;
+  outline: 2px dashed #2383E2;
+  outline-offset: 2px;
 }
 
 /* HU-051: Animation support with prefers-reduced-motion */

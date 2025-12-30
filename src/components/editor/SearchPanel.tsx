@@ -51,43 +51,58 @@ export function SearchPanel({ editor }: SearchPanelProps) {
   useEffect(() => {
     if (!editor || !searchPanelOpen) return
 
-    if (searchTerm) {
+    if (searchTerm && searchTerm.trim()) {
+      // Reset to first result
+      setCurrentIndex(0)
+
+      // Set search options (this will trigger the plugin)
       ;(editor.commands as any).setSearchOptions({
-        searchTerm,
+        searchTerm: searchTerm.trim(),
         caseSensitive,
         wholeWord,
         useRegex,
-        currentIndex,
+        currentIndex: 0,
       })
 
-      // Get results from storage
-      const searchExtension = editor.extensionManager.extensions.find((ext) => ext.name === 'search')
-      if (searchExtension) {
-        const results = searchExtension.storage.results || []
-        setTotalResults(results.length)
+      // Get results from global state via command
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const results = (editor.commands as any).getSearchResults() || []
+          setTotalResults(results.length)
 
-        // HU-104: Track search analytics
-        if (selectedProject && searchTerm.trim().length > 0) {
-          trackSearch(searchTerm, results.length, selectedProject.id, selectedNote?.id)
-        }
-      }
+          console.log('[SearchPanel] Updated results count:', results.length)
+
+          // Scroll to first result if found (without selecting text)
+          if (results.length > 0) {
+            setTimeout(() => {
+              const activeResult = document.querySelector('.search-result-active')
+              if (activeResult) {
+                activeResult.scrollIntoView({ behavior: 'smooth', block: 'center' })
+              }
+            }, 100)
+          }
+
+          // HU-104: Track search analytics
+          if (selectedProject && results.length >= 0) {
+            trackSearch(searchTerm, results.length, selectedProject.id, selectedNote?.id)
+          }
+        }, 50)
+      })
     } else {
+      // Clear search
       ;(editor.commands as any).setSearchTerm('')
       setTotalResults(0)
       setCurrentIndex(0)
     }
-  }, [searchTerm, caseSensitive, wholeWord, useRegex, currentIndex, editor, searchPanelOpen, selectedProject, selectedNote, trackSearch])
+  }, [searchTerm, caseSensitive, wholeWord, useRegex, editor, searchPanelOpen])
 
   // Update results count when editor changes
   useEffect(() => {
     if (!editor || !searchPanelOpen || !searchTerm) return
 
     const updateResults = () => {
-      const searchExtension = editor.extensionManager.extensions.find((ext) => ext.name === 'search')
-      if (searchExtension) {
-        const results = searchExtension.storage.results || []
-        setTotalResults(results.length)
-      }
+      const results = (editor.commands as any).getSearchResults() || []
+      setTotalResults(results.length)
     }
 
     editor.on('update', updateResults)
@@ -109,34 +124,104 @@ export function SearchPanel({ editor }: SearchPanelProps) {
 
   const handleNext = useCallback(() => {
     if (!editor || totalResults === 0) return
-    ;(editor.commands as any).goToNextResult()
-    setCurrentIndex((prev) => (prev + 1) % totalResults)
-  }, [editor, totalResults])
+    const newIndex = (currentIndex + 1) % totalResults
+    setCurrentIndex(newIndex)
+
+    // Update current index via command
+    ;(editor.commands as any).setSearchOptions({
+      currentIndex: newIndex,
+    })
+
+    // Scroll to the active result without selecting text
+    setTimeout(() => {
+      const activeResult = document.querySelector('.search-result-active')
+      if (activeResult) {
+        activeResult.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    }, 10)
+  }, [editor, totalResults, currentIndex])
 
   const handlePrevious = useCallback(() => {
     if (!editor || totalResults === 0) return
-    ;(editor.commands as any).goToPreviousResult()
-    setCurrentIndex((prev) => (prev === 0 ? totalResults - 1 : prev - 1))
-  }, [editor, totalResults])
+    const newIndex = currentIndex === 0 ? totalResults - 1 : currentIndex - 1
+    setCurrentIndex(newIndex)
+
+    // Update current index via command
+    ;(editor.commands as any).setSearchOptions({
+      currentIndex: newIndex,
+    })
+
+    // Scroll to the active result without selecting text
+    setTimeout(() => {
+      const activeResult = document.querySelector('.search-result-active')
+      if (activeResult) {
+        activeResult.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    }, 10)
+  }, [editor, totalResults, currentIndex])
 
   const handleReplace = useCallback(() => {
-    if (!editor || totalResults === 0) return
-    ;(editor.commands as any).replaceCurrentResult(replaceTerm)
+    if (!editor || totalResults === 0 || !replaceTerm) return
 
-    // Update search after a short delay
+    const results = (editor.commands as any).getSearchResults() || []
+    const result = results[currentIndex]
+    if (!result) return
+
+    // Replace the current result
+    editor.chain()
+      .setTextSelection({ from: result.from, to: result.to })
+      .insertContent(replaceTerm)
+      .run()
+
+    // Update search after replacement
     setTimeout(() => {
-      const searchExtension = editor.extensionManager.extensions.find((ext) => ext.name === 'search')
-      if (searchExtension) {
-        const results = searchExtension.storage.results || []
-        setTotalResults(results.length)
-        if (results.length === 0) {
+      // Re-run search to update results
+      ;(editor.commands as any).setSearchTerm(searchTerm)
+      ;(editor.commands as any).setSearchOptions({
+        searchTerm,
+        caseSensitive,
+        wholeWord,
+        useRegex,
+        currentIndex: currentIndex,
+      })
+
+      setTimeout(() => {
+        const updatedResults = (editor.commands as any).getSearchResults() || []
+        setTotalResults(updatedResults.length)
+        if (updatedResults.length === 0) {
           setCurrentIndex(0)
-        } else if (currentIndex >= results.length) {
-          setCurrentIndex(results.length - 1)
+        } else if (currentIndex >= updatedResults.length) {
+          setCurrentIndex(Math.max(0, updatedResults.length - 1))
         }
-      }
+      }, 50)
     }, 50)
-  }, [editor, totalResults, replaceTerm, currentIndex])
+  }, [editor, totalResults, replaceTerm, currentIndex, searchTerm, caseSensitive, wholeWord, useRegex])
+
+  const executeReplaceAll = useCallback(() => {
+    if (!editor || !replaceTerm) return
+
+    const results = (editor.commands as any).getSearchResults() || []
+    if (results.length === 0) return
+
+    // Replace all results in reverse order to maintain positions
+    const sortedResults = [...results].sort((a, b) => b.from - a.from)
+
+    editor.chain().command(({ tr, state }: { tr: any, state: any }) => {
+      sortedResults.forEach((result) => {
+        const textNode = state.schema.text(replaceTerm)
+        tr.replaceWith(result.from, result.to, textNode)
+      })
+      return true
+    }).run()
+
+    // Clear search after replace all
+    setShowReplaceAllConfirm(false)
+    setSearchTerm('')
+    setReplaceTerm('')
+    setCurrentIndex(0)
+    setTotalResults(0)
+    ;(editor.commands as any).setSearchTerm('')
+  }, [editor, replaceTerm])
 
   const handleReplaceAll = useCallback(() => {
     if (!editor || totalResults === 0) return
@@ -147,17 +232,7 @@ export function SearchPanel({ editor }: SearchPanelProps) {
     } else {
       executeReplaceAll()
     }
-  }, [editor, totalResults])
-
-  const executeReplaceAll = useCallback(() => {
-    if (!editor) return
-    ;(editor.commands as any).replaceAllResults(replaceTerm)
-    setShowReplaceAllConfirm(false)
-    setSearchTerm('')
-    setReplaceTerm('')
-    setCurrentIndex(0)
-    setTotalResults(0)
-  }, [editor, replaceTerm])
+  }, [editor, totalResults, executeReplaceAll])
 
   const handleSkip = useCallback(() => {
     handleNext()
@@ -188,7 +263,8 @@ export function SearchPanel({ editor }: SearchPanelProps) {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
-        className="fixed top-4 right-4 z-50 bg-surface border border-border rounded-lg shadow-lg p-3 min-w-[320px] max-w-[400px]"
+        className="fixed top-4 right-4 z-50 bg-surface border-2 border-border rounded-lg shadow-2xl p-3 min-w-[320px] max-w-[400px]"
+        style={{ backgroundColor: 'var(--color-surface)', opacity: 1 }}
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-3">

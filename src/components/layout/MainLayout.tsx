@@ -36,6 +36,8 @@ export function MainLayout({ children }: MainLayoutProps) {
     setFocusModeEnabled,
     focusModeEnabled,
     toggleGitPanel,
+    setSearchPanelMode,
+    setSearchPanelOpen,
   } = useAppStore()
   const { selectedProjectId } = useNotesStore()
 
@@ -64,10 +66,18 @@ export function MainLayout({ children }: MainLayoutProps) {
         return
       }
 
-      // Ctrl/Cmd + Shift + F: Toggle focus mode (HU-048)
-      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === 'F') {
+      // Ctrl/Cmd + Shift + M: Toggle focus mode (HU-048)
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'M' || e.key === 'm')) {
         e.preventDefault()
         toggleFocusMode()
+        return
+      }
+
+      // Ctrl/Cmd + Shift + F: Open global search
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'F' || e.key === 'f')) {
+        e.preventDefault()
+        setSearchPanelMode('find')
+        setSearchPanelOpen(true)
         return
       }
 
@@ -107,7 +117,7 @@ export function MainLayout({ children }: MainLayoutProps) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [setCommandPaletteOpen, setShowEditProjectModal, setEditingProjectId, setShowSettingsModal, setSettingsActiveTab, selectedProjectId, toggleFocusMode, setFocusModeEnabled, focusModeEnabled, toggleGitPanel])
+  }, [setCommandPaletteOpen, setShowEditProjectModal, setEditingProjectId, setShowSettingsModal, setSettingsActiveTab, selectedProjectId, toggleFocusMode, setFocusModeEnabled, focusModeEnabled, toggleGitPanel, setSearchPanelMode, setSearchPanelOpen])
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">

@@ -35,8 +35,10 @@ import { SearchExtension } from '@/extensions/SearchExtension'
 import { VariableExtension } from '@/extensions/VariableExtension'
 import { VariableSuggestion } from '@/extensions/VariableSuggestion'
 import { CommentMark } from '@/extensions/CommentMark'
-import { DragHandle } from '@/extensions/DragHandle'
 import { FloatingFormatMenu } from '@/components/editor/FloatingFormatMenu'
+import { BlockControls } from '@/components/editor/BlockControls'
+import { DndContext, DragOverlay, closestCenter } from '@dnd-kit/core'
+import { useBlockDragDrop } from '@/hooks/useBlockDragDrop'
 import { SearchPanel } from '@/components/editor/SearchPanel'
 import { VariablesPanel } from '@/components/editor/VariablesPanel'
 import { VariableModal } from '@/components/editor/VariableModal'
@@ -90,20 +92,27 @@ export function PageEditor({ page }: PageEditorProps) {
         levels: [1, 2, 3],
       }),
       Placeholder.configure({
-        placeholder: ({ node, editor }) => {
+        placeholder: ({ node }) => {
+          // Con showOnlyCurrent: true, este placeholder solo se muestra
+          // cuando el nodo tiene el cursor, así que ya sabemos que tiene focus
+
           if (node.type.name === 'heading') {
             const level = node.attrs.level
-            if (level === 1) return 'Título 1'
-            if (level === 2) return 'Título 2'
-            if (level === 3) return 'Título 3'
+            return `Título ${level} - Presiona '/' para comandos`
           }
+
           if (node.type.name === 'paragraph') {
-            const isFirstNode = editor?.state.doc.firstChild === node
-            if (isFirstNode) return "Escribe algo o '/' para comandos..."
-            return "Presiona '/' para comandos"
+            return "Escribe algo o presiona '/' para ver comandos..."
           }
-          if (node.type.name === 'codeBlock') return 'Escribe tu código...'
-          if (node.type.name === 'taskItem') return 'Tarea pendiente'
+
+          if (node.type.name === 'codeBlock') {
+            return 'Escribe tu código...'
+          }
+
+          if (node.type.name === 'taskItem') {
+            return 'Tarea pendiente'
+          }
+
           return t('pages.contentPlaceholder')
         },
         showOnlyWhenEditable: true,
@@ -405,6 +414,19 @@ export function PageEditor({ page }: PageEditorProps) {
     },
   })
 
+  // Drag and drop hook
+  const {
+    activeId,
+    activeIndex,
+    activeElement,
+    overIndex,
+    dragDirection,
+    handleDragStart,
+    handleDragOver,
+    handleDragEnd,
+    handleDragCancel,
+  } = useBlockDragDrop(editor)
+
   // Update editor content when page changes
   useEffect(() => {
     if (editor && page.content !== editor.getHTML()) {
@@ -477,8 +499,8 @@ export function PageEditor({ page }: PageEditorProps) {
       {/* Floating Format Menu - HU-021 - hidden in focus mode */}
       {!focusModeEnabled && <FloatingFormatMenu editor={editor} pageId={page.id} />}
 
-      {/* Search Panel - HU-025, HU-026 - hidden in focus mode */}
-      {!focusModeEnabled && <SearchPanel editor={editor} />}
+      {/* Search Panel - HU-025, HU-026 */}
+      <SearchPanel editor={editor} />
 
       {/* Variables Panel - HU-028 to HU-031 - hidden in focus mode */}
       {!focusModeEnabled && <VariablesPanel pageId={page.id} />}
@@ -603,8 +625,38 @@ export function PageEditor({ page }: PageEditorProps) {
         </div>
       )}
 
-      {/* Editor Content */}
-      <EditorContent editor={editor} className="min-h-[400px]" />
+      {/* Editor Content con Drag & Drop */}
+      <DndContext
+        onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
+        onDragEnd={handleDragEnd}
+        onDragCancel={handleDragCancel}
+        collisionDetection={closestCenter}
+      >
+        <EditorContent editor={editor} className="min-h-[400px]" />
+
+        {/* Block Controls (+ y grip) */}
+        <BlockControls editor={editor} activeIndex={activeIndex} overIndex={overIndex} dragDirection={dragDirection} />
+
+        {/* Drag Overlay (preview durante drag) */}
+        <DragOverlay>
+          {activeId && activeElement ? (
+            <div className="drag-overlay">
+              <div
+                className="bg-surface border-2 border-accent rounded-lg shadow-2xl"
+                style={{
+                  padding: '1rem',
+                  maxWidth: '600px',
+                  pointerEvents: 'none'
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: activeElement.innerHTML
+                }}
+              />
+            </div>
+          ) : null}
+        </DragOverlay>
+      </DndContext>
 
       {/* Page Analytics - HU-103 */}
       <PageAnalytics

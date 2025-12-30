@@ -18,6 +18,18 @@ export interface SearchResult {
 
 const searchPluginKey = new PluginKey('search')
 
+// Store search state globally
+let globalSearchState: SearchOptions = {
+  searchTerm: '',
+  caseSensitive: false,
+  wholeWord: false,
+  useRegex: false,
+  currentIndex: 0,
+}
+
+// Store search results globally (evita problemas de referencia con extension.storage)
+let globalSearchResults: SearchResult[] = []
+
 export const SearchExtension = Extension.create({
   name: 'search',
 
@@ -42,106 +54,93 @@ export const SearchExtension = Extension.create({
       setSearchTerm:
         (searchTerm: string) =>
         ({ editor }: { editor: any }) => {
-          const extension = editor.extensionManager.extensions.find((ext: any) => ext.name === 'search')
-          if (extension) {
-            extension.options.searchTerm = searchTerm
-          }
-          editor.view.dispatch(editor.state.tr)
+          globalSearchState.searchTerm = searchTerm
+          const tr = editor.state.tr
+          tr.setMeta('searchUpdate', globalSearchState)
+          editor.view.dispatch(tr)
           return true
         },
       setSearchOptions:
         (options: Partial<SearchOptions>) =>
         ({ editor }: { editor: any }) => {
-          const extension = editor.extensionManager.extensions.find((ext: any) => ext.name === 'search')
-          if (extension) {
-            Object.assign(extension.options, options)
-          }
-          editor.view.dispatch(editor.state.tr)
+          Object.assign(globalSearchState, options)
+          console.log('[SearchExtension] setSearchOptions called with:', options)
+          console.log('[SearchExtension] globalSearchState now:', globalSearchState)
+          const tr = editor.state.tr
+          tr.setMeta('searchUpdate', { ...globalSearchState })
+          editor.view.dispatch(tr)
           return true
+        },
+      getSearchResults:
+        () =>
+        () => {
+          console.log('[SearchExtension] getSearchResults called, returning:', globalSearchResults.length, 'results')
+          return globalSearchResults
         },
       goToNextResult:
         () =>
         ({ editor }: { editor: any }) => {
-          const extension = editor.extensionManager.extensions.find((ext: any) => ext.name === 'search')
-          if (!extension) return false
+          if (globalSearchResults.length === 0) return false
 
-          const results = extension.storage.results as SearchResult[]
-          if (results.length === 0) return false
+          const nextIndex = (globalSearchState.currentIndex + 1) % globalSearchResults.length
+          globalSearchState.currentIndex = nextIndex
 
-          const currentIndex = extension.options.currentIndex
-          const nextIndex = (currentIndex + 1) % results.length
-          extension.options.currentIndex = nextIndex
+          const result = globalSearchResults[nextIndex]
+          const tr = editor.state.tr
+          tr.setSelection(editor.state.selection.constructor.create(editor.state.doc, result.from, result.to))
+          tr.setMeta('searchUpdate', { ...globalSearchState })
+          editor.view.dispatch(tr)
 
-          // Scroll to the result
-          const result = results[nextIndex]
-          editor.commands.setTextSelection({ from: result.from, to: result.to })
-          editor.view.dispatch(editor.state.tr)
+          editor.commands.focus()
           return true
         },
       goToPreviousResult:
         () =>
         ({ editor }: { editor: any }) => {
-          const extension = editor.extensionManager.extensions.find((ext: any) => ext.name === 'search')
-          if (!extension) return false
+          if (globalSearchResults.length === 0) return false
 
-          const results = extension.storage.results as SearchResult[]
-          if (results.length === 0) return false
+          const prevIndex = globalSearchState.currentIndex === 0 ? globalSearchResults.length - 1 : globalSearchState.currentIndex - 1
+          globalSearchState.currentIndex = prevIndex
 
-          const currentIndex = extension.options.currentIndex
-          const prevIndex = currentIndex === 0 ? results.length - 1 : currentIndex - 1
-          extension.options.currentIndex = prevIndex
+          const result = globalSearchResults[prevIndex]
+          const tr = editor.state.tr
+          tr.setSelection(editor.state.selection.constructor.create(editor.state.doc, result.from, result.to))
+          tr.setMeta('searchUpdate', { ...globalSearchState })
+          editor.view.dispatch(tr)
 
-          // Scroll to the result
-          const result = results[prevIndex]
-          editor.commands.setTextSelection({ from: result.from, to: result.to })
-          editor.view.dispatch(editor.state.tr)
+          editor.commands.focus()
           return true
         },
       replaceCurrentResult:
         (replacement: string) =>
         ({ editor }: { editor: any }) => {
-          const extension = editor.extensionManager.extensions.find((ext: any) => ext.name === 'search')
-          if (!extension) return false
+          if (globalSearchResults.length === 0) return false
 
-          const results = extension.storage.results as SearchResult[]
-          if (results.length === 0) return false
+          const result = globalSearchResults[globalSearchState.currentIndex]
 
-          const currentIndex = extension.options.currentIndex
-          const result = results[currentIndex]
-
-          // Replace the text
-          editor.chain().setTextSelection({ from: result.from, to: result.to }).insertContent(replacement).run()
-
-          // Update search after replacement
-          setTimeout(() => {
-            editor.view.dispatch(editor.state.tr)
-          }, 0)
+          const tr = editor.state.tr
+          tr.insertText(replacement, result.from, result.to)
+          tr.setMeta('searchUpdate', { ...globalSearchState })
+          editor.view.dispatch(tr)
 
           return true
         },
       replaceAllResults:
         (replacement: string) =>
         ({ editor }: { editor: any }) => {
-          const extension = editor.extensionManager.extensions.find((ext: any) => ext.name === 'search')
-          if (!extension) return false
+          if (globalSearchResults.length === 0) return false
 
-          const results = extension.storage.results as SearchResult[]
-          if (results.length === 0) return false
+          const sortedResults = [...globalSearchResults].sort((a, b) => b.from - a.from)
 
-          // Replace all results in reverse order to maintain positions
-          const sortedResults = [...results].sort((a, b) => b.from - a.from)
+          const tr = editor.state.tr
+          sortedResults.forEach((result) => {
+            tr.insertText(replacement, result.from, result.to)
+          })
 
-          editor.chain().command(({ tr }: { tr: any }) => {
-            sortedResults.forEach((result) => {
-              tr.insertText(replacement, result.from, result.to)
-            })
-            return true
-          }).run()
-
-          // Clear search after replace all
-          extension.options.searchTerm = ''
-          extension.storage.results = []
-          editor.view.dispatch(editor.state.tr)
+          globalSearchState.searchTerm = ''
+          globalSearchResults = []
+          tr.setMeta('searchUpdate', { ...globalSearchState })
+          editor.view.dispatch(tr)
 
           return true
         },
@@ -158,11 +157,34 @@ export const SearchExtension = Extension.create({
           init() {
             return DecorationSet.empty
           },
-          apply(tr) {
-            const { searchTerm, caseSensitive, wholeWord, useRegex } = extension.options
+          apply(tr, oldState) {
+            // Check if there's a search update
+            const searchUpdate = tr.getMeta('searchUpdate') as SearchOptions | undefined
 
-            if (!searchTerm) {
+            console.log('[SearchExtension] apply() called:', {
+              hasSearchUpdate: !!searchUpdate,
+              docChanged: tr.docChanged,
+              searchUpdate,
+              globalSearchState
+            })
+
+            // Only recompute if there's a search update or document changed
+            if (!searchUpdate && !tr.docChanged) {
+              console.log('[SearchExtension] Skipping - no update')
+              return oldState
+            }
+
+            // Use the search state from metadata or global state
+            const searchState = searchUpdate || globalSearchState
+
+            console.log('[SearchExtension] Using search state:', searchState)
+
+            const { searchTerm, caseSensitive, wholeWord, useRegex, currentIndex } = searchState
+
+            if (!searchTerm || searchTerm.trim() === '') {
+              console.log('[SearchExtension] Empty search term')
               extension.storage.results = []
+              globalSearchResults = []
               return DecorationSet.empty
             }
 
@@ -183,30 +205,41 @@ export const SearchExtension = Extension.create({
                   caseSensitive ? 'g' : 'gi'
                 )
               }
-            } catch {
-              // Invalid regex
+            } catch (e) {
+              console.warn('[SearchExtension] Invalid pattern:', searchTerm, e)
               extension.storage.results = []
               return DecorationSet.empty
             }
+
+            console.log('[SearchExtension] Searching with pattern:', pattern)
 
             // Search through document
             doc.descendants((node, pos) => {
               if (node.isText && node.text) {
                 const text = node.text
+                pattern.lastIndex = 0
                 let match: RegExpExecArray | null
 
                 while ((match = pattern.exec(text)) !== null) {
                   const from = pos + match.index
                   const to = from + match[0].length
 
+                  console.log('[SearchExtension] Match found:', match[0], 'at', from, '-', to)
+
                   results.push({ from, to, text: match[0] })
+
+                  if (match[0].length === 0) {
+                    pattern.lastIndex++
+                  }
                 }
               }
             })
 
+            console.log('[SearchExtension] Total results:', results.length)
+
             // Create decorations
             results.forEach((result, index) => {
-              const isActive = index === extension.options.currentIndex
+              const isActive = index === currentIndex
               const decoration = Decoration.inline(result.from, result.to, {
                 class: isActive ? 'search-result-active' : 'search-result',
               })
@@ -214,6 +247,11 @@ export const SearchExtension = Extension.create({
             })
 
             extension.storage.results = results
+            globalSearchResults = results
+
+            console.log('[SearchExtension] Created', decorations.length, 'decorations')
+            console.log('[SearchExtension] Stored in globalSearchResults:', globalSearchResults.length, 'results')
+
             return DecorationSet.create(doc, decorations)
           },
         },
