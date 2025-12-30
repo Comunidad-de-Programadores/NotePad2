@@ -17,8 +17,8 @@ function App() {
   // Apply dynamic appearance settings
   useAppearanceStyles()
 
-  const { setShowCreateProjectModal, setShowCreatePageModal } = useAppStore()
-  const { selectedProjectId } = useNotesStore()
+  const { setShowCreateProjectModal, setShowCreatePageModal, setVariablesPanelOpen, variablesPanelOpen } = useAppStore()
+  const { selectedProjectId, selectedNoteId } = useNotesStore()
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -34,11 +34,17 @@ function App() {
         e.preventDefault()
         setShowCreatePageModal(true)
       }
+
+      // Ctrl/Cmd + Shift + V to toggle variables panel (when a page is selected)
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'V' && selectedNoteId) {
+        e.preventDefault()
+        setVariablesPanelOpen(!variablesPanelOpen)
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [setShowCreateProjectModal, setShowCreatePageModal, selectedProjectId])
+  }, [setShowCreateProjectModal, setShowCreatePageModal, selectedProjectId, setVariablesPanelOpen, variablesPanelOpen, selectedNoteId])
 
   return (
     <ErrorBoundaryWrapper>

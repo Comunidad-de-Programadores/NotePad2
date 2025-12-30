@@ -65,8 +65,13 @@ export function SearchPanel({ editor }: SearchPanelProps) {
       })
 
       // Get results from global state via command
-      requestAnimationFrame(() => {
-        setTimeout(() => {
+      // ✅ Capture refs for cleanup
+      let rafId: number | null = null
+      let timeout1: NodeJS.Timeout | null = null
+      let timeout2: NodeJS.Timeout | null = null
+
+      rafId = requestAnimationFrame(() => {
+        timeout1 = setTimeout(() => {
           const results = (editor.commands as any).getSearchResults() || []
           setTotalResults(results.length)
 
@@ -74,7 +79,7 @@ export function SearchPanel({ editor }: SearchPanelProps) {
 
           // Scroll to first result if found (without selecting text)
           if (results.length > 0) {
-            setTimeout(() => {
+            timeout2 = setTimeout(() => {
               const activeResult = document.querySelector('.search-result-active')
               if (activeResult) {
                 activeResult.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -88,6 +93,13 @@ export function SearchPanel({ editor }: SearchPanelProps) {
           }
         }, 50)
       })
+
+      // ✅ Cleanup all timers on effect cleanup
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId)
+        if (timeout1) clearTimeout(timeout1)
+        if (timeout2) clearTimeout(timeout2)
+      }
     } else {
       // Clear search
       ;(editor.commands as any).setSearchTerm('')

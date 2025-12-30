@@ -120,6 +120,29 @@ export const VariableSuggestion = Extension.create<VariableSuggestionOptions>({
           let component: ReactRenderer | null = null
           let popup: TippyInstance[] | null = null
 
+          // ✅ Helper function for complete cleanup
+          const cleanupPopup = () => {
+            // Destroy Tippy popup
+            if (popup && popup.length > 0) {
+              popup.forEach((instance) => {
+                if (instance) {
+                  instance.destroy()
+                }
+              })
+              popup = null
+            }
+
+            // Destroy React component
+            if (component) {
+              try {
+                component.destroy()
+              } catch (error) {
+                console.warn('[VariableSuggestion] Error destroying ReactRenderer:', error)
+              }
+              component = null
+            }
+          }
+
           return {
             update: (view, prevState) => {
               const pluginState = pluginKey.getState(view.state)
@@ -132,101 +155,99 @@ export const VariableSuggestion = Extension.create<VariableSuggestionOptions>({
 
               // Close menu if becoming inactive
               if (!active && prevActive) {
-                if (popup && popup[0]) {
-                  popup[0].destroy()
-                }
-                component?.destroy()
-                popup = null
-                component = null
+                cleanupPopup() // ✅ Use helper
                 return
               }
 
               // Create menu if becoming active
               if (active && !prevActive && range) {
+                cleanupPopup() // ✅ Cleanup any previous instances first
+
                 const searchQuery = query.replace('@', '').toLowerCase()
                 const filteredVariables = options.variables.filter((v) =>
                   v.name.toLowerCase().includes(searchQuery)
                 )
 
-                component = new ReactRenderer(VariableSuggestionMenu, {
-                  props: {
-                    variables: filteredVariables,
-                    query: searchQuery,
-                    onSelect: (variable: Variable) => {
-                      if (range) {
-                        // Delete the @ and search text
-                        view.dispatch(
-                          view.state.tr.deleteRange(range.from, range.to)
-                        )
+                try {
+                  component = new ReactRenderer(VariableSuggestionMenu, {
+                    props: {
+                      variables: filteredVariables,
+                      query: searchQuery,
+                      onSelect: (variable: Variable) => {
+                        if (range) {
+                          // Delete the @ and search text
+                          view.dispatch(
+                            view.state.tr.deleteRange(range.from, range.to)
+                          )
 
-                        // Insert the variable node
-                        editor
-                          .chain()
-                          .focus()
-                          .insertVariable({
-                            variableId: variable.id,
-                            variableName: variable.name,
-                          })
-                          .run()
+                          // Insert the variable node
+                          editor
+                            .chain()
+                            .focus()
+                            .insertVariable({
+                              variableId: variable.id,
+                              variableName: variable.name,
+                            })
+                            .run()
 
-                        // Callback
-                        options.onSelect?.(variable.id)
+                          // Callback
+                          options.onSelect?.(variable.id)
 
-                        // Close menu
-                        if (popup && popup[0]) {
-                          popup[0].destroy()
+                          // ✅ Cleanup after selection
+                          cleanupPopup()
                         }
-                        component?.destroy()
-                        popup = null
-                        component = null
-                      }
+                      },
+                      onClose: () => {
+                        cleanupPopup() // ✅ Cleanup on close
+                      },
                     },
-                    onClose: () => {
-                      if (popup && popup[0]) {
-                        popup[0].destroy()
-                      }
-                      component?.destroy()
-                      popup = null
-                      component = null
-                    },
-                  },
-                  editor,
-                })
+                    editor,
+                  })
 
-                popup = tippy('body', {
-                  getReferenceClientRect: () => {
-                    const { from } = range
-                    const coords = view.coordsAtPos(from)
-                    return new DOMRect(coords.left, coords.top, 0, coords.bottom - coords.top)
-                  },
-                  appendTo: () => document.body,
-                  content: component.element,
-                  showOnCreate: true,
-                  interactive: true,
-                  trigger: 'manual',
-                  placement: 'bottom-start',
-                  maxWidth: 'none',
-                })
+                  popup = tippy('body', {
+                    getReferenceClientRect: () => {
+                      const { from } = range
+                      const coords = view.coordsAtPos(from)
+                      return new DOMRect(coords.left, coords.top, 0, coords.bottom - coords.top)
+                    },
+                    appendTo: () => document.body,
+                    content: component.element,
+                    showOnCreate: true,
+                    interactive: true,
+                    trigger: 'manual',
+                    placement: 'bottom-start',
+                    maxWidth: 'none',
+                    // ✅ Additional cleanup configuration
+                    onHidden: () => {
+                      cleanupPopup()
+                    },
+                  })
+                } catch (error) {
+                  console.error('[VariableSuggestion] Error creating suggestion menu:', error)
+                  cleanupPopup() // ✅ Cleanup on error
+                }
               }
 
               // Update menu if query changed
               if (active && component) {
-                const searchQuery = query.replace('@', '').toLowerCase()
-                const filteredVariables = options.variables.filter((v) =>
-                  v.name.toLowerCase().includes(searchQuery)
-                )
-                component.updateProps({
-                  variables: filteredVariables,
-                  query: searchQuery,
-                })
+                try {
+                  const searchQuery = query.replace('@', '').toLowerCase()
+                  const filteredVariables = options.variables.filter((v) =>
+                    v.name.toLowerCase().includes(searchQuery)
+                  )
+                  component.updateProps({
+                    variables: filteredVariables,
+                    query: searchQuery,
+                  })
+                } catch (error) {
+                  console.error('[VariableSuggestion] Error updating suggestion menu:', error)
+                  cleanupPopup() // ✅ Cleanup if update fails
+                }
               }
             },
 
             destroy: () => {
-              if (popup && popup[0]) {
-                popup[0].destroy()
-              }
-              component?.destroy()
+              cleanupPopup() // ✅ Complete cleanup on destroy
             },
           }
         },

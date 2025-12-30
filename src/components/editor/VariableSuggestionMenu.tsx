@@ -63,8 +63,12 @@ export const VariableSuggestionMenu = React.forwardRef<
     }
   }, [selectedIndex])
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
+  // Use ref to maintain stable reference for event handler
+  const handleKeyDownRef = useRef<(e: KeyboardEvent) => void>()
+
+  // Update the ref with current values
+  useEffect(() => {
+    handleKeyDownRef.current = (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault()
         setSelectedIndex((prev) =>
@@ -83,16 +87,20 @@ export const VariableSuggestionMenu = React.forwardRef<
         e.preventDefault()
         onClose()
       }
-    },
-    [flattenedVariables, selectedIndex, onSelect, onClose]
-  )
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [handleKeyDown])
+  })
+
+  // Add event listener only once with stable handler
+  useEffect(() => {
+    const stableHandler = (e: KeyboardEvent) => {
+      handleKeyDownRef.current?.(e)
+    }
+
+    document.addEventListener('keydown', stableHandler)
+    return () => {
+      document.removeEventListener('keydown', stableHandler)
+    }
+  }, []) // ✅ Only runs once on mount/unmount
 
   // Format variable value for display
   const formatValue = (variable: Variable): string => {
@@ -175,7 +183,7 @@ export const VariableSuggestionMenu = React.forwardRef<
                       className={cn(
                         'mx-2 px-3 py-2 rounded-md cursor-pointer flex items-start gap-3 transition-colors',
                         isSelected
-                          ? 'bg-primary text-white'
+                          ? 'bg-blue-600 dark:bg-blue-500 text-white'
                           : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       )}
                     >

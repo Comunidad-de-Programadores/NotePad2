@@ -10,10 +10,11 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogClose,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
-import { AlertCircle, Calendar, Hash, Type, Palette, Clock, Globe, FileText } from 'lucide-react'
+import { AlertCircle, Calendar, Hash, Type, Palette, Clock, Globe, FileText, X } from 'lucide-react'
 
 interface VariableModalProps {
   pageId: string
@@ -204,21 +205,34 @@ export function VariableModal({ pageId }: VariableModalProps) {
 
   return (
     <Dialog open={showVariableModal} onOpenChange={setShowVariableModal}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>
-            {editingVariable ? 'Editar Variable' : 'Nueva Variable'}
-          </DialogTitle>
-          <DialogDescription>
-            {editingVariable
-              ? `Edita los valores de la variable. ${usageCount} ${usageCount === 1 ? 'uso' : 'usos'} en este documento.`
-              : 'Crea una variable reutilizable para tu documento.'}
-          </DialogDescription>
-        </DialogHeader>
+      <DialogContent className="sm:max-w-lg max-h-[85vh] overflow-hidden flex flex-col p-0">
+        {/* Header with Icon */}
+        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+              <Palette className="w-5 h-5 text-accent" />
+            </div>
+            <div>
+              <DialogTitle className="text-xl font-semibold text-text-primary">
+                {editingVariable ? 'Editar Variable' : 'Nueva Variable'}
+              </DialogTitle>
+              <DialogDescription className="text-sm text-text-secondary mt-0.5">
+                {editingVariable
+                  ? `Edita los valores de la variable. ${usageCount} ${usageCount === 1 ? 'uso' : 'usos'} en este documento.`
+                  : 'Crea una variable reutilizable para tu documento.'}
+              </DialogDescription>
+            </div>
+          </div>
+          <DialogClose className="rounded-md p-2 hover:bg-surface transition-colors">
+            <X className="w-5 h-5 text-text-secondary" />
+          </DialogClose>
+        </div>
 
-        <div className="space-y-4 py-4">
-          {/* Name Input */}
-          <div>
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="space-y-4">
+            {/* Name Input */}
+            <div>
             <label className="block text-sm font-medium text-text-primary mb-1.5">
               Nombre <span className="text-red-500">*</span>
             </label>
@@ -425,16 +439,20 @@ export function VariableModal({ pageId }: VariableModalProps) {
               </div>
             </div>
           )}
+          </div>
         </div>
 
-        <DialogFooter>
+        {/* Footer */}
+        <div className="border-t border-gray-200 dark:border-gray-700 p-6">
+          <DialogFooter>
           <Button onClick={handleClose} variant="outline" size="sm">
             Cancelar
           </Button>
           <Button onClick={handleSave} size="sm">
             {editingVariable ? 'Guardar' : 'Crear'}
           </Button>
-        </DialogFooter>
+          </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   )

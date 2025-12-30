@@ -4,7 +4,7 @@
  * Module 12: HU-043, HU-052 (Loading States)
  */
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, FileText, Code, FileCode, File, Download } from 'lucide-react';
 import { useNotesStore } from '@/store/useNotesStore';
@@ -41,6 +41,18 @@ export function ExportModal({ isOpen, onClose, page }: ExportModalProps) {
 
   const [isExporting, setIsExporting] = useState(false);
   const [progress, setProgress] = useState<ExportProgress | null>(null);
+
+  // ✅ Refs for timeout cleanup
+  const urlTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // ✅ Cleanup timeouts on unmount
+  useEffect(() => {
+    return () => {
+      if (urlTimeoutRef.current) clearTimeout(urlTimeoutRef.current);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
+  }, []);
 
   // Get sub-pages
   const subPages = notes.filter(n => n.parentId === page.id);
@@ -134,14 +146,21 @@ export function ExportModal({ isOpen, onClose, page }: ExportModalProps) {
       if (openAfterExport && selectedFormat !== 'json') {
         const url = URL.createObjectURL(blob);
         window.open(url, '_blank');
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        // ✅ Use ref for cleanup
+        urlTimeoutRef.current = setTimeout(() => {
+          URL.revokeObjectURL(url);
+          urlTimeoutRef.current = null;
+        }, 1000);
       }
 
       // Close modal after a short delay
-      setTimeout(() => {
+      // ✅ Use ref for cleanup
+      closeTimeoutRef.current = setTimeout(() => {
         onClose();
         setIsExporting(false);
         setProgress(null);
+        closeTimeoutRef.current = null;
       }, 1500);
     } catch (error) {
       console.error('Export error:', error);

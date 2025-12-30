@@ -53,10 +53,10 @@ const VariableNodeView = ({ node }: any) => {
     <NodeViewWrapper as="span" className="variable-node">
       <span
         onClick={handleClick}
-        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 text-primary cursor-pointer hover:bg-primary/20 transition-colors"
+        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 cursor-pointer hover:bg-blue-200 dark:hover:bg-blue-800/40 transition-colors border border-blue-200 dark:border-blue-700/50"
         data-variable-id={variableId}
         data-variable-name={variableName}
-        title={`Variable: ${variableName}${variable?.description ? `\n${variable.description}` : ''}\nCtrl/Cmd + Click to edit`}
+        title={`Variable: ${variableName}${variable?.description ? `\n${variable.description}` : ''}\nCtrl/Cmd + Click para editar`}
       >
         <span className="text-xs">📌</span>
         <span className="text-sm font-medium">{displayValue}</span>
@@ -119,7 +119,8 @@ export const VariableExtension = Node.create<VariableOptions>({
   },
 
   renderHTML({ HTMLAttributes }) {
-    return ['span', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes), 0]
+    // ✅ No content hole (0) because this is an atom node (no children allowed)
+    return ['span', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes)]
   },
 
   addNodeView() {

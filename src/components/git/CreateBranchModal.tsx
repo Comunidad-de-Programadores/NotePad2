@@ -79,22 +79,40 @@ export function CreateBranchModal({
 
     setIsValidating(true);
 
+    // ✅ Flag to prevent state updates after unmount
+    let isCancelled = false;
+
     const timer = setTimeout(async () => {
       try {
+        // ✅ Check if cancelled before validation
+        if (isCancelled) return;
+
         const result = await validateBranchName(name.trim());
-        setValidation(result);
+
+        // ✅ Only update state if not cancelled
+        if (!isCancelled) {
+          setValidation(result);
+        }
       } catch (error) {
-        console.error('Error validating branch name:', error);
-        setValidation({
-          valid: false,
-          error: 'Error al validar el nombre',
-        });
+        if (!isCancelled) {
+          console.error('Error validating branch name:', error);
+          setValidation({
+            valid: false,
+            error: 'Error al validar el nombre',
+          });
+        }
       } finally {
-        setIsValidating(false);
+        if (!isCancelled) {
+          setIsValidating(false);
+        }
       }
     }, 300);
 
-    return () => clearTimeout(timer);
+    // ✅ Cleanup: cancel ongoing validation
+    return () => {
+      isCancelled = true;
+      clearTimeout(timer);
+    };
   }, [name, validateBranchName]);
 
   const handleSubmit = async (e: React.FormEvent) => {

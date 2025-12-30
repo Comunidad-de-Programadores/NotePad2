@@ -69,7 +69,8 @@ interface PageEditorProps {
 
 export function PageEditor({ page }: PageEditorProps) {
   const { t } = useTranslation()
-  const { updateNote, saveVersion, notes, selectNote, getProjectPages, getAllVariables } = useNotesStore()
+  const { updateNote, saveVersion, notes, selectNote, getProjectPages } = useNotesStore()
+  const projects = useNotesStore((state) => state.projects)
   const { recentBlocks, addRecentBlock, setSearchPanelOpen, setSearchPanelMode, focusModeEnabled } = useAppStore()
   const [isSaving, setIsSaving] = useState(false)
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -78,7 +79,18 @@ export function PageEditor({ page }: PageEditorProps) {
   const lastVersionSaveRef = useRef<number>(Date.now())
 
   // HU-101: Get all variables (local + global) for the variable suggestion extension
-  const pageVariables = useMemo(() => getAllVariables(page.id), [page.id, getAllVariables])
+  // ✅ FIX: Subscribe to notes and projects directly so variables update in real-time
+  const pageVariables = useMemo(() => {
+    const currentNote = notes.find((n) => n.id === page.id)
+    if (!currentNote) return []
+
+    const localVariables = currentNote.variables || []
+    const project = projects.find((p) => p.id === currentNote.projectId)
+    const globalVariables = project?.variables || []
+
+    // Return local variables first, then global variables
+    return [...localVariables, ...globalVariables]
+  }, [page.id, notes, projects])
 
   const editor = useEditor({
     extensions: [

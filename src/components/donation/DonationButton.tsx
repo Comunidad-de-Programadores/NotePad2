@@ -13,12 +13,26 @@ export function DonationButton() {
 
   // Pulse animation every 30 seconds
   useEffect(() => {
+    // ✅ Set to track all active timeouts
+    const activeTimeouts = new Set<NodeJS.Timeout>()
+
     const interval = setInterval(() => {
       setShouldPulse(true)
-      setTimeout(() => setShouldPulse(false), 2000) // Pulse for 2 seconds
+
+      const timeout = setTimeout(() => {
+        setShouldPulse(false)
+        activeTimeouts.delete(timeout) // ✅ Remove when done
+      }, 2000) // Pulse for 2 seconds
+
+      activeTimeouts.add(timeout) // ✅ Track timeout
     }, 30000) // Every 30 seconds
 
-    return () => clearInterval(interval)
+    // ✅ Cleanup all timers on unmount
+    return () => {
+      clearInterval(interval)
+      activeTimeouts.forEach(timeout => clearTimeout(timeout))
+      activeTimeouts.clear()
+    }
   }, [])
 
   // Don't render if user has hidden the button

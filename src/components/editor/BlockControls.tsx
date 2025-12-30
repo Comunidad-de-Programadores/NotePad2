@@ -72,7 +72,15 @@ export function BlockControls({ editor, activeIndex, overIndex, dragDirection }:
    */
   useEffect(() => {
     const editorElement = document.querySelector('.ProseMirror')
-    if (!editorElement) return
+
+    // ✅ Robust null check with warning
+    if (!editorElement) {
+      console.warn('[BlockControls] ProseMirror element not found')
+      return // No cleanup needed if no element
+    }
+
+    // ✅ Type assertion for safety
+    const element = editorElement as HTMLElement
 
     // Handler de mousemove (detecta hover)
     const handleMouseMove = (e: MouseEvent) => {
@@ -139,15 +147,16 @@ export function BlockControls({ editor, activeIndex, overIndex, dragDirection }:
     }
 
     // Registrar event listeners
-    editorElement.addEventListener('mousemove', handleMouseMove)
-    editorElement.addEventListener('mouseleave', handleMouseLeave)
+    element.addEventListener('mousemove', handleMouseMove)
+    element.addEventListener('mouseleave', handleMouseLeave)
 
     // ✅ CLEANUP CRÍTICO - Previene memory leaks
     return () => {
-      editorElement.removeEventListener('mousemove', handleMouseMove)
-      editorElement.removeEventListener('mouseleave', handleMouseLeave)
+      element.removeEventListener('mousemove', handleMouseMove)
+      element.removeEventListener('mouseleave', handleMouseLeave)
       if (hideTimeoutRef.current) {
         clearTimeout(hideTimeoutRef.current)
+        hideTimeoutRef.current = null
       }
     }
   }, [hoveredBlock?.element, isHoveringControls])
