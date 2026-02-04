@@ -117,8 +117,8 @@ export function Sidebar() {
           duration: getAnimationDuration(animationDuration.normal) / 1000,
           ease: [0.4, 0, 0.2, 1]
         }}
-        className={`h-screen bg-surface/98 backdrop-blur-md border-r border-border flex flex-col shadow-2xl ${
-          isMobile ? 'fixed left-0 top-0 z-50 max-w-[320px]' : 'relative bg-surface'
+        className={`h-full bg-surface/98 backdrop-blur-md border-r border-border flex flex-col shadow-2xl ${
+          isMobile ? 'fixed left-0 top-0 z-50 max-w-[320px] h-screen' : 'relative bg-surface'
         }`}
       >
       {/* Header */}

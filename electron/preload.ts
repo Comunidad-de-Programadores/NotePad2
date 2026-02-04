@@ -303,6 +303,20 @@ contextBridge.exposeInMainWorld('electronAPI', {
     },
   },
 
+  // Window control API for custom titlebar
+  window: {
+    minimize: () => ipcRenderer.invoke('window-minimize'),
+    maximize: () => ipcRenderer.invoke('window-maximize'),
+    close: () => ipcRenderer.invoke('window-close'),
+    isMaximized: () => ipcRenderer.invoke('window-is-maximized'),
+    onMaximizedChange: (callback: (isMaximized: boolean) => void) => {
+      ipcRenderer.on('window-maximized-change', (_event, isMaximized) => callback(isMaximized))
+    },
+    removeMaximizedChangeListener: () => {
+      ipcRenderer.removeAllListeners('window-maximized-change')
+    },
+  },
+
   // Platform info
   platform: process.platform,
 
@@ -514,6 +528,15 @@ export interface ElectronAPI {
     onCrashImminent: (callback: () => void) => void
     removeEmergencySavesListener: () => void
     removeCrashImminentListener: () => void
+  }
+  // Window control API for custom titlebar
+  window: {
+    minimize: () => Promise<void>
+    maximize: () => Promise<void>
+    close: () => Promise<void>
+    isMaximized: () => Promise<boolean>
+    onMaximizedChange: (callback: (isMaximized: boolean) => void) => void
+    removeMaximizedChangeListener: () => void
   }
   platform: string
   versions: {
