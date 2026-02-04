@@ -35,6 +35,7 @@ import { SearchExtension } from '@/extensions/SearchExtension'
 import { VariableExtension } from '@/extensions/VariableExtension'
 import { VariableSuggestion } from '@/extensions/VariableSuggestion'
 import { CommentMark } from '@/extensions/CommentMark'
+import { MultiCursorExtension } from '@/extensions/MultiCursorExtension'
 import { FloatingFormatMenu } from '@/components/editor/FloatingFormatMenu'
 import { BlockControls } from '@/components/editor/BlockControls'
 import { DndContext, DragOverlay, closestCenter } from '@dnd-kit/core'
@@ -177,6 +178,8 @@ export function PageEditor({ page }: PageEditorProps) {
       }),
       // Comments extension (HU-047)
       CommentMark,
+      // Multi-cursor extension (Alt+Click like VS Code)
+      MultiCursorExtension,
       // Drag handles extension (HU-046) - DISABLED: Causes freezing
       // DragHandle,
     ],

@@ -294,3 +294,86 @@ del {
   padding: 8px;
   margin: -8px;
 }
+
+/* ============================================
+   Multi-Cursor Styles (Alt+Click like VS Code)
+   ============================================ */
+
+/* Multi-cursor widget */
+.multi-cursor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1.2em;
+  vertical-align: text-bottom;
+  pointer-events: none;
+}
+
+.multi-cursor::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: var(--color-accent, #3b82f6);
+  animation: multi-cursor-blink 1s ease-in-out infinite;
+  border-radius: 1px;
+  box-shadow: 0 0 2px var(--color-accent, #3b82f6);
+}
+
+/* Cursor blink animation */
+@keyframes multi-cursor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Dark mode adjustments */
+.dark .multi-cursor::before {
+  box-shadow: 0 0 4px var(--color-accent, #60a5fa);
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .multi-cursor::before {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Multi-cursor indicator in status bar (optional) */
+.multi-cursor-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background-color: var(--color-accent, #3b82f6);
+  color: white;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.multi-cursor-indicator::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: multi-cursor-indicator-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes multi-cursor-indicator-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}

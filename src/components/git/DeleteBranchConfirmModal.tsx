@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, AlertTriangle, AlertCircle, Trash2, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -25,6 +26,7 @@ export function DeleteBranchConfirmModal({
   hasUnmergedCommits,
   isDeleting,
 }: DeleteBranchConfirmModalProps) {
+  const { t } = useTranslation();
   const [forceDelete, setForceDelete] = useState(false);
 
   // Reset force delete when modal opens/closes
@@ -74,14 +76,14 @@ export function DeleteBranchConfirmModal({
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
               <h2 className="text-lg font-semibold text-red-600 dark:text-red-400">
-                Eliminar Rama
+                {t('git.deleteBranch.title')}
               </h2>
             </div>
             <button
               onClick={onClose}
               disabled={isDeleting}
               className="p-1 hover:bg-red-500/20 rounded transition-colors disabled:opacity-50"
-              aria-label="Cerrar"
+              aria-label={t('common.close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -90,7 +92,7 @@ export function DeleteBranchConfirmModal({
           {/* Content */}
           <div className="p-4 space-y-4">
             <p className="text-sm">
-              ¿Estás seguro de que deseas eliminar la rama:
+              {t('git.deleteBranch.confirmText')}
             </p>
 
             <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg">
@@ -104,10 +106,9 @@ export function DeleteBranchConfirmModal({
                 <div className="flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-orange-600 dark:text-orange-400 mt-0.5 flex-shrink-0" />
                   <div className="text-xs text-orange-600 dark:text-orange-400">
-                    <p className="font-medium">Advertencia: Commits no fusionados</p>
+                    <p className="font-medium">{t('git.deleteBranch.unmergedWarning')}</p>
                     <p className="mt-1">
-                      Esta rama tiene commits que no han sido fusionados. Eliminarla resultará en
-                      la pérdida permanente de estos cambios.
+                      {t('git.deleteBranch.unmergedText')}
                     </p>
                   </div>
                 </div>
@@ -123,7 +124,7 @@ export function DeleteBranchConfirmModal({
                     disabled={isDeleting}
                   />
                   <label htmlFor="force-delete" className="text-xs font-medium cursor-pointer">
-                    Entiendo y quiero forzar la eliminación de todos modos
+                    {t('git.deleteBranch.forceDelete')}
                   </label>
                 </div>
               </div>
@@ -132,7 +133,7 @@ export function DeleteBranchConfirmModal({
             <div className="p-3 bg-red-500/5 border border-red-500/10 rounded-lg">
               <p className="text-xs text-muted-foreground flex items-center gap-1">
                 <AlertCircle className="w-3 h-3" />
-                <span className="font-medium">Esta acción no se puede deshacer.</span>
+                <span className="font-medium">{t('git.deleteBranch.cannotUndo')}</span>
               </p>
             </div>
           </div>
@@ -144,7 +145,7 @@ export function DeleteBranchConfirmModal({
               disabled={isDeleting}
               className="flex-1 px-4 py-2 border border-border rounded-md hover:bg-accent/10 transition-colors disabled:opacity-50"
             >
-              Cancelar
+              {t('common.cancel')}
             </button>
             <button
               onClick={handleConfirm}
@@ -159,12 +160,12 @@ export function DeleteBranchConfirmModal({
               {isDeleting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Eliminando...</span>
+                  <span>{t('git.deleteBranch.deleting')}</span>
                 </>
               ) : (
                 <>
                   <Trash2 className="w-4 h-4" />
-                  <span>Eliminar Rama</span>
+                  <span>{t('git.deleteBranch.deleteButton')}</span>
                 </>
               )}
             </button>

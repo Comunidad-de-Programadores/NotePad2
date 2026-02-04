@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGit } from '@/hooks/useGit';
 import { useToast } from '@/contexts/ToastProvider';
 import {
@@ -24,6 +25,7 @@ import { DeleteBranchConfirmModal } from './DeleteBranchConfirmModal';
 import { BranchComparisonModal } from './BranchComparisonModal';
 
 export function BranchesTab() {
+  const { t } = useTranslation();
   const { addToast } = useToast();
   const {
     status,
@@ -64,9 +66,7 @@ export function BranchesTab() {
       const hasChanges = await checkUncommittedChanges();
 
       if (hasChanges) {
-        const shouldStash = confirm(
-          'Tienes cambios sin commit. ¿Deseas guardarlos en stash antes de cambiar de rama?'
-        );
+        const shouldStash = confirm(t('git.branches.switchConfirm'));
         if (!shouldStash) return;
       }
 
@@ -76,22 +76,22 @@ export function BranchesTab() {
 
       if (result.success) {
         addToast({
-          title: 'Rama cambiada',
-          description: `Ahora estás en la rama "${branchName}"`,
+          title: t('git.branches.switched'),
+          description: t('git.branches.switchedTo', { branchName }),
           type: 'success',
         });
         await refresh();
       } else {
         addToast({
-          title: 'Error al cambiar de rama',
-          description: result.error || 'Error desconocido',
+          title: t('git.branches.switchError'),
+          description: result.error || t('git.unknownError'),
           type: 'error',
         });
       }
     } catch (error) {
       addToast({
-        title: 'Error al cambiar de rama',
-        description: error instanceof Error ? error.message : 'Error desconocido',
+        title: t('git.branches.switchError'),
+        description: error instanceof Error ? error.message : t('git.unknownError'),
         type: 'error',
       });
     } finally {
@@ -116,8 +116,8 @@ export function BranchesTab() {
 
       if (result.success) {
         addToast({
-          title: 'Rama eliminada',
-          description: `La rama "${branchToDelete}" fue eliminada exitosamente`,
+          title: t('git.branches.deleted'),
+          description: t('git.branches.deletedSuccess', { branchName: branchToDelete }),
           type: 'success',
         });
         setShowDeleteModal(false);
@@ -125,15 +125,15 @@ export function BranchesTab() {
         await refresh();
       } else {
         addToast({
-          title: 'Error al eliminar rama',
-          description: result.error || 'Error desconocido',
+          title: t('git.branches.deleteError'),
+          description: result.error || t('git.unknownError'),
           type: 'error',
         });
       }
     } catch (error) {
       addToast({
-        title: 'Error al eliminar rama',
-        description: error instanceof Error ? error.message : 'Error desconocido',
+        title: t('git.branches.deleteError'),
+        description: error instanceof Error ? error.message : t('git.unknownError'),
         type: 'error',
       });
     } finally {
@@ -162,7 +162,7 @@ export function BranchesTab() {
         <div>
           <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
             <GitBranch className="w-4 h-4" />
-            Rama actual
+            {t('git.branches.current')}
           </h3>
           <div className="p-3 rounded-lg border-2 border-accent bg-accent/10">
             <div className="flex items-center justify-between mb-2">
@@ -170,23 +170,23 @@ export function BranchesTab() {
                 <Check className="w-4 h-4 text-accent" />
                 <span className="font-medium">{currentBranch}</span>
               </div>
-              <span className="text-xs px-2 py-1 bg-accent/20 rounded font-medium">ACTUAL</span>
+              <span className="text-xs px-2 py-1 bg-accent/20 rounded font-medium">{t('git.branches.currentLabel')}</span>
             </div>
             <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
               {status?.ahead ? (
                 <span className="flex items-center gap-1">
                   <span className="text-green-600 dark:text-green-400">↑ {status.ahead}</span>
-                  <span>adelante</span>
+                  <span>{t('git.status.ahead')}</span>
                 </span>
               ) : null}
               {status?.behind ? (
                 <span className="flex items-center gap-1">
                   <span className="text-orange-600 dark:text-orange-400">↓ {status.behind}</span>
-                  <span>atrás</span>
+                  <span>{t('git.status.behind')}</span>
                 </span>
               ) : null}
               {!status?.ahead && !status?.behind && (
-                <span className="text-green-600 dark:text-green-400">✓ Sincronizado</span>
+                <span className="text-green-600 dark:text-green-400">✓ {t('git.status.synced')}</span>
               )}
             </div>
 
@@ -203,7 +203,7 @@ export function BranchesTab() {
                 )}
               >
                 <GitMerge className="w-3.5 h-3.5" />
-                <span>Fusionar aquí</span>
+                <span>{t('git.branches.mergeHere')}</span>
               </button>
               <button
                 onClick={() => setShowComparisonModal(true)}
@@ -216,7 +216,7 @@ export function BranchesTab() {
                 )}
               >
                 <GitFork className="w-3.5 h-3.5" />
-                <span>Comparar</span>
+                <span>{t('git.branches.compare')}</span>
               </button>
             </div>
           </div>
@@ -227,7 +227,7 @@ export function BranchesTab() {
           <div>
             <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
               <GitFork className="w-4 h-4" />
-              Todas las ramas ({branches.length})
+              {t('git.branches.all')} ({branches.length})
             </h3>
             <div className="space-y-2">
               {branches
@@ -250,7 +250,7 @@ export function BranchesTab() {
                         <button
                           onClick={() => handleSwitchBranch(branch.name)}
                           disabled={isOperating}
-                          title="Cambiar a esta rama"
+                          title={t('git.branches.switchToThis')}
                           className={cn(
                             'p-1.5 text-xs rounded hover:bg-blue-500/10',
                             'text-blue-600 dark:text-blue-400',
@@ -262,7 +262,7 @@ export function BranchesTab() {
                         <button
                           onClick={() => handleMergeBranch(branch.name)}
                           disabled={isOperating}
-                          title="Fusionar esta rama"
+                          title={t('git.branches.mergeThis')}
                           className={cn(
                             'p-1.5 text-xs rounded hover:bg-purple-500/10',
                             'text-purple-600 dark:text-purple-400',
@@ -274,7 +274,7 @@ export function BranchesTab() {
                         <button
                           onClick={() => handleDeleteBranch(branch.name)}
                           disabled={isOperating}
-                          title="Eliminar esta rama"
+                          title={t('git.branches.deleteThis')}
                           className={cn(
                             'p-1.5 text-xs rounded hover:bg-red-500/10',
                             'text-red-600 dark:text-red-400',
@@ -291,8 +291,8 @@ export function BranchesTab() {
               {branches.filter((b) => !b.current).length === 0 && (
                 <div className="p-6 text-center text-sm text-muted-foreground">
                   <GitBranch className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                  <p>Solo existe la rama actual</p>
-                  <p className="text-xs mt-1">Crea una nueva rama para comenzar</p>
+                  <p>{t('git.branches.onlyCurrentExists')}</p>
+                  <p className="text-xs mt-1">{t('git.branches.createNewHint')}</p>
                 </div>
               )}
             </div>
@@ -303,7 +303,7 @@ export function BranchesTab() {
         <div>
           <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
             <GitFork className="w-4 h-4" />
-            Repositorio remoto
+            {t('git.branches.remoteRepo')}
           </h3>
           {hasRemote ? (
             <div className="p-3 rounded-lg border border-border bg-accent/5">
@@ -323,10 +323,10 @@ export function BranchesTab() {
                 <AlertCircle className="w-4 h-4 text-muted-foreground mt-0.5" />
                 <div className="flex-1">
                   <p className="text-xs text-muted-foreground">
-                    No hay repositorio remoto configurado
+                    {t('git.branches.noRemoteConfigured')}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Puedes agregar uno en la pestaña Remote
+                    {t('git.branches.addRemoteHint')}
                   </p>
                 </div>
               </div>
@@ -337,17 +337,17 @@ export function BranchesTab() {
         {/* User config */}
         {config && (config.userName || config.userEmail) && (
           <div>
-            <h3 className="text-sm font-medium mb-3">Configuración</h3>
+            <h3 className="text-sm font-medium mb-3">{t('git.branches.configuration')}</h3>
             <div className="p-3 rounded-lg border border-border bg-accent/5 space-y-2">
               {config.userName && (
                 <div>
-                  <p className="text-xs text-muted-foreground">Nombre</p>
+                  <p className="text-xs text-muted-foreground">{t('git.remote.name')}</p>
                   <p className="text-sm">{config.userName}</p>
                 </div>
               )}
               {config.userEmail && (
                 <div>
-                  <p className="text-xs text-muted-foreground">Email</p>
+                  <p className="text-xs text-muted-foreground">{t('common.email', 'Email')}</p>
                   <p className="text-sm">{config.userEmail}</p>
                 </div>
               )}
@@ -369,7 +369,7 @@ export function BranchesTab() {
           )}
         >
           <Plus className="w-4 h-4" />
-          <span>Nueva Rama</span>
+          <span>{t('git.branches.newBranch')}</span>
         </button>
         <button
           onClick={() => setShowComparisonModal(true)}
@@ -382,7 +382,7 @@ export function BranchesTab() {
           )}
         >
           <GitFork className="w-4 h-4" />
-          <span>Comparar Ramas</span>
+          <span>{t('git.branches.compareBranches')}</span>
         </button>
       </div>
 

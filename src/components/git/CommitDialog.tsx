@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, AlertCircle, Check, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,6 +16,7 @@ interface CommitDialogProps {
 }
 
 export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogProps) {
+  const { t } = useTranslation();
   const [message, setMessage] = useState('');
   const [description, setDescription] = useState('');
   const [amendLast, setAmendLast] = useState(false);
@@ -32,7 +34,7 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
     if (trimmed.length < 3) {
       return {
         type: 'error' as const,
-        message: 'El mensaje debe tener al menos 3 caracteres',
+        message: t('git.commit.messageMinLength'),
       };
     }
 
@@ -45,14 +47,14 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
     if (badPatterns.some((pattern) => pattern.test(trimmed))) {
       return {
         type: 'warning' as const,
-        message: 'Intenta usar un mensaje más descriptivo',
+        message: t('git.commit.messageBetterDesc'),
       };
     }
 
     if (trimmed.length >= 10 && /^[A-Z]/.test(trimmed)) {
       return {
         type: 'success' as const,
-        message: '¡Buen mensaje de commit!',
+        message: t('git.commit.messageGood'),
       };
     }
 
@@ -98,12 +100,12 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
         >
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-border">
-            <h2 className="text-lg font-semibold">Crear Commit</h2>
+            <h2 className="text-lg font-semibold">{t('git.commit.createTitle')}</h2>
             <button
               onClick={onClose}
               disabled={isCommitting}
               className="p-1 hover:bg-accent rounded-md transition-colors disabled:opacity-50"
-              aria-label="Close"
+              aria-label={t('common.close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -114,14 +116,14 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
             {/* Commit message */}
             <div>
               <label htmlFor="commit-message" className="block text-sm font-medium mb-2">
-                Mensaje del commit *
+                {t('git.commit.messageLabel')} *
               </label>
               <input
                 id="commit-message"
                 type="text"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Agregué nueva sección..."
+                placeholder={t('git.commit.messagePlaceholder')}
                 disabled={isCommitting}
                 autoFocus
                 className={cn(
@@ -153,13 +155,13 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
             {/* Description (optional) */}
             <div>
               <label htmlFor="commit-description" className="block text-sm font-medium mb-2">
-                Descripción (opcional)
+                {t('git.commit.descriptionLabel')}
               </label>
               <textarea
                 id="commit-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Detalles adicionales sobre los cambios..."
+                placeholder={t('git.commit.descriptionPlaceholder')}
                 disabled={isCommitting}
                 rows={3}
                 className={cn(
@@ -181,25 +183,25 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
                 className="w-4 h-4 rounded border-border text-accent focus:ring-accent disabled:opacity-50"
               />
               <label htmlFor="amend-last" className="text-sm text-muted-foreground">
-                Modificar último commit
+                {t('git.commit.amendLast')}
               </label>
             </div>
 
             {/* Good commit examples */}
             <div className="p-3 bg-accent/10 border border-border rounded-lg">
-              <p className="text-xs font-medium mb-2">Ejemplos de buenos mensajes:</p>
+              <p className="text-xs font-medium mb-2">{t('git.commit.goodExamples')}</p>
               <ul className="text-xs text-muted-foreground space-y-1">
                 <li className="flex items-start gap-1.5">
                   <Check className="w-3 h-3 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                  <span>"Agregué sección de conclusiones"</span>
+                  <span>"{t('git.commit.example1')}"</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <Check className="w-3 h-3 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                  <span>"Corregí errores ortográficos en capítulo 3"</span>
+                  <span>"{t('git.commit.example2')}"</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <Check className="w-3 h-3 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                  <span>"Actualicé fechas del proyecto"</span>
+                  <span>"{t('git.commit.example3')}"</span>
                 </li>
               </ul>
             </div>
@@ -216,7 +218,7 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
                   'disabled:opacity-50 disabled:cursor-not-allowed'
                 )}
               >
-                Cancelar
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
@@ -227,7 +229,7 @@ export function CommitDialog({ onClose, onCommit, isCommitting }: CommitDialogPr
                   'disabled:opacity-50 disabled:cursor-not-allowed'
                 )}
               >
-                {isCommitting ? 'Guardando...' : 'Commit'}
+                {isCommitting ? t('git.commit.saving') : t('git.commit.title')}
                 {!isCommitting && (
                   <span className="ml-2 text-xs opacity-60">(Ctrl+Enter)</span>
                 )}

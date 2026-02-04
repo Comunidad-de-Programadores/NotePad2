@@ -3,6 +3,7 @@
  * Loading indicator for operations
  */
 
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { prefersReducedMotion } from '@/lib/animations'
 
@@ -13,7 +14,9 @@ interface SpinnerProps {
 }
 
 export function Spinner({ size = 'md', className, label }: SpinnerProps) {
+  const { t } = useTranslation()
   const shouldAnimate = !prefersReducedMotion()
+  const defaultLabel = t('ui.loading')
 
   const sizeClasses = {
     sm: 'w-4 h-4 border-2',
@@ -31,9 +34,9 @@ export function Spinner({ size = 'md', className, label }: SpinnerProps) {
           className
         )}
         role="status"
-        aria-label={label || 'Cargando'}
+        aria-label={label || defaultLabel}
       >
-        <span className="sr-only">{label || 'Cargando...'}</span>
+        <span className="sr-only">{label || `${defaultLabel}...`}</span>
       </div>
       {label && <span className="text-sm text-text-secondary">{label}</span>}
     </div>

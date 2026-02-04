@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Bloc de Notas 2",
-    "welcome": "Welcome to Bloc de Notas 2"
+    "name": "NotePad 2",
+    "welcome": "Welcome to NotePad 2"
   },
   "tutorial": {
     "title": "Interactive Tutorial",
@@ -14,7 +14,7 @@
     "restartDescription": "View the interactive tutorial from the beginning",
     "steps": {
       "welcome": {
-        "title": "Welcome to Bloc de Notas 2!",
+        "title": "Welcome to NotePad 2!",
         "description": "We'll guide you step by step to learn how to use the application. We've created a sample project for you to explore the features."
       },
       "create-project": {
@@ -43,7 +43,7 @@
       },
       "finish": {
         "title": "All set! 🎉",
-        "description": "You now know the basics of Bloc de Notas 2. Explore the 'Welcome' project to see more examples. You can view this tutorial again at any time from Settings."
+        "description": "You now know the basics of NotePad 2. Explore the 'Welcome' project to see more examples. You can view this tutorial again at any time from Settings."
       }
     }
   },
@@ -220,7 +220,7 @@
   },
   "settings": {
     "title": "Settings",
-    "description": "Customize your Bloc de Notas 2 experience",
+    "description": "Customize your NotePad 2 experience",
     "tabs": {
       "appearance": "Appearance",
       "language": "Language & Region",
@@ -389,7 +389,7 @@
       "builtWith": "Built with",
       "features": "Features",
       "support": {
-        "title": "Do you like Bloc de Notas 2?",
+        "title": "Do you like NotePad 2?",
         "description": "Support the development of this application with a donation",
         "buyMeCoffee": "Buy me a coffee"
       },
@@ -399,7 +399,7 @@
     },
     "help": {
       "title": "Help & Documentation",
-      "description": "Learn how to use all the features of Bloc de Notas 2",
+      "description": "Learn how to use all the features of NotePad 2",
       "searchPlaceholder": "Search help articles...",
       "articles": "articles",
       "noResults": "No results found",
@@ -427,8 +427,8 @@
       },
       "gettingStarted": {
         "welcome": {
-          "title": "Welcome to Bloc de Notas 2",
-          "content": "Bloc de Notas 2 is a powerful note-taking application inspired by Notion. It combines rich text editing, project organization, and dynamic variables to help you work efficiently. Start by creating a project or exploring the interactive tutorial."
+          "title": "Welcome to NotePad 2",
+          "content": "NotePad 2 is a powerful note-taking application inspired by Notion. It combines rich text editing, project organization, and dynamic variables to help you work efficiently. Start by creating a project or exploring the interactive tutorial."
         },
         "firstNote": {
           "title": "Creating Your First Note",
@@ -472,7 +472,7 @@
       "shortcuts": {
         "overview": {
           "title": "Keyboard Shortcuts Overview",
-          "content": "Bloc de Notas 2 includes extensive keyboard shortcuts to boost your productivity. View the complete list in the Keyboard Shortcuts tab. Common shortcuts include Ctrl/Cmd + K for command palette, Ctrl/Cmd + N for new page, and F1 for help."
+          "content": "NotePad 2 includes extensive keyboard shortcuts to boost your productivity. View the complete list in the Keyboard Shortcuts tab. Common shortcuts include Ctrl/Cmd + K for command palette, Ctrl/Cmd + N for new page, and F1 for help."
         },
         "navigation": {
           "title": "Navigation Shortcuts",
@@ -499,8 +499,8 @@
       },
       "faq": {
         "offline": {
-          "title": "Does Bloc de Notas 2 work offline?",
-          "content": "Yes! Bloc de Notas 2 is a desktop application that works completely offline. All your data is stored locally on your computer. You don't need an internet connection to use any features."
+          "title": "Does NotePad 2 work offline?",
+          "content": "Yes! NotePad 2 is a desktop application that works completely offline. All your data is stored locally on your computer. You don't need an internet connection to use any features."
         },
         "sync": {
           "title": "How is my data saved?",
@@ -508,7 +508,7 @@
         },
         "mobile": {
           "title": "Is there a mobile version?",
-          "content": "Bloc de Notas 2 is optimized for mobile browsers with a responsive design. While primarily a desktop application, you can access it on tablets and smartphones through your browser with full PWA support."
+          "content": "NotePad 2 is optimized for mobile browsers with a responsive design. While primarily a desktop application, you can access it on tablets and smartphones through your browser with full PWA support."
         },
         "import": {
           "title": "Can I import notes from other apps?",
@@ -533,7 +533,7 @@
     "feedback": {
       "title": "Report Problem or Suggestion",
       "description": {
-        "main": "Help us improve Bloc de Notas 2 by reporting bugs, suggesting new features, or asking questions"
+        "main": "Help us improve NotePad 2 by reporting bugs, suggesting new features, or asking questions"
       },
       "issueType": "Report type",
       "types": {
@@ -574,7 +574,7 @@
       },
       "success": {
         "title": "Thank you for your report!",
-        "message": "Your report has been opened on GitHub. We appreciate your contribution to improving Bloc de Notas 2"
+        "message": "Your report has been opened on GitHub. We appreciate your contribution to improving NotePad 2"
       },
       "errors": {
         "titleRequired": "Title is required",
@@ -725,7 +725,7 @@
       "txt": "Plain Text",
       "txtDesc": "Text files (.txt)",
       "json": "JSON",
-      "jsonDesc": "BlocNotas JSON export (.json)"
+      "jsonDesc": "NotePad JSON export (.json)"
     },
     "targetActions": {
       "newPage": "Create new page",
@@ -738,7 +738,7 @@
     }
   },
   "donation": {
-    "title": "Support Bloc de Notas 2",
+    "title": "Support NotePad 2",
     "description": "This application is completely free and ad-free. If you find it useful, consider making a donation to support its continued development.",
     "amounts": {
       "coffee": "A coffee",
@@ -754,17 +754,17 @@
     "scanQR": "Scan QR code or copy address:",
     "neverShowAgain": "Don't show this message again",
     "maybeLater": "Maybe later",
-    "thanks": "Thank you for using Bloc de Notas 2"
+    "thanks": "Thank you for using NotePad 2"
   },
   "workspace": {
     "title": "Workspace",
-    "welcome": "Welcome to Bloc de Notas 2!",
+    "welcome": "Welcome to NotePad 2!",
     "setupTitle": "Workspace Setup",
     "chooseLocation": "Choose where to save your files",
     "wizard": {
       "step": "Step",
       "welcome": {
-        "title": "Welcome to Bloc de Notas 2!",
+        "title": "Welcome to NotePad 2!",
         "description": "Let's set up your workspace"
       },
       "location": {
@@ -797,12 +797,27 @@
       "staged": "staged",
       "conflicts": "conflicts",
       "ahead": "ahead",
-      "behind": "behind"
+      "behind": "behind",
+      "synced": "Synced"
     },
     "commit": {
       "success": "Commit successful",
       "title": "Commit",
-      "message": "Commit message"
+      "message": "Commit message",
+      "createTitle": "Create Commit",
+      "messageLabel": "Commit message",
+      "messagePlaceholder": "Added new section...",
+      "descriptionLabel": "Description (optional)",
+      "descriptionPlaceholder": "Additional details about the changes...",
+      "amendLast": "Amend last commit",
+      "messageMinLength": "Message must be at least 3 characters",
+      "messageBetterDesc": "Try using a more descriptive message",
+      "messageGood": "Good commit message!",
+      "goodExamples": "Good message examples:",
+      "example1": "Added conclusions section",
+      "example2": "Fixed typos in chapter 3",
+      "example3": "Updated project dates",
+      "saving": "Saving..."
     },
     "stash": {
       "applied": "Stash applied",
@@ -810,23 +825,153 @@
       "deleted": "Stash deleted",
       "created": "Stash created",
       "error": "Could not apply stash",
-      "enterMessage": "Please enter a message for the stash"
+      "enterMessage": "Please enter a message for the stash",
+      "title": "Stashes",
+      "createNew": "Create new stash",
+      "messagePlaceholder": "Stash message...",
+      "createTitle": "Create Stash",
+      "noStashes": "No stashes saved",
+      "applyWithoutDelete": "Apply without deleting",
+      "applyAndDelete": "Apply and delete",
+      "deleteStash": "Delete",
+      "confirmDelete": "Are you sure you want to delete this stash?",
+      "changesSaved": "Changes have been saved to stash",
+      "applyError": "An error occurred while applying the stash",
+      "createError": "An error occurred while creating the stash",
+      "deleteError": "An error occurred while deleting the stash"
     },
     "changes": {
       "discarded": "Changes discarded"
     },
     "conflicts": {
       "resolved": "Conflict resolved",
-      "aborted": "Merge aborted"
+      "aborted": "Merge aborted",
+      "detected": "Conflicts detected",
+      "resolveToComplete": "Conflicts detected. Resolve them to complete the merge."
     },
     "remote": {
-      "fetchComplete": "Fetch completed"
+      "fetchComplete": "Fetch completed",
+      "title": "Remote Synchronization",
+      "addRemote": "Add Remote",
+      "addRemoteTitle": "Add Remote Repository",
+      "name": "Name",
+      "url": "URL",
+      "add": "Add",
+      "noRemotes": "No remotes configured",
+      "noRemotesHint": "Add a remote to sync with GitHub/GitLab",
+      "configured": "Configured remotes:",
+      "confirmDelete": "Are you sure you want to delete the remote '{{name}}'?",
+      "addSuccess": "Remote '{{name}}' added successfully",
+      "addError": "Error adding remote",
+      "deleteSuccess": "Remote '{{name}}' deleted",
+      "deleteError": "Error deleting remote",
+      "fetchError": "Error fetching",
+      "pushComplete": "Push completed successfully",
+      "pushError": "Error pushing",
+      "pullComplete": "Pull completed successfully",
+      "pullError": "Error pulling",
+      "pullConflicts": "Conflicts detected. Please resolve them manually.",
+      "syncComplete": "Sync completed successfully",
+      "syncError": "Error syncing",
+      "lastSync": "Last sync:",
+      "upToDate": "Up to date",
+      "diverged": "Branches have diverged. You need to pull before pushing.",
+      "fillAllFields": "Please fill in all fields",
+      "tips": "Tips:",
+      "tipPull": "Pull: Download changes from remote",
+      "tipPush": "Push: Upload your commits to remote",
+      "tipSync": "Sync: Pull + Push in one step"
+    },
+    "branches": {
+      "title": "Branches",
+      "current": "Current branch",
+      "currentLabel": "CURRENT",
+      "all": "All branches",
+      "mergeHere": "Merge here",
+      "compare": "Compare",
+      "newBranch": "New Branch",
+      "compareBranches": "Compare Branches",
+      "onlyCurrentExists": "Only the current branch exists",
+      "createNewHint": "Create a new branch to get started",
+      "remoteRepo": "Remote repository",
+      "noRemoteConfigured": "No remote repository configured",
+      "addRemoteHint": "You can add one in the Remote tab",
+      "configuration": "Configuration",
+      "switchConfirm": "You have uncommitted changes. Do you want to save them to stash before switching branches?",
+      "switched": "Branch switched",
+      "switchedTo": "Now on branch \"{{branchName}}\"",
+      "switchError": "Error switching branch",
+      "deleted": "Branch deleted",
+      "deletedSuccess": "Branch \"{{branchName}}\" was deleted successfully",
+      "deleteError": "Error deleting branch",
+      "switchToThis": "Switch to this branch",
+      "mergeThis": "Merge this branch",
+      "deleteThis": "Delete this branch"
+    },
+    "createBranch": {
+      "title": "Create New Branch",
+      "nameLabel": "Branch name",
+      "namePlaceholder": "feature/new-feature",
+      "createFrom": "Create from",
+      "currentSuffix": "(current)",
+      "checkoutImmediately": "Switch to the new branch immediately",
+      "checkoutHint": "If checked, you will automatically switch to the new branch after creating it",
+      "uncommittedWarning": "You have uncommitted changes",
+      "stashWarning": "You will be asked to save them to stash before switching branches",
+      "goodNamesTitle": "Good branch name examples:",
+      "validationError": "Error validating name",
+      "creating": "Creating...",
+      "createButton": "Create Branch",
+      "created": "Branch created",
+      "createdActive": "Branch \"{{name}}\" created and active",
+      "createdSuccess": "Branch \"{{name}}\" created successfully",
+      "createError": "Error creating branch",
+      "changesSaved": "Changes saved",
+      "changesSavedToStash": "Changes were saved to stash",
+      "saveError": "Error saving changes",
+      "suggestion": "Suggestion:"
+    },
+    "deleteBranch": {
+      "title": "Delete Branch",
+      "confirmText": "Are you sure you want to delete the branch:",
+      "unmergedWarning": "Warning: Unmerged commits",
+      "unmergedText": "This branch has commits that have not been merged. Deleting it will result in permanent loss of these changes.",
+      "forceDelete": "I understand and want to force delete anyway",
+      "cannotUndo": "This action cannot be undone.",
+      "deleting": "Deleting...",
+      "deleteButton": "Delete Branch"
+    },
+    "merge": {
+      "title": "Merge Branches",
+      "from": "FROM",
+      "into": "INTO (current)",
+      "selectBranch": "Select branch...",
+      "fromBranch": "Merge from branch",
+      "loadingComparison": "Loading comparison...",
+      "commitsAhead": "commits ahead",
+      "filesChanged": "files changed",
+      "strategy": "Merge strategy",
+      "strategyMerge": "Merge (preserves full history)",
+      "strategySquash": "Squash (combines commits into one)",
+      "strategyRebase": "Rebase (linear history)",
+      "strategyMergeDesc": "Creates a merge commit and preserves the complete history of both branches",
+      "strategySquashDesc": "Combines all commits from the source branch into a single commit",
+      "strategyRebaseDesc": "Applies commits from the source branch on top of the current branch for linear history",
+      "messageLabel": "Merge message (optional)",
+      "messagePlaceholder": "Will be auto-generated if left empty",
+      "warning": "Warning",
+      "warningText": "This operation may cause merge conflicts that will need to be resolved manually. If conflicts occur, the resolution assistant will open.",
+      "merging": "Merging...",
+      "mergeButton": "Merge Branches",
+      "success": "Branches merged",
+      "successText": "Branch \"{{source}}\" was merged into \"{{target}}\" successfully",
+      "error": "Error merging branches"
     },
     "error": "Error",
     "unknownError": "Unknown error"
   },
   "pwa": {
-    "installTitle": "Install Bloc de Notas 2",
+    "installTitle": "Install NotePad 2",
     "installDescription": "Install the application for a better experience",
     "install": "Install",
     "later": "Not now"
@@ -840,6 +985,15 @@
       "paragraph": "Type '/' for commands",
       "code": "Write your code...",
       "todo": "Pending task"
+    },
+    "multiCursor": {
+      "title": "Multi-cursor",
+      "cursorsActive": "{{count}} cursors active",
+      "hint": "Alt+Click to add cursors",
+      "escapeHint": "Escape to clear",
+      "addAbove": "Add cursor above",
+      "addBelow": "Add cursor below",
+      "clearAll": "Clear all cursors"
     }
   },
   "common": {
@@ -859,5 +1013,18 @@
     "characters": "characters",
     "clear": "Clear",
     "pathCopied": "Path copied to clipboard"
+  },
+  "ui": {
+    "loading": "Loading",
+    "close": "Close",
+    "error": {
+      "title": "Something went wrong",
+      "description": "We're sorry, an unexpected error occurred. Please try reloading the page.",
+      "detailsTitle": "Error details (development mode)",
+      "retry": "Retry",
+      "goHome": "Go to home",
+      "persistsText": "If the problem persists, please",
+      "reportIssue": "report the issue"
+    }
   }
 }

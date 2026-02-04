@@ -194,6 +194,30 @@ export const DEFAULT_KEYBOARD_SHORTCUTS: Record<string, KeyboardShortcut> = {
     modifiers: ['ctrl'],
     description: 'Paste from clipboard',
   },
+  'add-cursor-above': {
+    id: 'add-cursor-above',
+    category: 'editing',
+    action: 'Add Cursor Above',
+    key: 'ArrowUp',
+    modifiers: ['alt', 'ctrl'],
+    description: 'Add cursor to line above',
+  },
+  'add-cursor-below': {
+    id: 'add-cursor-below',
+    category: 'editing',
+    action: 'Add Cursor Below',
+    key: 'ArrowDown',
+    modifiers: ['alt', 'ctrl'],
+    description: 'Add cursor to line below',
+  },
+  'clear-cursors': {
+    id: 'clear-cursors',
+    category: 'editing',
+    action: 'Clear Multi-Cursors',
+    key: 'Escape',
+    modifiers: [],
+    description: 'Clear all additional cursors',
+  },
 
   // Formatting
   bold: {

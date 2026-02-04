@@ -4,6 +4,7 @@
  */
 
 import * as React from 'react'
+import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, CheckCircle, Info, AlertTriangle, AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -53,6 +54,7 @@ const toastConfig = {
 }
 
 export function ToastComponent({ toast, onDismiss }: ToastProps) {
+  const { t } = useTranslation()
   const config = toastConfig[toast.type]
   const Icon = config.icon
   const dismissible = toast.dismissible !== false
@@ -105,7 +107,7 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
           <button
             onClick={() => onDismiss(toast.id)}
             className="flex-shrink-0 text-text-secondary hover:text-text-primary transition-colors"
-            aria-label="Cerrar"
+            aria-label={t('ui.close')}
           >
             <X className="w-4 h-4" />
           </button>

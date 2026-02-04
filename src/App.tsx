@@ -9,6 +9,7 @@ import { CreatePageModal } from '@/components/pages/CreatePageModal'
 import { useAppStore } from '@/store/useAppStore'
 import { useNotesStore } from '@/store/useNotesStore'
 import { useAppearanceStyles } from '@/hooks/useAppearanceStyles'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Home } from './pages/Home'
 
 function App() {
@@ -16,6 +17,9 @@ function App() {
 
   // Apply dynamic appearance settings
   useAppearanceStyles()
+
+  // Update document title based on language
+  useDocumentTitle()
 
   const { setShowCreateProjectModal, setShowCreatePageModal, setVariablesPanelOpen, variablesPanelOpen } = useAppStore()
   const { selectedProjectId, selectedNoteId } = useNotesStore()

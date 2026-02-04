@@ -4,6 +4,7 @@
  */
 
 import * as React from 'react'
+import { useTranslation } from 'react-i18next'
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react'
 import { Button } from './Button'
 
@@ -64,6 +65,7 @@ interface ErrorFallbackProps {
 }
 
 function DefaultErrorFallback({ error, resetError }: ErrorFallbackProps) {
+  const { t } = useTranslation()
   const isDevelopment = import.meta.env.DEV
 
   return (
@@ -76,16 +78,16 @@ function DefaultErrorFallback({ error, resetError }: ErrorFallbackProps) {
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-text-primary">Algo salió mal</h1>
+          <h1 className="text-2xl font-bold text-text-primary">{t('ui.error.title')}</h1>
           <p className="text-text-secondary">
-            Lo sentimos, ha ocurrido un error inesperado. Por favor, intenta recargar la página.
+            {t('ui.error.description')}
           </p>
         </div>
 
         {isDevelopment && (
           <details className="text-left">
             <summary className="cursor-pointer text-sm font-medium text-text-secondary hover:text-text-primary mb-2">
-              Detalles del error (modo desarrollo)
+              {t('ui.error.detailsTitle')}
             </summary>
             <div className="p-4 bg-surface border border-border rounded-lg text-xs font-mono text-text-primary overflow-auto max-h-60">
               <p className="font-semibold text-red-600 dark:text-red-400 mb-2">{error.name}</p>
@@ -100,7 +102,7 @@ function DefaultErrorFallback({ error, resetError }: ErrorFallbackProps) {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button onClick={resetError} variant="outline" className="gap-2">
             <RefreshCw className="w-4 h-4" />
-            Reintentar
+            {t('ui.error.retry')}
           </Button>
           <Button
             onClick={() => {
@@ -110,19 +112,19 @@ function DefaultErrorFallback({ error, resetError }: ErrorFallbackProps) {
             className="gap-2"
           >
             <Home className="w-4 h-4" />
-            Ir al inicio
+            {t('ui.error.goHome')}
           </Button>
         </div>
 
         <p className="text-sm text-text-secondary">
-          Si el problema persiste, por favor{' '}
+          {t('ui.error.persistsText')}{' '}
           <a
             href="https://github.com/Tech-Code1/BlocNotas2/issues"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:text-accent-hover underline"
           >
-            reporta el problema
+            {t('ui.error.reportIssue')}
           </a>
           .
         </p>

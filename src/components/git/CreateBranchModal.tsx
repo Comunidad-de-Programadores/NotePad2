@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, AlertCircle, Check, XCircle, Loader2, GitBranch } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -26,6 +27,7 @@ export function CreateBranchModal({
   currentBranch,
   branches,
 }: CreateBranchModalProps) {
+  const { t } = useTranslation();
   const { addToast } = useToast();
   const {
     createBranch,
@@ -98,7 +100,7 @@ export function CreateBranchModal({
           console.error('Error validating branch name:', error);
           setValidation({
             valid: false,
-            error: 'Error al validar el nombre',
+            error: t('git.createBranch.validationError'),
           });
         }
       } finally {
@@ -121,9 +123,7 @@ export function CreateBranchModal({
 
     // Check for uncommitted changes if checkout is enabled
     if (checkout && hasUncommittedChanges) {
-      const action = confirm(
-        'Tienes cambios sin commit. ¿Deseas guardarlos en stash antes de cambiar de rama?'
-      );
+      const action = confirm(t('git.branches.switchConfirm'));
 
       if (action === null) return; // User cancelled
 
@@ -132,14 +132,14 @@ export function CreateBranchModal({
         try {
           await stashChanges(`Auto-stash before creating branch ${name}`);
           addToast({
-            title: 'Cambios guardados',
-            description: 'Los cambios se guardaron en stash',
+            title: t('git.createBranch.changesSaved'),
+            description: t('git.createBranch.changesSavedToStash'),
             type: 'success',
           });
         } catch (error) {
           addToast({
-            title: 'Error al guardar cambios',
-            description: error instanceof Error ? error.message : 'Error desconocido',
+            title: t('git.createBranch.saveError'),
+            description: error instanceof Error ? error.message : t('git.unknownError'),
             type: 'error',
           });
           return;
@@ -160,25 +160,25 @@ export function CreateBranchModal({
 
       if (result.success) {
         addToast({
-          title: 'Rama creada',
+          title: t('git.createBranch.created'),
           description: checkout
-            ? `Rama "${name}" creada y activa`
-            : `Rama "${name}" creada exitosamente`,
+            ? t('git.createBranch.createdActive', { name })
+            : t('git.createBranch.createdSuccess', { name }),
           type: 'success',
         });
         onSuccess();
         onClose();
       } else {
         addToast({
-          title: 'Error al crear rama',
-          description: result.error || 'Error desconocido',
+          title: t('git.createBranch.createError'),
+          description: result.error || t('git.unknownError'),
           type: 'error',
         });
       }
     } catch (error) {
       addToast({
-        title: 'Error al crear rama',
-        description: error instanceof Error ? error.message : 'Error desconocido',
+        title: t('git.createBranch.createError'),
+        description: error instanceof Error ? error.message : t('git.unknownError'),
         type: 'error',
       });
     } finally {
@@ -221,13 +221,13 @@ export function CreateBranchModal({
           <div className="flex items-center justify-between p-4 border-b border-border">
             <div className="flex items-center gap-2">
               <GitBranch className="w-5 h-5 text-accent" />
-              <h2 className="text-lg font-semibold">Crear Nueva Rama</h2>
+              <h2 className="text-lg font-semibold">{t('git.createBranch.title')}</h2>
             </div>
             <button
               onClick={onClose}
               disabled={isCreating}
               className="p-1 hover:bg-accent/10 rounded transition-colors disabled:opacity-50"
-              aria-label="Cerrar"
+              aria-label={t('common.close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -238,7 +238,7 @@ export function CreateBranchModal({
             {/* Branch name input */}
             <div>
               <label htmlFor="branch-name" className="block text-sm font-medium mb-2">
-                Nombre de la rama *
+                {t('git.createBranch.nameLabel')} *
               </label>
               <div className="relative">
                 <input
@@ -247,7 +247,7 @@ export function CreateBranchModal({
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="feature/nueva-funcionalidad"
+                  placeholder={t('git.createBranch.namePlaceholder')}
                   className={cn(
                     'w-full px-3 py-2 border rounded-md bg-background',
                     'focus:outline-none focus:ring-2 transition-colors',
@@ -284,7 +284,7 @@ export function CreateBranchModal({
               {validation?.suggestion && (
                 <p className="text-xs text-blue-600 mt-1 flex items-start gap-1">
                   <AlertCircle className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                  <span>Sugerencia: {validation.suggestion}</span>
+                  <span>{t('git.createBranch.suggestion')} {validation.suggestion}</span>
                 </p>
               )}
             </div>
@@ -292,7 +292,7 @@ export function CreateBranchModal({
             {/* Base branch selector */}
             <div>
               <label htmlFor="base-branch" className="block text-sm font-medium mb-2">
-                Crear desde
+                {t('git.createBranch.createFrom')}
               </label>
               <select
                 id="base-branch"
@@ -304,7 +304,7 @@ export function CreateBranchModal({
                 {branches.map((branch) => (
                   <option key={branch.name} value={branch.name}>
                     {branch.name}
-                    {branch.current && ' (actual)'}
+                    {branch.current && ` ${t('git.createBranch.currentSuffix')}`}
                   </option>
                 ))}
               </select>
@@ -322,10 +322,10 @@ export function CreateBranchModal({
               />
               <label htmlFor="checkout" className="flex-1">
                 <span className="text-sm font-medium">
-                  Cambiar a la nueva rama inmediatamente
+                  {t('git.createBranch.checkoutImmediately')}
                 </span>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Si está marcado, cambiarás automáticamente a la nueva rama después de crearla
+                  {t('git.createBranch.checkoutHint')}
                 </p>
               </label>
             </div>
@@ -336,9 +336,9 @@ export function CreateBranchModal({
                 <div className="flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-orange-600 mt-0.5 flex-shrink-0" />
                   <div className="text-xs text-orange-600">
-                    <p className="font-medium">Tienes cambios sin commit</p>
+                    <p className="font-medium">{t('git.createBranch.uncommittedWarning')}</p>
                     <p className="mt-1">
-                      Se te pedirá guardarlos en stash antes de cambiar de rama
+                      {t('git.createBranch.stashWarning')}
                     </p>
                   </div>
                 </div>
@@ -348,7 +348,7 @@ export function CreateBranchModal({
             {/* Tips */}
             <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
               <p className="text-xs text-blue-600 font-medium mb-2">
-                💡 Ejemplos de buenos nombres de rama:
+                💡 {t('git.createBranch.goodNamesTitle')}
               </p>
               <ul className="text-xs text-blue-600 space-y-1">
                 <li className="flex items-center gap-1">
@@ -374,7 +374,7 @@ export function CreateBranchModal({
                 disabled={isCreating}
                 className="flex-1 px-4 py-2 border border-border rounded-md hover:bg-accent/10 transition-colors disabled:opacity-50"
               >
-                Cancelar
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
@@ -389,12 +389,12 @@ export function CreateBranchModal({
                 {isCreating ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Creando...</span>
+                    <span>{t('git.createBranch.creating')}</span>
                   </>
                 ) : (
                   <>
                     <GitBranch className="w-4 h-4" />
-                    <span>Crear Rama</span>
+                    <span>{t('git.createBranch.createButton')}</span>
                   </>
                 )}
               </button>

@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, GitMerge, AlertCircle, Loader2, ArrowUpCircle, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -34,6 +35,7 @@ export function MergeBranchModal({
   branches,
   selectedBranch,
 }: MergeBranchModalProps) {
+  const { t } = useTranslation();
   const { addToast } = useToast();
   const { mergeBranch, compareBranches } = useGit();
 
@@ -99,8 +101,8 @@ export function MergeBranchModal({
 
       if (result.success) {
         addToast({
-          title: 'Ramas fusionadas',
-          description: `La rama "${sourceBranch}" se fusionó en "${currentBranch}" exitosamente`,
+          title: t('git.merge.success'),
+          description: t('git.merge.successText', { source: sourceBranch, target: currentBranch }),
           type: 'success',
         });
         onSuccess();
@@ -109,23 +111,23 @@ export function MergeBranchModal({
         // Check if it's a merge conflict
         if (result.error?.includes('conflict') || result.error?.includes('conflicto')) {
           addToast({
-            title: 'Conflictos detectados',
-            description: 'Se detectaron conflictos. Resuélvelos para completar el merge.',
+            title: t('git.conflicts.detected'),
+            description: t('git.conflicts.resolveToComplete'),
             type: 'warning',
           });
           onClose(); // Close modal, ConflictResolutionModal will open automatically
         } else {
           addToast({
-            title: 'Error al fusionar ramas',
-            description: result.error || 'Error desconocido',
+            title: t('git.merge.error'),
+            description: result.error || t('git.unknownError'),
             type: 'error',
           });
         }
       }
     } catch (error) {
       addToast({
-        title: 'Error al fusionar ramas',
-        description: error instanceof Error ? error.message : 'Error desconocido',
+        title: t('git.merge.error'),
+        description: error instanceof Error ? error.message : t('git.unknownError'),
         type: 'error',
       });
     } finally {
@@ -170,13 +172,13 @@ export function MergeBranchModal({
           <div className="flex items-center justify-between p-4 border-b border-border">
             <div className="flex items-center gap-2">
               <GitMerge className="w-5 h-5 text-accent" />
-              <h2 className="text-lg font-semibold">Fusionar Ramas</h2>
+              <h2 className="text-lg font-semibold">{t('git.merge.title')}</h2>
             </div>
             <button
               onClick={onClose}
               disabled={isMerging}
               className="p-1 hover:bg-accent/10 rounded transition-colors disabled:opacity-50"
-              aria-label="Cerrar"
+              aria-label={t('common.close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -188,21 +190,21 @@ export function MergeBranchModal({
             <div className="flex items-center justify-center gap-3 p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 rounded-lg">
               <div className="text-center flex-1">
                 <p className="text-sm font-medium truncate">
-                  {sourceBranch || 'Seleccionar...'}
+                  {sourceBranch || t('git.merge.selectBranch')}
                 </p>
-                <p className="text-xs text-muted-foreground">DESDE (FROM)</p>
+                <p className="text-xs text-muted-foreground">{t('git.merge.from')}</p>
               </div>
               <GitMerge className="w-6 h-6 text-accent flex-shrink-0" />
               <div className="text-center flex-1">
                 <p className="text-sm font-medium truncate">{currentBranch}</p>
-                <p className="text-xs text-muted-foreground">HACIA (INTO - actual)</p>
+                <p className="text-xs text-muted-foreground">{t('git.merge.into')}</p>
               </div>
             </div>
 
             {/* Source branch selector */}
             <div>
               <label htmlFor="source-branch" className="block text-sm font-medium mb-2">
-                Fusionar desde la rama
+                {t('git.merge.fromBranch')}
               </label>
               <select
                 id="source-branch"
@@ -211,7 +213,7 @@ export function MergeBranchModal({
                 className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-accent"
                 disabled={isMerging}
               >
-                <option value="">Seleccionar rama...</option>
+                <option value="">{t('git.merge.selectBranch')}</option>
                 {availableBranches.map((branch) => (
                   <option key={branch.name} value={branch.name}>
                     {branch.name}
@@ -227,7 +229,7 @@ export function MergeBranchModal({
                   <div className="flex items-center justify-center py-2">
                     <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
                     <span className="ml-2 text-sm text-muted-foreground">
-                      Cargando comparación...
+                      {t('git.merge.loadingComparison')}
                     </span>
                   </div>
                 ) : comparisonData ? (
@@ -235,13 +237,13 @@ export function MergeBranchModal({
                     <div className="flex items-center gap-1 text-green-600 dark:text-green-400">
                       <ArrowUpCircle className="w-4 h-4" />
                       <span className="font-medium">{comparisonData.ahead}</span>
-                      <span className="text-xs">commits adelante</span>
+                      <span className="text-xs">{t('git.merge.commitsAhead')}</span>
                     </div>
                     {comparisonData.filesChanged !== undefined && (
                       <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
                         <FileText className="w-4 h-4" />
                         <span className="font-medium">{comparisonData.filesChanged}</span>
-                        <span className="text-xs">archivos modificados</span>
+                        <span className="text-xs">{t('git.merge.filesChanged')}</span>
                       </div>
                     )}
                   </div>
@@ -252,7 +254,7 @@ export function MergeBranchModal({
             {/* Strategy selector */}
             <div>
               <label htmlFor="strategy" className="block text-sm font-medium mb-2">
-                Estrategia de fusión
+                {t('git.merge.strategy')}
               </label>
               <select
                 id="strategy"
@@ -261,30 +263,27 @@ export function MergeBranchModal({
                 className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-accent"
                 disabled={isMerging}
               >
-                <option value="merge">Merge (preserva historial completo)</option>
-                <option value="squash">Squash (combina commits en uno)</option>
-                <option value="rebase">Rebase (historial lineal)</option>
+                <option value="merge">{t('git.merge.strategyMerge')}</option>
+                <option value="squash">{t('git.merge.strategySquash')}</option>
+                <option value="rebase">{t('git.merge.strategyRebase')}</option>
               </select>
               <p className="text-xs text-muted-foreground mt-1">
-                {strategy === 'merge' &&
-                  'Crea un commit de merge y preserva el historial completo de ambas ramas'}
-                {strategy === 'squash' &&
-                  'Combina todos los commits de la rama origen en un solo commit'}
-                {strategy === 'rebase' &&
-                  'Aplica los commits de la rama origen encima de la rama actual para un historial lineal'}
+                {strategy === 'merge' && t('git.merge.strategyMergeDesc')}
+                {strategy === 'squash' && t('git.merge.strategySquashDesc')}
+                {strategy === 'rebase' && t('git.merge.strategyRebaseDesc')}
               </p>
             </div>
 
             {/* Custom message (optional) */}
             <div>
               <label htmlFor="merge-message" className="block text-sm font-medium mb-2">
-                Mensaje de merge (opcional)
+                {t('git.merge.messageLabel')}
               </label>
               <textarea
                 id="merge-message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Se generará automáticamente si se deja vacío"
+                placeholder={t('git.merge.messagePlaceholder')}
                 rows={2}
                 className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-accent resize-none"
                 disabled={isMerging}
@@ -296,10 +295,9 @@ export function MergeBranchModal({
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-orange-600 dark:text-orange-400 mt-0.5 flex-shrink-0" />
                 <div className="text-xs text-orange-600 dark:text-orange-400">
-                  <p className="font-medium">Advertencia</p>
+                  <p className="font-medium">{t('git.merge.warning')}</p>
                   <p className="mt-1">
-                    Esta operación puede causar conflictos de merge que deberán ser resueltos
-                    manualmente. Si ocurren conflictos, se abrirá el asistente de resolución.
+                    {t('git.merge.warningText')}
                   </p>
                 </div>
               </div>
@@ -313,7 +311,7 @@ export function MergeBranchModal({
                 disabled={isMerging}
                 className="flex-1 px-4 py-2 border border-border rounded-md hover:bg-accent/10 transition-colors disabled:opacity-50"
               >
-                Cancelar
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
@@ -328,12 +326,12 @@ export function MergeBranchModal({
                 {isMerging ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Fusionando...</span>
+                    <span>{t('git.merge.merging')}</span>
                   </>
                 ) : (
                   <>
                     <GitMerge className="w-4 h-4" />
-                    <span>Fusionar Ramas</span>
+                    <span>{t('git.merge.mergeButton')}</span>
                   </>
                 )}
               </button>
