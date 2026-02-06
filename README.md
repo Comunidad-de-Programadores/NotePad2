@@ -282,10 +282,18 @@ BlocNotas2/
 
 ### Documentation
 
-- **User Guide (English)**: [docs/USER_GUIDE_EN.md](docs/USER_GUIDE_EN.md)
-- **User Guide (Spanish)**: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
-- **Contributing Guide**: [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Changelog**: [CHANGELOG.md](CHANGELOG.md)
+| Document | Description |
+|----------|-------------|
+| [Getting Started](docs/GETTING_STARTED.md) | First steps for new contributors |
+| [Architecture](docs/ARCHITECTURE.md) | Technical architecture guide |
+| [Development Setup](docs/SETUP.md) | Environment setup |
+| [Code Style](docs/CODE_STYLE.md) | Coding conventions |
+| [Testing](docs/TESTING.md) | How to write and run tests |
+| [API Reference](docs/API_REFERENCE.md) | Internal API documentation |
+| [Contributing](CONTRIBUTING.md) | How to contribute |
+| [Changelog](CHANGELOG.md) | Version history |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Community guidelines |
+| [Security Policy](SECURITY.md) | Report vulnerabilities |
 
 ### Roadmap
 
@@ -549,10 +557,18 @@ npm run build:electron
 
 ### Documentación
 
-- **Guía de Usuario (Inglés)**: [docs/USER_GUIDE_EN.md](docs/USER_GUIDE_EN.md)
-- **Guía de Usuario (Español)**: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
-- **Guía de Contribución**: [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Changelog**: [CHANGELOG.md](CHANGELOG.md)
+| Documento | Descripción |
+|-----------|-------------|
+| [Primeros Pasos](docs/GETTING_STARTED_ES.md) | Primeros pasos para nuevos colaboradores |
+| [Arquitectura](docs/ARCHITECTURE_ES.md) | Guía de arquitectura técnica |
+| [Configuración de Desarrollo](docs/SETUP_ES.md) | Configuración del entorno |
+| [Estilo de Código](docs/CODE_STYLE_ES.md) | Convenciones de código |
+| [Testing](docs/TESTING_ES.md) | Cómo escribir y ejecutar tests |
+| [Referencia de API](docs/API_REFERENCE_ES.md) | Documentación de API interna |
+| [Guía de Contribución](CONTRIBUTING_ES.md) | Cómo contribuir |
+| [Changelog](CHANGELOG.md) | Historial de versiones |
+| [Código de Conducta](CODE_OF_CONDUCT_ES.md) | Directrices de la comunidad |
+| [Política de Seguridad](SECURITY_ES.md) | Reportar vulnerabilidades |
 
 ### Hoja de Ruta
 
