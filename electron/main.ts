@@ -39,7 +39,7 @@ function createWindow() {
   console.log('[Main] Creating window...')
   console.log('[Main] __dirname:', __dirname)
 
-  // Create the browser window
+  // Create the browser window with custom titlebar
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
@@ -50,15 +50,25 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
     },
-    // Configuración visual
-    titleBarStyle: 'hiddenInset',
-    backgroundColor: '#ffffff',
+    // Custom titlebar configuration
+    frame: false, // Remove native frame for custom titlebar
+    titleBarStyle: 'hidden',
+    titleBarOverlay: false,
+    backgroundColor: '#1a1a1a',
     show: false, // No mostrar hasta que esté listo
   })
 
   // Mostrar ventana cuando esté lista para prevenir flash
   mainWindow.once('ready-to-show', () => {
     mainWindow?.show()
+  })
+
+  // Send window state changes to renderer for custom titlebar
+  mainWindow.on('maximize', () => {
+    mainWindow?.webContents.send('window-maximized-change', true)
+  })
+  mainWindow.on('unmaximize', () => {
+    mainWindow?.webContents.send('window-maximized-change', false)
   })
 
   // Load the app
@@ -95,6 +105,28 @@ app.on('window-all-closed', () => {
 })
 
 // IPC Handlers
+
+// Window control handlers for custom titlebar
+ipcMain.handle('window-minimize', () => {
+  mainWindow?.minimize()
+})
+
+ipcMain.handle('window-maximize', () => {
+  if (mainWindow?.isMaximized()) {
+    mainWindow.unmaximize()
+  } else {
+    mainWindow?.maximize()
+  }
+})
+
+ipcMain.handle('window-close', () => {
+  mainWindow?.close()
+})
+
+ipcMain.handle('window-is-maximized', () => {
+  return mainWindow?.isMaximized() ?? false
+})
+
 ipcMain.handle('store-get', (_event, key: string) => {
   return store.get(key)
 })

@@ -18,9 +18,9 @@ export function AppearanceTab() {
   const accentColors: AccentColor[] = ['blue', 'purple', 'green', 'orange', 'pink', 'red', 'teal', 'yellow']
 
   const fontOptions: { value: EditorFont; label: string; example: string }[] = [
-    { value: 'sans', label: 'Sans Serif', example: 'Inter, -apple-system' },
-    { value: 'serif', label: 'Serif', example: 'Georgia, Times' },
-    { value: 'mono', label: 'Monospace', example: 'JetBrains Mono, Consolas' },
+    { value: 'sans', label: t('settings.appearance.fonts.sans', 'Sin serifas'), example: 'Inter, -apple-system' },
+    { value: 'serif', label: t('settings.appearance.fonts.serif', 'Serif'), example: 'Georgia, Times' },
+    { value: 'mono', label: t('settings.appearance.fonts.mono', 'Monoespaciada'), example: 'JetBrains Mono, Consolas' },
   ]
 
   const fontSizes: FontSize[] = [14, 16, 18, 20]
@@ -58,11 +58,20 @@ export function AppearanceTab() {
               <button
                 key={option.value}
                 onClick={() => updateAppearance({ theme: option.value })}
-                className={`flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all ${
+                className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all"
+                style={
                   isSelected
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
-                }`}
+                    ? {
+                        borderColor: 'var(--color-accent)',
+                        backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, var(--color-background))',
+                        color: 'var(--color-accent)',
+                      }
+                    : {
+                        borderColor: 'var(--color-border)',
+                        backgroundColor: 'var(--color-surface)',
+                        color: 'var(--color-text-secondary)',
+                      }
+                }
               >
                 <Icon className="w-6 h-6" />
                 <span className="text-sm font-medium">{option.label}</span>
@@ -115,11 +124,18 @@ export function AppearanceTab() {
               <button
                 key={option.value}
                 onClick={() => updateAppearance({ editorFont: option.value })}
-                className={`flex items-center justify-between p-4 rounded-lg border-2 transition-all text-left ${
+                className="flex items-center justify-between p-4 rounded-xl border-2 transition-all text-left"
+                style={
                   isSelected
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
+                    ? {
+                        borderColor: 'var(--color-accent)',
+                        backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, var(--color-background))',
+                      }
+                    : {
+                        borderColor: 'var(--color-border)',
+                        backgroundColor: 'var(--color-surface)',
+                      }
+                }
               >
                 <div>
                   <div className="font-medium text-text-primary">{option.label}</div>
@@ -151,11 +167,20 @@ export function AppearanceTab() {
               <button
                 key={size}
                 onClick={() => updateAppearance({ fontSize: size })}
-                className={`p-4 rounded-lg border-2 transition-all ${
+                className="p-4 rounded-xl border-2 transition-all"
+                style={
                   isSelected
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
-                }`}
+                    ? {
+                        borderColor: 'var(--color-accent)',
+                        backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, var(--color-background))',
+                        color: 'var(--color-accent)',
+                      }
+                    : {
+                        borderColor: 'var(--color-border)',
+                        backgroundColor: 'var(--color-surface)',
+                        color: 'var(--color-text-secondary)',
+                      }
+                }
               >
                 <span className="text-sm font-medium">{size}px</span>
               </button>
@@ -179,11 +204,20 @@ export function AppearanceTab() {
               <button
                 key={option.value}
                 onClick={() => updateAppearance({ pageWidth: option.value })}
-                className={`flex flex-col items-center gap-1 p-4 rounded-lg border-2 transition-all ${
+                className="flex flex-col items-center gap-1 p-4 rounded-xl border-2 transition-all"
+                style={
                   isSelected
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
-                }`}
+                    ? {
+                        borderColor: 'var(--color-accent)',
+                        backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, var(--color-background))',
+                        color: 'var(--color-accent)',
+                      }
+                    : {
+                        borderColor: 'var(--color-border)',
+                        backgroundColor: 'var(--color-surface)',
+                        color: 'var(--color-text-secondary)',
+                      }
+                }
               >
                 <span className="text-sm font-medium">{option.label}</span>
                 <span className="text-xs opacity-70">{option.description}</span>
@@ -208,11 +242,20 @@ export function AppearanceTab() {
               <button
                 key={option.value}
                 onClick={() => updateAppearance({ lineHeight: option.value })}
-                className={`flex flex-col items-center gap-1 p-4 rounded-lg border-2 transition-all ${
+                className="flex flex-col items-center gap-1 p-4 rounded-xl border-2 transition-all"
+                style={
                   isSelected
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
-                }`}
+                    ? {
+                        borderColor: 'var(--color-accent)',
+                        backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, var(--color-background))',
+                        color: 'var(--color-accent)',
+                      }
+                    : {
+                        borderColor: 'var(--color-border)',
+                        backgroundColor: 'var(--color-surface)',
+                        color: 'var(--color-text-secondary)',
+                      }
+                }
               >
                 <span className="text-sm font-medium">{option.label}</span>
                 <span className="text-xs opacity-70">{option.description}</span>
@@ -224,7 +267,7 @@ export function AppearanceTab() {
 
       {/* Show Line Numbers */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between p-4 rounded-lg bg-gray-100 dark:bg-gray-800">
+        <div className="flex items-center justify-between p-4 rounded-xl" style={{ backgroundColor: 'var(--color-surface)' }}>
           <div>
             <div className="text-sm font-medium text-text-primary">
               {t('settings.appearance.showLineNumbers')}
@@ -233,9 +276,8 @@ export function AppearanceTab() {
           </div>
           <button
             onClick={() => updateAppearance({ showLineNumbers: !appearance.showLineNumbers })}
-            className={`w-12 h-6 rounded-full transition-all ${
-              appearance.showLineNumbers ? 'bg-blue-500 dark:bg-blue-600' : 'bg-gray-300 dark:bg-gray-600'
-            }`}
+            className="w-12 h-6 rounded-full transition-all"
+            style={{ backgroundColor: appearance.showLineNumbers ? 'var(--color-accent)' : 'var(--color-border)' }}
           >
             <div
               className={`w-5 h-5 rounded-full bg-white transition-transform ${
@@ -247,7 +289,7 @@ export function AppearanceTab() {
       </div>
 
       {/* Reset Button */}
-      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+      <div className="pt-4" style={{ borderTop: '1px solid var(--color-border)' }}>
         <Button variant="outline" onClick={handleReset} className="gap-2">
           <RotateCcw className="w-4 h-4" />
           {t('settings.appearance.resetToDefaults')}

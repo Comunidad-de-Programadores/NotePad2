@@ -76,8 +76,8 @@ export function DonationModal() {
           <DialogTitle className="text-2xl flex items-center gap-2">
             {t('donation.title')}<span className="text-red-500">❤️</span>
           </DialogTitle>
+          <DialogDescription>
             {t('donation.description')}
-            hacer una donación para apoyar su desarrollo continuo.
           </DialogDescription>
         </DialogHeader>
 

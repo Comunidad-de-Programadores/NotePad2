@@ -45,6 +45,8 @@ export function CommitDetailsModal({
   const [diff, setDiff] = useState<string>('');
   const [copiedHash, setCopiedHash] = useState(false);
   const [activeTab, setActiveTab] = useState<'files' | 'diff'>('files');
+  const [checkoutConfirmPending, setCheckoutConfirmPending] = useState(false);
+  const [checkoutResultMessage, setCheckoutResultMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen && commitHash) {
@@ -84,34 +86,36 @@ export function CommitDetailsModal({
   };
 
   const handleCheckout = async () => {
-    const hasChanges = false; // TODO: Check if there are uncommitted changes
-
-    if (hasChanges) {
-      const confirmed = window.confirm(
-        '⚠️ Esto revertirá todos los archivos a este punto\n\n' +
-        'Tus cambios actuales no guardados se perderán.\n' +
-        '¿Deseas continuar?'
-      );
-      if (!confirmed) return;
+    // Check if there are uncommitted changes via the real API
+    let hasChanges = false;
+    try {
+      const changesResult = await window.electronAPI?.git.hasUncommittedChanges(projectPath);
+      hasChanges = (changesResult?.success && changesResult?.data) ? changesResult.data : false;
+    } catch {
+      hasChanges = false;
     }
 
+    if (hasChanges) {
+      setCheckoutConfirmPending(true);
+      return;
+    }
+
+    await executeCheckout();
+  };
+
+  const executeCheckout = async () => {
+    setCheckoutConfirmPending(false);
     try {
       const result = await window.electronAPI?.git.checkoutCommit(projectPath, commitHash);
       if (result?.success) {
-        alert(
-          'HEAD desconectado (detached HEAD)\n\n' +
-          'Ahora estás en estado "detached HEAD". Cualquier commit que hagas ' +
-          'no pertenecerá a ninguna rama.\n\n' +
-          'Si deseas guardar tu trabajo, crea una nueva rama desde este punto.'
-        );
+        setCheckoutResultMessage('detached');
         onRefresh?.();
-        onClose();
       } else {
-        alert(`Error al hacer checkout: ${result?.error || 'Error desconocido'}`);
+        setCheckoutResultMessage(`error:${result?.error || 'Error desconocido'}`);
       }
     } catch (error) {
       console.error('Error checking out commit:', error);
-      alert('Error al hacer checkout del commit');
+      setCheckoutResultMessage('error:Error al hacer checkout del commit');
     }
   };
 
@@ -398,6 +402,95 @@ export function CommitDetailsModal({
           </>
         ) : null}
       </div>
+
+      {/* Checkout confirmation dialog */}
+      {checkoutConfirmPending && (
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-overlay/60 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-background border border-border rounded-xl shadow-2xl p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center">
+                <span className="text-orange-500 text-lg">⚠️</span>
+              </div>
+              <div>
+                <h3 className="font-semibold text-base mb-1">Cambios sin guardar</h3>
+                <p className="text-sm text-muted-foreground">
+                  Tienes cambios no confirmados. Al hacer checkout, podrían perderse.
+                  ¿Deseas continuar de todas formas?
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <button
+                onClick={() => setCheckoutConfirmPending(false)}
+                className="px-4 py-2 text-sm font-medium rounded-lg border border-border hover:bg-accent/10 transition-colors"
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={executeCheckout}
+                className="px-4 py-2 text-sm font-medium rounded-lg bg-orange-500 hover:bg-orange-600 text-white transition-colors"
+              >
+                Continuar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Checkout result dialog */}
+      {checkoutResultMessage && (
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-overlay/60 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-background border border-border rounded-xl shadow-2xl p-6 space-y-4">
+            {checkoutResultMessage === 'detached' ? (
+              <>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                    <GitBranch className="w-5 h-5 text-blue-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-base mb-1">HEAD desconectado</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Estás en estado <code className="px-1 py-0.5 bg-accent/20 rounded text-xs font-mono">detached HEAD</code>.
+                      Los commits que hagas no pertenecerán a ninguna rama.
+                      Crea una nueva rama para guardar tu trabajo.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <button
+                    onClick={() => { setCheckoutResultMessage(null); onClose(); }}
+                    className="px-4 py-2 text-sm font-medium rounded-lg bg-accent text-text-on-accent hover:bg-accent-hover transition-colors"
+                  >
+                    Entendido
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center">
+                    <span className="text-red-500 text-lg">✕</span>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-base mb-1">Error al hacer checkout</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {checkoutResultMessage.replace('error:', '')}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <button
+                    onClick={() => setCheckoutResultMessage(null)}
+                    className="px-4 py-2 text-sm font-medium rounded-lg border border-border hover:bg-accent/10 transition-colors"
+                  >
+                    Cerrar
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

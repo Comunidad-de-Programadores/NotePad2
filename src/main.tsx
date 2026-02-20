@@ -1,8 +1,8 @@
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
+import 'tippy.js/dist/tippy.css'
 import './index.css'
 import './styles/text-formatting.css'
-import 'tippy.js/dist/tippy.css'
 import './i18n/config'
 
 console.log('React App Mounting...');

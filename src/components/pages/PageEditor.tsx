@@ -4,6 +4,7 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
 import TaskItem from '@tiptap/extension-task-item'
+import { mergeAttributes } from '@tiptap/core'
 import Typography from '@tiptap/extension-typography'
 import HorizontalRule from '@tiptap/extension-horizontal-rule'
 import { TextStyle } from '@tiptap/extension-text-style'
@@ -132,9 +133,56 @@ export function PageEditor({ page }: PageEditorProps) {
         showOnlyCurrent: true,
       }),
       TaskListWithProgress,
-      TaskItem.configure({
-        nested: true,
-      }),
+      // TaskItem con inline styles garantizados en renderHTML.
+      // Los inline styles NO pueden ser sobrescritos por CSS externo,
+      // lo que garantiza la alineación checkbox↔texto en cualquier contexto.
+      TaskItem.extend({
+        renderHTML({ node, HTMLAttributes }) {
+          return [
+            'li',
+            mergeAttributes(HTMLAttributes, {
+              'data-type': 'taskItem',
+              'data-checked': String(node.attrs.checked),
+              style: [
+                'display: flex',
+                'align-items: center',
+                'gap: 0.6rem',
+                'list-style: none',
+                'padding: 0.15rem 0',
+                'margin: 0',
+              ].join('; '),
+            }),
+            [
+              'label',
+              {
+                contenteditable: 'false',
+                style: [
+                  'display: flex',
+                  'align-items: center',
+                  'flex-shrink: 0',
+                  'cursor: pointer',
+                  'user-select: none',
+                  'line-height: 0',
+                ].join('; '),
+              },
+              [
+                'input',
+                {
+                  type: 'checkbox',
+                  ...(node.attrs.checked ? { checked: 'checked' } : {}),
+                },
+              ],
+            ],
+            [
+              'div',
+              {
+                style: 'flex: 1; min-width: 0; margin: 0;',
+              },
+              0,
+            ],
+          ]
+        },
+      }).configure({ nested: true }),
       Typography,
       EnhancedCodeBlock,
       HorizontalRule,

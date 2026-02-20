@@ -46,6 +46,7 @@ export function BranchesTab() {
   const [showComparisonModal, setShowComparisonModal] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [branchToDelete, setBranchToDelete] = useState<string | null>(null);
+  const [hasUnmergedCommitsForDelete, setHasUnmergedCommitsForDelete] = useState(false);
   const [isOperating, setIsOperating] = useState(false);
 
   const currentBranch = status?.branch || config?.currentBranch || 'main';
@@ -101,8 +102,10 @@ export function BranchesTab() {
 
   // Handler for deleting branches
   const handleDeleteBranch = (branchName: string) => {
-    // TODO: Check if has unmerged commits (backend check)
-    // For now, we'll assume hasUnmergedCommits = false
+    // Check if branch has unmerged commits by inspecting ahead/behind from listed branches
+    const branchInfo = branches.find((b) => b.name === branchName);
+    // ahead > 0 means the branch has commits not yet merged upstream/to default branch
+    setHasUnmergedCommitsForDelete((branchInfo?.ahead ?? 0) > 0);
     setBranchToDelete(branchName);
     setShowDeleteModal(true);
   };
@@ -422,7 +425,7 @@ export function BranchesTab() {
         }}
         onConfirm={confirmDeleteBranch}
         branchName={branchToDelete || ''}
-        hasUnmergedCommits={false} // TODO: Implement backend check
+        hasUnmergedCommits={hasUnmergedCommitsForDelete}
         isDeleting={isOperating}
       />
 

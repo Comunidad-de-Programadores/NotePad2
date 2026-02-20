@@ -262,9 +262,37 @@ export function DataManagementTab() {
         URL.revokeObjectURL(htmlUrl)
         break
 
-      case 'pdf':
-        alert(t('settings.data.pdfExportNotImplemented'))
+      case 'pdf': {
+        // Generate HTML and open browser print dialog for PDF export
+        const pdfHtml = `<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>BlocNotas2 Export</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; color: #111; }
+  h1 { font-size: 1.5em; border-bottom: 2px solid #ccc; padding-bottom: 0.5em; }
+  h2 { font-size: 1.1em; background: #f0f0f0; padding: 0.5em; margin-top: 2em; }
+  .meta { color: #555; font-size: 0.85em; margin-bottom: 0.5em; }
+  .content { line-height: 1.6; white-space: pre-wrap; }
+  @media print { body { margin: 1.5cm; } }
+</style>
+</head>
+<body>${notes
+          .map(
+            (note) =>
+              `<h1>${note.title || 'Sin título'}</h1>
+<div class="meta">${new Date(note.updatedAt).toLocaleDateString('es-ES')}</div>
+<div class="content">${note.content.replace(/<[^>]+>/g, ' ').trim()}</div>`
+          )
+          .join('<hr style="margin:2em 0;">')}</body></html>`
+        const printWindow = window.open('', '_blank')
+        if (printWindow) {
+          printWindow.document.write(pdfHtml)
+          printWindow.document.close()
+          printWindow.focus()
+          setTimeout(() => printWindow.print(), 500)
+        }
         break
+      }
     }
   }
 

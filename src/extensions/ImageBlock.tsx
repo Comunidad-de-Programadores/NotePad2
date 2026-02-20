@@ -133,76 +133,111 @@ function ImageUploadPlaceholder({
 
   return (
     <NodeViewWrapper>
-      <div className="my-4 p-6 border-2 border-dashed border-border rounded-lg bg-surface/50">
+      <div className="my-4 rounded-2xl border border-border bg-background overflow-hidden">
         {loading ? (
-          <div className="text-center">
-            <div className="mb-2 text-text-secondary">Subiendo imagen...</div>
-            <div className="w-full bg-border rounded-full h-2 overflow-hidden">
+          /* ── Cargando ───────────────────────────────────────────── */
+          <div className="p-8 text-center">
+            <div
+              className="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center"
+              style={{ backgroundColor: 'var(--color-accent)', opacity: 0.15 }}
+            >
+              <Upload className="w-6 h-6" style={{ color: 'var(--color-accent)' }} />
+            </div>
+            <p className="text-sm font-medium text-text-primary mb-3">Procesando imagen…</p>
+            <div className="w-full bg-surface rounded-full h-1.5 overflow-hidden">
               <div
-                className="bg-accent h-full transition-all duration-300"
-                style={{ width: `${progress}%` }}
+                className="h-full rounded-full transition-all duration-300"
+                style={{ width: `${progress}%`, backgroundColor: 'var(--color-accent)' }}
               />
             </div>
+            <p className="text-xs text-text-secondary mt-2">{progress}%</p>
           </div>
         ) : (
           <>
+            {/* ── Zona de arrastre ──────────────────────────────────── */}
             <div
               {...getRootProps()}
               className={cn(
-                'p-8 rounded-lg border-2 border-dashed transition-colors cursor-pointer',
+                'p-10 cursor-pointer transition-all duration-200 text-center',
                 isDragActive
-                  ? 'border-accent bg-accent/10'
-                  : 'border-border hover:border-accent/50 hover:bg-accent/5'
+                  ? 'bg-accent/8'
+                  : 'hover:bg-surface/60'
               )}
+              style={isDragActive ? { outline: `2px dashed var(--color-accent)`, outlineOffset: '-8px', borderRadius: '1rem' } : undefined}
             >
               <input {...getInputProps()} />
-              <div className="text-center">
-                <Upload className="w-12 h-12 mx-auto mb-4 text-text-secondary" />
-                <p className="text-text-primary font-medium mb-2">
-                  {isDragActive ? '¡Suelta la imagen aquí!' : 'Arrastra una imagen o haz clic'}
-                </p>
-                <p className="text-sm text-text-secondary">
-                  PNG, JPG, JPEG, GIF, WebP, SVG (máx. 10MB)
-                </p>
+              <div
+                className="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center transition-transform duration-200"
+                style={{
+                  backgroundColor: isDragActive ? 'var(--color-accent)' : 'var(--color-surface)',
+                  transform: isDragActive ? 'scale(1.1)' : 'scale(1)',
+                }}
+              >
+                <Upload
+                  className="w-6 h-6 transition-colors"
+                  style={{ color: isDragActive ? '#fff' : 'var(--color-text-secondary)' }}
+                />
               </div>
+              <p className="font-semibold text-text-primary mb-1">
+                {isDragActive ? '¡Suelta la imagen aquí!' : 'Arrastra una imagen aquí'}
+              </p>
+              <p className="text-sm text-text-secondary">
+                PNG, JPG, GIF, WebP, SVG · máx. 10 MB
+              </p>
             </div>
 
-            <div className="flex gap-2 mt-4">
+            {/* ── Separador ─────────────────────────────────────────── */}
+            <div className="flex items-center gap-3 px-6">
+              <div className="flex-1 h-px bg-border" />
+              <span className="text-xs text-text-secondary/60 font-medium">o</span>
+              <div className="flex-1 h-px bg-border" />
+            </div>
+
+            {/* ── Botones de acción ─────────────────────────────────── */}
+            <div className="flex gap-2 p-4">
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 hover:opacity-90 active:scale-95"
+                style={{
+                  backgroundColor: 'var(--color-accent)',
+                  color: 'var(--color-text-on-accent)',
+                }}
               >
                 <Upload className="w-4 h-4" />
-                Subir
+                Subir archivo
               </button>
               <button
                 onClick={handleUrlInput}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-surface border border-border rounded-lg hover:bg-border transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text-primary hover:bg-surface-secondary transition-all duration-150 active:scale-95"
               >
-                <LinkIcon className="w-4 h-4" />
-                URL
+                <LinkIcon className="w-4 h-4 text-text-secondary" />
+                Por URL
               </button>
               <button
                 onClick={handlePaste}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-surface border border-border rounded-lg hover:bg-border transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text-primary hover:bg-surface-secondary transition-all duration-150 active:scale-95"
               >
-                <Clipboard className="w-4 h-4" />
+                <Clipboard className="w-4 h-4 text-text-secondary" />
                 Pegar
               </button>
             </div>
 
-            <button
-              onClick={onCancel}
-              className="w-full mt-2 px-4 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
-            >
-              Cancelar
-            </button>
-
+            {/* ── Error ─────────────────────────────────────────────── */}
             {error && (
-              <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 text-sm">
+              <div className="mx-4 mb-4 p-3 rounded-xl text-sm flex items-start gap-2"
+                style={{ backgroundColor: 'var(--color-error-light)', color: 'var(--color-error-text)' }}>
+                <X className="w-4 h-4 mt-0.5 flex-shrink-0" />
                 {error}
               </div>
             )}
+
+            {/* ── Cancelar ──────────────────────────────────────────── */}
+            <button
+              onClick={onCancel}
+              className="w-full px-4 pb-4 text-xs text-text-secondary/50 hover:text-text-secondary transition-colors"
+            >
+              Cancelar
+            </button>
           </>
         )}
 

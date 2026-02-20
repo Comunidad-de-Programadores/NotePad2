@@ -196,88 +196,78 @@ export function FloatingFormatMenu({ editor, pageId }: FloatingFormatMenuProps) 
           left: `${position.left}px`,
           zIndex: 50,
         }}
-        className="flex items-center gap-1 p-2 rounded-lg border border-border shadow-lg backdrop-blur-md bg-surface/90"
+        className="flex items-center gap-0.5 px-1.5 py-1.5 rounded-xl border border-border/60 shadow-2xl shadow-black/20 backdrop-blur-lg bg-background/95"
       >
-        {/* Bold */}
+        {/* Group 1: Basic format */}
         <FormatButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           isActive={editor.isActive('bold')}
-          icon={<Bold className="w-4 h-4" />}
+          icon={<Bold className="w-3.5 h-3.5" />}
           title={t('editor.bold')}
           shortcut="⌘B"
         />
-
-        {/* Italic */}
         <FormatButton
           onClick={() => editor.chain().focus().toggleItalic().run()}
           isActive={editor.isActive('italic')}
-          icon={<Italic className="w-4 h-4" />}
+          icon={<Italic className="w-3.5 h-3.5" />}
           title={t('editor.italic')}
           shortcut="⌘I"
         />
-
-        {/* Underline */}
         <FormatButton
           onClick={() => editor.chain().focus().toggleUnderline().run()}
           isActive={editor.isActive('underline')}
-          icon={<Underline className="w-4 h-4" />}
+          icon={<Underline className="w-3.5 h-3.5" />}
           title={t('editor.underline')}
           shortcut="⌘U"
         />
-
-        {/* Strikethrough */}
         <FormatButton
           onClick={() => editor.chain().focus().toggleStrike().run()}
           isActive={editor.isActive('strike')}
-          icon={<Strikethrough className="w-4 h-4" />}
+          icon={<Strikethrough className="w-3.5 h-3.5" />}
           title={t('editor.strikethrough')}
           shortcut="⌘⇧S"
         />
-
-        {/* Inline Code */}
         <FormatButton
           onClick={() => editor.chain().focus().toggleCode().run()}
           isActive={editor.isActive('code')}
-          icon={<Code className="w-4 h-4" />}
+          icon={<Code className="w-3.5 h-3.5" />}
           title={t('editor.code')}
           shortcut="⌘E"
         />
 
-        <div className="w-px h-6 bg-border mx-1" />
+        {/* Separator */}
+        <div className="w-px h-5 bg-border/60 mx-1 rounded-full" />
 
-        {/* Color Picker */}
+        {/* Group 2: Colors + links */}
         <ColorPicker
           onSelectTextColor={handleTextColor}
           onSelectBackgroundColor={handleBackgroundColor}
           currentTextColor={editor.getAttributes('textStyle').color}
           currentBackgroundColor={editor.getAttributes('highlight').color}
         />
-
-        {/* Link */}
         <FormatButton
           onClick={handleOpenLinkModal}
           isActive={editor.isActive('link')}
-          icon={<Link2 className="w-4 h-4" />}
+          icon={<Link2 className="w-3.5 h-3.5" />}
           title={t('editor.link')}
           shortcut="⌘K"
         />
-
-        {/* Comment - HU-047 */}
         <FormatButton
           onClick={handleAddComment}
           isActive={editor.isActive('commentMark')}
-          icon={<MessageSquare className="w-4 h-4" />}
+          icon={<MessageSquare className="w-3.5 h-3.5" />}
           title={t('editor.comment')}
           disabled={!pageId}
         />
 
-        <div className="w-px h-6 bg-border mx-1" />
+        {/* Separator */}
+        <div className="w-px h-5 bg-border/60 mx-1 rounded-full" />
 
-        {/* Clear Formatting */}
+        {/* Group 3: Clear */}
         <FormatButton
           onClick={handleClearFormatting}
           isActive={false}
-          icon={<RemoveFormatting className="w-4 h-4" />}
+          icon={<RemoveFormatting className="w-3.5 h-3.5" />}
           title={t('editor.clearFormatting')}
           shortcut="⌘\\"
         />
@@ -320,10 +310,10 @@ function FormatButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        'p-2 rounded transition-colors',
-        isActive && 'bg-accent text-text-on-accent',
-        !isActive && !disabled && 'text-text-secondary hover:bg-border hover:text-text-primary',
-        disabled && 'opacity-30 cursor-not-allowed'
+        'p-1.5 rounded-lg transition-all duration-100',
+        isActive && 'bg-accent text-text-on-accent shadow-sm shadow-accent/30',
+        !isActive && !disabled && 'text-text-secondary hover:bg-accent/10 hover:text-text-primary',
+        disabled && 'opacity-25 cursor-not-allowed'
       )}
       title={shortcut ? `${title} (${shortcut})` : title}
     >

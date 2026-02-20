@@ -1,0 +1,555 @@
+<mxfile host="app.diagrams.net" modified="2026-02-19" agent="Claude Code" version="21.0.0" type="device">
+  <diagram id="architecture-main" name="BlocNotas2 Architecture">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="2200" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============================================================ -->
+        <!-- TITLE -->
+        <!-- ============================================================ -->
+        <mxCell id="title" value="BlocNotas2 — Arquitectura Completa del Sistema" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="1600" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ELECTRON MAIN PROCESS -->
+        <!-- ============================================================ -->
+        <mxCell id="electron-bg" value="⚡ Electron Main Process" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;align=left;horizontal=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="500" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="main-ts" value="main.ts&#xa;─────────────&#xa;• Window creation&#xa;• IPC handlers&#xa;• Service init&#xa;• Custom titlebar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="preload-ts" value="preload.ts&#xa;─────────────&#xa;• contextBridge&#xa;• window.electronAPI&#xa;• IPC renderers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="145" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="services-bg" value="Services" style="swimlane;startSize=20;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="260" width="460" height="340" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs-service" value="FileSystemService&#xa;───────────────&#xa;initializeWorkspace&#xa;saveNote / loadNote&#xa;listNotes / deleteNote&#xa;watchFile / unwatchFile&#xa;saveEmergencyBackup&#xa;loadConfig / saveConfig&#xa;saveVersion / loadVersions&#xa;Chokidar file watching" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="65" y="285" width="195" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="git-service" value="GitService&#xa;───────────────&#xa;isRepo / initialize&#xa;getConfig / getStatus&#xa;getFileStatuses&#xa;commit / getCommits&#xa;createBranch / switchBranch&#xa;deleteBranch / mergeBranch&#xa;cherryPick / revertCommit&#xa;stash / push / pull" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="275" y="285" width="195" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="backup-service" value="BackupService&#xa;───────────────&#xa;Automatic backups&#xa;Emergency saves&#xa;Restore operations&#xa;Cleanup &amp; rotation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="65" y="445" width="195" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="asset-service" value="AssetManager&#xa;───────────────&#xa;copyToWorkspace&#xa;findOrphaned&#xa;delete / archive&#xa;getProjectSize" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="275" y="445" width="195" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- IPC BRIDGE -->
+        <!-- ============================================================ -->
+        <mxCell id="ipc-bridge" value="IPC Context Bridge (window.electronAPI)&#xa;fileSystem | git | shell | assets | dialog | clipboard | store | window" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="500" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- IPC arrows -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" source="main-ts" target="ipc-bridge" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" source="preload-ts" target="ipc-bridge" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- RENDERER PROCESS — REACT APP -->
+        <!-- ============================================================ -->
+        <mxCell id="renderer-bg" value="🖥️ Renderer Process — React 19 + TypeScript + Vite" style="swimlane;startSize=30;fillColor=#f8f8f8;strokeColor=#666666;fontStyle=1;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="2300" height="1600" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ENTRY POINT -->
+        <!-- ============================================================ -->
+        <mxCell id="entry" value="main.tsx + App.tsx&#xa;───────────────&#xa;Providers stack&#xa;Route setup&#xa;Error boundaries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="50" width="190" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- CONTEXTS / PROVIDERS -->
+        <!-- ============================================================ -->
+        <mxCell id="contexts-bg" value="🔌 Context Providers" style="swimlane;startSize=25;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="145" width="700" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="theme-ctx" value="ThemeProvider&#xa;light/dark/system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="175" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="toast-ctx" value="ToastProvider&#xa;Notifications" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="175" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="workspace-ctx" value="WorkspaceProvider&#xa;Workspace init&#xa;File system enabled" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="970" y="175" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="i18n-ctx" value="i18next Provider&#xa;ES / EN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="175" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZUSTAND STORES -->
+        <!-- ============================================================ -->
+        <mxCell id="stores-bg" value="🗄️ Zustand State Management" style="swimlane;startSize=25;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="280" width="900" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app-store" value="useAppStore&#xa;─────────────&#xa;sidebarOpen / theme&#xa;showModals (project, page, settings)&#xa;gitPanelOpen / expandedProjectIds&#xa;focusModeEnabled / tocPanelOpen&#xa;recentBlocks / searchQuery&#xa;favoritesViewActive&#xa;appearance settings&#xa;keyboard shortcuts&#xa;donation / backup config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="630" y="310" width="210" height="185" as="geometry" />
+        </mxCell>
+
+        <mxCell id="notes-store" value="useNotesStore&#xa;─────────────&#xa;notes: Note[]&#xa;projects: Project[]&#xa;tags: Tag[]&#xa;customTemplates[]&#xa;─── Actions ───&#xa;addNote / updateNote / deleteNote&#xa;addProject / updateProject&#xa;addTag / deleteTag&#xa;addCustomProperty&#xa;addVariable / updateVariable&#xa;createTemplate&#xa;saveVersion / restoreVersion&#xa;addComment / resolveComment&#xa;reorderProjects / reorderPages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="860" y="310" width="220" height="185" as="geometry" />
+        </mxCell>
+
+        <mxCell id="analytics-store" value="useAnalyticsStore&#xa;─────────────&#xa;Usage events&#xa;Statistics tracking&#xa;Analytics reports" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="310" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-middleware" value="Store Middleware&#xa;─────────────&#xa;fileSystemMiddleware&#xa;(sync state → disk)&#xa;configSyncMiddleware&#xa;Zustand persist" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="415" width="180" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- CUSTOM HOOKS -->
+        <!-- ============================================================ -->
+        <mxCell id="hooks-bg" value="🪝 Custom Hooks" style="swimlane;startSize=25;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="145" width="1280" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hook-git" value="useGit&#xa;Git operations&#xa;+ autoRefresh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-autosave" value="useAutoSave&#xa;Debounced save&#xa;to filesystem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-autocommit" value="useAutoCommit&#xa;Auto git commit&#xa;on save" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1860" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-responsive" value="useResponsive&#xa;isMobile&#xa;breakpoints" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2005" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-appearance" value="useAppearanceStyles&#xa;Dynamic CSS vars&#xa;theme override" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-dnd" value="useBlockDragDrop&#xa;dnd-kit DnD&#xa;block reorder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2295" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-platform" value="usePlatform&#xa;OS detection&#xa;win/mac/linux" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2440" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-touch" value="useTouchGestures&#xa;Swipe / pinch&#xa;mobile UX" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hook-doctitle" value="useDocumentTitle&#xa;Dynamic&#xa;&lt;title&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2735" y="170" width="130" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYOUT COMPONENTS -->
+        <!-- ============================================================ -->
+        <mxCell id="layout-bg" value="📐 Layout Components" style="swimlane;startSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="550" width="900" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="main-layout" value="MainLayout.tsx&#xa;Flex layout wrapper&#xa;Sidebar + Content" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="575" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="titlebar" value="TitleBar.tsx&#xa;Custom Electron bar&#xa;SVG logo + Breadcrumb&#xa;Window controls" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="815" y="575" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sidebar-comp" value="Sidebar.tsx&#xa;Projects list (DnD)&#xa;Nav items&#xa;Git footer&#xa;Search button" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="575" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="searchmodal" value="SidebarSearchModal.tsx&#xa;⌘K command palette&#xa;full-text search" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="575" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="header-comp" value="Header.tsx&#xa;Top app header" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="575" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- PAGE COMPONENTS -->
+        <!-- ============================================================ -->
+        <mxCell id="pages-bg" value="📄 Page Components" style="swimlane;startSize=25;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="710" width="900" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pageview" value="PageView.tsx&#xa;─────────────&#xa;Main content area&#xa;Empty state SVG&#xa;ToC panel&#xa;VersionHistoryModal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="630" y="740" width="165" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pageheader" value="PageHeader.tsx&#xa;─────────────&#xa;Emoji icon picker&#xa;Title textarea&#xa;Metadata chips&#xa;Auto-save indicator&#xa;Word count / readTime&#xa;Git status badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="810" y="740" width="165" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="pageeditor" value="PageEditor.tsx&#xa;─────────────&#xa;TipTap integration&#xa;BlockControls overlay&#xa;FloatingFormatMenu&#xa;AutoSave hook" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="990" y="740" width="165" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pageprops" value="PageProperties.tsx&#xa;─────────────&#xa;Custom properties&#xa;Tags editing&#xa;Collapsible panel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="740" width="165" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pageactions" value="PageActions.tsx&#xa;─────────────&#xa;Export / Import&#xa;Versions&#xa;Templates&#xa;Share" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="740" width="155" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="toc-comp" value="TableOfContents&#xa;Auto-generated&#xa;from headings&#xa;Sticky panel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="860" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pagelist" value="PagesList.tsx&#xa;Hierarchical pages&#xa;Drag &amp; drop order&#xa;Context menu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="810" y="860" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pageanalyt" value="PageAnalytics&#xa;Stats &amp; insights&#xa;Word trends" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="990" y="860" width="165" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDITOR COMPONENTS + TIPTAP -->
+        <!-- ============================================================ -->
+        <mxCell id="editor-bg" value="✏️ Editor Components + TipTap" style="swimlane;startSize=25;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="310" width="1280" height="560" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tiptap-bg" value="TipTap Editor Core (ProseMirror)" style="swimlane;startSize=20;fillColor=#c8e6c9;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="340" width="850" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext-slash" value="SlashCommand&#xa;/ menu trigger" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="365" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-code" value="CodeBlock&#xa;Syntax highlight&#xa;lowlight / hljs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="365" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-table" value="TableBlock&#xa;Resize handles&#xa;Cell selection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="365" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-toggle" value="ToggleBlock&#xa;Collapsible&#xa;accordion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1985" y="365" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-image" value="ImageBlock&#xa;VideoBlock&#xa;AudioBlock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="365" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-callout" value="CalloutBlock&#xa;QuoteBlock&#xa;MathBlock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2255" y="365" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-var" value="VariableExtension&#xa;{{variable}}&#xa;autocomplete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="440" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-comment" value="CommentMark&#xa;Inline comments&#xa;Highlight mark" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="440" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-heading" value="HeadingAnchor&#xa;TOC anchors&#xa;Link on hover" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="440" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-task" value="TaskListProgress&#xa;Progress bar&#xa;completion %" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1985" y="440" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-search" value="SearchExtension&#xa;Find &amp; Replace&#xa;regex support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="440" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-multicursor" value="MultiCursor&#xa;Multi-cursor&#xa;selection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2255" y="440" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-color" value="TextColor&#xa;TextHighlight&#xa;+ ColorPicker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="510" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-file" value="FileAttachment&#xa;EmbedBlock&#xa;TocBlock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="510" width="120" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Editor UI overlays -->
+        <mxCell id="editor-ui-bg" value="Editor UI Overlays" style="swimlane;startSize=20;fillColor=#c8e6c9;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2440" y="340" width="380" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="blockcontrols" value="BlockControls.tsx&#xa;─────────────&#xa;Portal overlay&#xa;MutationObserver&#xa;Hover detection&#xa;Fixed positioning" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2450" y="365" width="155" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="draghandle" value="DragHandle.tsx&#xa;GripVertical icon&#xa;@dnd-kit/core&#xa;forwardRef" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2615" y="365" width="155" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="addblock" value="AddBlockButton.tsx&#xa;─────────────&#xa;+ button (rotates)&#xa;Portal slash menu&#xa;Block insertion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2450" y="470" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="slashcmd" value="SlashCommandMenu.tsx&#xa;─────────────&#xa;Categorized blocks&#xa;Colored icons&#xa;Recent blocks&#xa;Keyboard nav" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2615" y="470" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="floatfmt" value="FloatingFormatMenu&#xa;─────────────&#xa;Bold/Italic/etc&#xa;Grouped by type&#xa;ColorPicker&#xa;Comment / Link" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2450" y="565" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="commentspanel" value="CommentsPanel.tsx&#xa;─────────────&#xa;Inline comments&#xa;Resolve/unresolve&#xa;Quoted text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2615" y="565" width="155" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- GIT COMPONENTS -->
+        <!-- ============================================================ -->
+        <mxCell id="git-bg" value="🔀 Git Panel Components" style="swimlane;startSize=25;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="960" width="900" height="290" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gitpanel" value="GitPanel.tsx&#xa;Main panel container&#xa;Tabs navigation&#xa;Status header" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="990" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="changstab" value="ChangesTab&#xa;Modified files&#xa;Stage/unstage&#xa;Diff preview" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="808" y="990" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="branchestab" value="BranchesTab&#xa;Create/switch/delete&#xa;Unmerged check&#xa;Merge/compare" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="975" y="990" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="historytab" value="HistoryTab&#xa;Commit log&#xa;Search commits&#xa;Details modal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1142" y="990" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="remotetab" value="RemoteTab&#xa;Remote config&#xa;Push / Pull&#xa;SSH / HTTPS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1309" y="990" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="commitdlg" value="CommitDialog&#xa;Commit message&#xa;Stage all&#xa;Amend support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1085" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="commitdetails" value="CommitDetailsModal&#xa;Hash / Author / Date&#xa;Files changed / Diff&#xa;Checkout (real API)&#xa;Revert / CherryPick" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1085" width="175" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="mergedlg" value="MergeBranchModal&#xa;Merge strategy&#xa;Conflict handling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1085" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="conflictdlg" value="ConflictResolution&#xa;Three-way diff&#xa;Accept ours/theirs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="1085" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="deletebranch" value="DeleteBranchConfirm&#xa;hasUnmergedCommits&#xa;Force delete option" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="1085" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="stashlist" value="StashList&#xa;Pop / Apply / Drop&#xa;Stash message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1165" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="branchcomp" value="BranchComparisonModal&#xa;Ahead / behind&#xa;Commit diff" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1165" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- SETTINGS COMPONENTS -->
+        <!-- ============================================================ -->
+        <mxCell id="settings-bg" value="⚙️ Settings Components" style="swimlane;startSize=25;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="900" width="1280" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="settingsmodal" value="SettingsModal&#xa;Tab container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="appeartab" value="AppearanceTab&#xa;Theme / Font&#xa;Accent color" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1725" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="datamgmt" value="DataManagementTab&#xa;Export / Import&#xa;Backup config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="kbdtab" value="KeyboardShortcuts&#xa;Rebind shortcuts&#xa;View all bindings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2035" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="templatestab" value="TemplatesTab&#xa;Built-in templates&#xa;Custom templates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2190" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="langstab" value="LanguageTab&#xa;ES / EN&#xa;i18n switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2345" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="statstab" value="StatisticsTab&#xa;Word totals&#xa;Activity graph" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2500" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="settingslast" value="AssetsTab&#xa;AboutTab&#xa;HelpTab" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2655" y="930" width="140" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Settings: second row -->
+        <mxCell id="workwizard" value="WorkspaceSetupWizard&#xa;3-step wizard&#xa;Path selection&#xa;Example project (Zustand)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="1000" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="backup-ui" value="BackupsList&#xa;EmergencySaveModal&#xa;RestoreBackupModal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1785" y="1000" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mobilecomp" value="Mobile Components&#xa;BottomNavBar&#xa;MobileStorageSettings&#xa;GitNotAvailableDialog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2000" y="1000" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- UTILITIES & LIB -->
+        <!-- ============================================================ -->
+        <mxCell id="utils-bg" value="🛠️ Utilities &amp; Libraries" style="swimlane;startSize=25;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1280" width="2200" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lib-anim" value="animations.ts&#xa;fadeVariants&#xa;collapseVariants&#xa;getAnimationDuration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-blocks" value="blockTypes.ts&#xa;BlockType interface&#xa;22 block definitions&#xa;categories: 4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-export" value="exportUtils.ts&#xa;PDF / DOCX&#xa;Markdown / HTML&#xa;Export formats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="970" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-diff" value="diffUtils.ts&#xa;Diff algorithm&#xa;Three-way merge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-toc" value="tocUtils.ts&#xa;TOC generation&#xa;Heading parsing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="util-gstat" value="gitStatusUtils.ts&#xa;getFileStatusColor&#xa;getProjectBadge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="util-migr" value="migration.ts&#xa;localStorage → FS&#xa;saveNote fallback&#xa;saveEmergencyBackup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-pm" value="prosemirror-utils.ts&#xa;ProseMirror helpers&#xa;Node manipulation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1820" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-image" value="imageUtils.ts&#xa;Resize / compress&#xa;Base64 handling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1990" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-import" value="importUtils.ts&#xa;Markdown / DOCX&#xa;Obsidian import" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2160" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="util-platform" value="platformDetection.ts&#xa;usePlatform&#xa;win32/darwin/linux" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2330" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-colors" value="colors.ts&#xa;Palette definitions&#xa;Color utilities" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2500" y="1310" width="155" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- TYPE DEFINITIONS -->
+        <!-- ============================================================ -->
+        <mxCell id="types-bg" value="📐 Type Definitions (TypeScript)" style="swimlane;startSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1460" width="2200" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="type-note" value="note.ts&#xa;Note / Project&#xa;Tag / Comment&#xa;CustomProperty&#xa;PageVersion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-git" value="git.ts&#xa;GitConfig&#xa;GitBranch&#xa;CommitDetails&#xa;FileChange" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="785" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-var" value="variable.ts&#xa;Variable&#xa;VariableExport" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="940" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-settings" value="settings.ts&#xa;Appearance&#xa;Shortcuts&#xa;BackupConfig" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-export" value="export.ts&#xa;ExportFormat&#xa;ExportOptions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-backup" value="backup.ts&#xa;BackupData&#xa;RestoreOptions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1405" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-electron" value="electron.d.ts&#xa;window.electronAPI&#xa;All IPC types&#xa;Type-safe bridge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-analytics" value="analytics.ts&#xa;AnalyticsEvent&#xa;UsageStats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-config" value="config.ts&#xa;AppConfig&#xa;WorkspaceConfig" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1870" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="type-platform" value="platform.ts&#xa;Platform&#xa;PlatformInfo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="2025" y="1490" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- DATA FLOW ARROWS (key ones) -->
+        <!-- ============================================================ -->
+
+        <!-- IPC Bridge to hooks -->
+        <mxCell id="e-ipc-hooks" value="IPC calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;strokeColor=#6c8ebf;fontSize=9;" edge="1" source="ipc-bridge" target="hook-git" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- App store to sidebar -->
+        <mxCell id="e-store-sidebar" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#82b366;fontSize=9;" edge="1" source="app-store" target="sidebar-comp" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Notes store to pageview -->
+        <mxCell id="e-notes-pageview" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#82b366;fontSize=9;" edge="1" source="notes-store" target="pageview" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- useGit → BranchesTab -->
+        <mxCell id="e-git-branches" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#d6b656;fontSize=9;" edge="1" source="hook-git" target="branchestab" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- useGit → GitPanel -->
+        <mxCell id="e-git-panel" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#d6b656;fontSize=9;" edge="1" source="hook-git" target="gitpanel" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- fileSystemMiddleware → FileSystem -->
+        <mxCell id="e-middleware-fs" value="sync" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;strokeColor=#82b366;fontSize=9;" edge="1" source="store-middleware" target="ipc-bridge" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PageEditor → TipTap -->
+        <mxCell id="e-pageeditor-tiptap" value="renders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#b85450;fontSize=9;" edge="1" source="pageeditor" target="tiptap-bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BlockControls → DragHandle / AddBlock -->
+        <mxCell id="e-bc-dh" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#82b366;fontSize=9;" edge="1" source="blockcontrols" target="draghandle" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bc-ab" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#82b366;fontSize=9;" edge="1" source="blockcontrols" target="addblock" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ab-slash" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#82b366;fontSize=9;" edge="1" source="addblock" target="slashcmd" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LEGEND -->
+        <!-- ============================================================ -->
+        <mxCell id="legend-bg" value="Legend" style="swimlane;startSize=20;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="500" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg1" value="Electron Main Process" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="705" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="Zustand Stores" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="255" y="705" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="Context Providers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="745" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" value="Layout Components" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="255" y="745" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" value="Page Components" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="785" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6" value="Editor + TipTap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="255" y="785" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg7" value="Git Components" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="825" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg8" value="Settings / Workspace" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="255" y="825" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg9" value="Custom Hooks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="865" width="185" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg10" value="Utilities / Types" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="255" y="865" width="185" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Tech stack note -->
+        <mxCell id="techstack" value="Tech Stack:&#xa;React 19 · TypeScript · Vite · Electron 39&#xa;TipTap (ProseMirror) · Zustand · Radix UI&#xa;TailwindCSS · Framer Motion · @dnd-kit&#xa;i18next · date-fns · Chokidar · Vitest" style="text;html=1;strokeColor=#999999;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="910" width="465" height="80" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

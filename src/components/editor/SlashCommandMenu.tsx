@@ -112,51 +112,50 @@ export const SlashCommandMenu = React.forwardRef<
     }
   }, [handleKeyDown])
 
+  const menuClasses = "w-[340px] max-h-[420px] bg-background border border-border rounded-xl shadow-2xl overflow-hidden flex flex-col"
+  const searchSection = (
+    <div className="p-2.5 border-b border-border bg-surface/60">
+      <div className="flex items-center gap-2 px-3 py-2 bg-background rounded-lg border border-border/60 focus-within:border-accent/60 transition-colors">
+        <span className="text-text-secondary text-sm">🔍</span>
+        <input
+          ref={searchInputRef}
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Buscar tipo de bloque..."
+          className="flex-1 bg-transparent outline-none text-sm text-text-primary placeholder:text-text-secondary/50"
+        />
+      </div>
+    </div>
+  )
+
   if (flattenedBlocks.length === 0) {
     return (
-      <div
-        ref={ref}
-        className="w-[360px] max-h-[400px] bg-white dark:bg-zinc-900 rounded-lg shadow-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden"
-      >
-        <div className="p-3 border-b border-zinc-200 dark:border-zinc-800">
-          <div className="flex items-center gap-2 px-3 py-2 bg-zinc-50 dark:bg-zinc-800 rounded-md">
-            <span className="text-zinc-400">🔍</span>
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar tipo de bloque..."
-              className="flex-1 bg-transparent outline-none text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
-            />
-          </div>
-        </div>
-        <div className="p-8 text-center text-sm text-zinc-500">
+      <div ref={ref} className={cn(menuClasses, 'animate-in slide-in-from-bottom-2 duration-150')}>
+        {searchSection}
+        <div className="p-8 text-center text-sm text-text-secondary">
+          <span className="block text-2xl mb-2">🔎</span>
           No se encontraron bloques
         </div>
       </div>
     )
   }
 
+  // Category accent colors for visual variety
+  const categoryColors: Record<string, string> = {
+    recent: 'text-amber-500',
+    basicos: 'text-blue-500',
+    multimedia: 'text-orange-500',
+    especial: 'text-purple-500',
+    avanzados: 'text-green-500',
+  }
+
   return (
     <div
       ref={ref}
-      className="w-[360px] max-h-[400px] bg-white dark:bg-zinc-900 rounded-lg shadow-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden flex flex-col"
+      className={cn(menuClasses, 'animate-in slide-in-from-bottom-2 duration-150')}
     >
-      {/* Search Input */}
-      <div className="p-3 border-b border-zinc-200 dark:border-zinc-800">
-        <div className="flex items-center gap-2 px-3 py-2 bg-zinc-50 dark:bg-zinc-800 rounded-md">
-          <span className="text-zinc-400">🔍</span>
-          <input
-            ref={searchInputRef}
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Buscar tipo de bloque..."
-            className="flex-1 bg-transparent outline-none text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
-          />
-        </div>
-      </div>
+      {searchSection}
 
       {/* Block Categories */}
       <div className="overflow-y-auto flex-1">
@@ -164,17 +163,27 @@ export const SlashCommandMenu = React.forwardRef<
           const categoryStartIndex = organizedBlocks
             .slice(0, categoryIndex)
             .reduce((sum, cat) => sum + cat.blocks.length, 0)
+          const accentColor = categoryColors[category.id] || 'text-text-secondary'
 
           return (
-            <div key={category.id} className="py-2">
-              {/* Category Header */}
-              <div className="px-3 py-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
-                <span>{category.icon}</span>
+            <div key={category.id} className="pb-1">
+              {/* Category Header — translucent background */}
+              <div className={cn(
+                'sticky top-0 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5',
+                'bg-surface/80 backdrop-blur-sm border-b border-border/40',
+                accentColor
+              )}>
+                <span className="text-xs">{category.icon}</span>
                 <span>{category.label}</span>
+                {category.id === 'recent' && (
+                  <span className="ml-auto px-1.5 py-0.5 rounded text-[9px] bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold tracking-normal">
+                    RECIENTE
+                  </span>
+                )}
               </div>
 
               {/* Category Items */}
-              <div>
+              <div className="py-1">
                 {category.blocks.map((block, blockIndex) => {
                   const globalIndex = categoryStartIndex + blockIndex
                   const isSelected = globalIndex === selectedIndex
@@ -186,36 +195,31 @@ export const SlashCommandMenu = React.forwardRef<
                         itemRefs.current[globalIndex] = el
                       }}
                       onClick={() => onSelect(block.id)}
-                      onMouseEnter={() => {
-                        setSelectedIndex(globalIndex)
-                      }}
+                      onMouseEnter={() => setSelectedIndex(globalIndex)}
                       className={cn(
-                        'mx-2 px-3 py-2 rounded-md cursor-pointer flex items-start gap-3 transition-colors',
+                        'mx-2 px-3 py-2 rounded-lg cursor-pointer flex items-start gap-3 transition-all',
                         isSelected
-                          ? 'bg-blue-500 text-white'
-                          : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                          ? 'bg-accent text-text-on-accent shadow-sm'
+                          : 'hover:bg-accent/8 text-text-primary'
                       )}
                     >
-                      <span className="text-lg mt-0.5">{block.icon}</span>
+                      <span className={cn(
+                        'text-base mt-0.5 flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center',
+                        isSelected ? 'bg-white/20' : 'bg-border/50'
+                      )}>
+                        {block.icon}
+                      </span>
                       <div className="flex-1 min-w-0">
-                        <div
-                          className={cn(
-                            'text-sm font-medium',
-                            isSelected
-                              ? 'text-white'
-                              : 'text-zinc-900 dark:text-zinc-100'
-                          )}
-                        >
+                        <div className={cn(
+                          'text-sm font-medium leading-tight',
+                          isSelected ? 'text-text-on-accent' : 'text-text-primary'
+                        )}>
                           {block.label}
                         </div>
-                        <div
-                          className={cn(
-                            'text-xs mt-0.5',
-                            isSelected
-                              ? 'text-blue-100'
-                              : 'text-zinc-500 dark:text-zinc-400'
-                          )}
-                        >
+                        <div className={cn(
+                          'text-xs mt-0.5 leading-tight',
+                          isSelected ? 'text-text-on-accent/70' : 'text-text-secondary'
+                        )}>
                           {block.description}
                         </div>
                       </div>
@@ -229,12 +233,12 @@ export const SlashCommandMenu = React.forwardRef<
       </div>
 
       {/* Footer hint */}
-      <div className="px-3 py-2 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500">
+      <div className="px-3 py-2 border-t border-border/60 bg-surface/60 flex items-center justify-between text-[11px] text-text-secondary">
         <div className="flex items-center gap-3">
-          <span>↑↓ Navegar</span>
-          <span>↵ Seleccionar</span>
+          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 rounded border border-border bg-background font-mono text-[10px]">↑↓</kbd> Navegar</span>
+          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 rounded border border-border bg-background font-mono text-[10px]">↵</kbd> Insertar</span>
         </div>
-        <span>Esc Cerrar</span>
+        <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 rounded border border-border bg-background font-mono text-[10px]">Esc</kbd> Cerrar</span>
       </div>
     </div>
   )

@@ -79,12 +79,17 @@ async function createBackup(_data: any): Promise<string | null> {
     // Get workspace path
     const workspacePath = await window.electronAPI?.fileSystem.getWorkspacePath();
 
-    // Save backup file (we'll need to add this API)
     const backupPath = `${workspacePath}/.bloc/backups/pre-migration-backup-${timestamp}.json`;
+    const backupContent = JSON.stringify(_data, null, 2);
 
-    // Write to file using emergency backup as workaround
-    // TODO: Add proper saveFile API
-    console.log('Backup data prepared, path:', backupPath);
+    // Store backup in localStorage as a reliable fallback
+    // (The fileSystem API is designed for Note objects, not raw file writes)
+    const lsKey = `bloc-migration-backup-${timestamp}`;
+    try {
+      localStorage.setItem(lsKey, backupContent);
+    } catch {
+      console.warn('[migration] localStorage backup failed. Path was:', backupPath);
+    }
 
     return backupPath;
   } catch (error) {

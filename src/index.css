@@ -367,46 +367,168 @@ button:active:not(:disabled) {
   margin-top: 0.25rem;
 }
 
-/* Scrollbar styles */
+/* Scrollbar styles — thin & translucent */
 ::-webkit-scrollbar {
-  width: 0.75rem; /* 12px - mejor para desktop */
-  height: 0.75rem;
+  width: 4px;
+  height: 4px;
 }
 
 /* Scrollbar más ancho para móvil/táctil */
 @media (max-width: 768px) {
   ::-webkit-scrollbar {
-    width: 1rem; /* 16px - táctil friendly */
-    height: 1rem;
+    width: 6px;
+    height: 6px;
   }
 }
 
 ::-webkit-scrollbar-track {
-  background-color: var(--color-surface);
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--color-border-hover);
+  background-color: color-mix(in srgb, var(--color-text-secondary) 25%, transparent);
   border-radius: 9999px;
-  min-height: 40px; /* Área mínima táctil */
+  min-height: 32px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
+  background-color: color-mix(in srgb, var(--color-text-secondary) 45%, transparent);
 }
 .slash-command-active {
   color: var(--color-accent);
   font-weight: 500;
 }
 
-/* Tippy.js custom styles for slash command menu */
+/* Tippy.js — themed popup container (overrides tippy.css default dark box) */
 .tippy-box {
-  background-color: transparent;
-  box-shadow: none;
-  padding: 0;
+  background-color: var(--color-background) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--color-border) !important;
+}
+.tippy-content {
+  padding: 0 !important;
 }
 
-/* HU-018: Enhanced Code Block Styles */
+/* ══════════════════════════════════════════════════════════════════
+   TaskList — exceptional checkbox styling + animations
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── TaskList: ul wrapper ──────────────────────────────────────── */
+.ProseMirror ul[data-type="taskList"] {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ── Cada tarea: fila flex con checkbox centrado verticalmente ─── */
+.ProseMirror [data-type="taskItem"] {
+  display: flex !important;
+  align-items: center !important;   /* ← centra checkbox y texto en la misma línea */
+  gap: 0.55rem;
+  padding: 0.2rem 0;
+  list-style: none !important;
+}
+
+/* ── Label que envuelve el checkbox ───────────────────────────── */
+.ProseMirror [data-type="taskItem"] > label {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  line-height: 0;    /* evita que el line-height del label añada altura extra */
+}
+
+/* ── Checkbox circular con animación ──────────────────────────── */
+.ProseMirror [data-type="taskItem"] > label input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-hover);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.ProseMirror [data-type="taskItem"] > label input[type="checkbox"]:hover {
+  border-color: var(--color-accent);
+  transform: scale(1.12);
+}
+.ProseMirror [data-type="taskItem"] > label input[type="checkbox"]:checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  animation: task-checkbox-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Tilde animada */
+.ProseMirror [data-type="taskItem"] > label input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 0.27rem;
+  height: 0.5rem;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translate(-50%, -58%) rotate(45deg);
+  animation: task-checkmark-draw 0.16s ease-out 0.06s both;
+}
+/* Ocultar el <span> vacío que TipTap añade dentro del label */
+.ProseMirror [data-type="taskItem"] > label span {
+  display: none;
+}
+
+/* ── Div de contenido ─────────────────────────────────────────── */
+.ProseMirror [data-type="taskItem"] > div {
+  flex: 1;
+  min-width: 0;
+}
+/* Quitar el margin del <p> global (0.75em 0) — es el culpable del desfase */
+.ProseMirror [data-type="taskItem"] p {
+  margin: 0 !important;
+}
+
+/* ── Tarea completada: tachado + atenuado ─────────────────────── */
+.ProseMirror [data-type="taskItem"][data-checked="true"] > div {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-text-secondary);
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+.ProseMirror [data-type="taskItem"][data-checked="false"] > div {
+  text-decoration: none;
+  opacity: 1;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────── */
+@keyframes task-checkbox-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes task-checkmark-draw {
+  from { height: 0; opacity: 0; }
+  to   { height: 0.52rem; opacity: 1; }
+}
+
+/* Celebration burst text animation */
+.task-list-burst {
+  animation: task-burst-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes task-burst-in {
+  from { opacity: 0; transform: scale(0.7) translateY(4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HU-018: Enhanced Code Block Styles
+   ══════════════════════════════════════════════════════════════════ */
 .ProseMirror .code-block-wrapper {
   margin: 1.5rem 0;
 }
@@ -540,97 +662,184 @@ button:active:not(:disabled) {
 
 /* Nota: Variables de color surface-secondary ahora están definidas arriba en :root y .dark */
 
-/* HU-019: Table Block Styles */
-.ProseMirror .table-block-wrapper {
-  margin: 1.5rem 0;
+/* HU-019: Table Block — Professional Redesign */
+
+/* ── Wrapper ─────────────────────────────────────────────────────────────── */
+.ProseMirror .table-block-wrapper-pro {
+  margin: 1.25rem 0;
+  position: relative;
 }
 
-.ProseMirror table {
+/* ── Table core ─────────────────────────────────────────────────────────── */
+.ProseMirror .table-container-pro table,
+.ProseMirror .table-nodecontent-pro table {
   border-collapse: collapse;
   width: 100%;
   margin: 0;
-  overflow: hidden;
+  font-size: 0.875rem;
   background-color: var(--color-background);
+  table-layout: auto;
 }
 
-.ProseMirror th,
-.ProseMirror td {
+/* ── Cells ──────────────────────────────────────────────────────────────── */
+.ProseMirror .table-container-pro th,
+.ProseMirror .table-nodecontent-pro th,
+.ProseMirror .table-container-pro td,
+.ProseMirror .table-nodecontent-pro td {
   border: 1px solid var(--color-border);
-  padding: 0.75rem 1rem;
+  padding: 0.6rem 0.85rem;
   text-align: left;
   vertical-align: top;
   position: relative;
-  min-width: 100px;
+  min-width: 120px;
+  transition: background-color 0.1s ease;
 }
 
-.ProseMirror th {
-  background-color: var(--color-surface);
+/* ── Header cells ───────────────────────────────────────────────────────── */
+.ProseMirror .table-container-pro th,
+.ProseMirror .table-nodecontent-pro th {
+  background-color: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
   font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
   color: var(--color-text-primary);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-border));
+  user-select: none;
 }
 
-.ProseMirror td {
-  color: var(--color-text-primary);
+/* First header cell — no left border to look flush */
+.ProseMirror .table-nodecontent-pro tr:first-child th:first-child,
+.ProseMirror .table-container-pro tr:first-child th:first-child {
+  border-top-left-radius: 0.625rem;
+}
+.ProseMirror .table-nodecontent-pro tr:first-child th:last-child,
+.ProseMirror .table-container-pro tr:first-child th:last-child {
+  border-top-right-radius: 0.625rem;
 }
 
-/* Zebra striping */
-.ProseMirror .zebra-striping tbody tr:nth-child(even) td {
+/* ── Body cells ─────────────────────────────────────────────────────────── */
+.ProseMirror .table-container-pro td,
+.ProseMirror .table-nodecontent-pro td {
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+/* ── Hover: resalta fila completa ───────────────────────────────────────── */
+.ProseMirror .table-nodecontent-pro tbody tr:hover td {
+  background-color: color-mix(in srgb, var(--color-accent) 5%, var(--color-background));
+}
+.ProseMirror .table-nodecontent-pro tbody tr:hover td:first-child {
+  border-left-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+}
+
+/* Hover individual cell when selected */
+.ProseMirror .table-container-pro td:focus-within,
+.ProseMirror .table-nodecontent-pro td:focus-within {
+  background-color: color-mix(in srgb, var(--color-accent) 6%, var(--color-background));
+  outline: none;
+}
+
+/* ── Zebra striping ─────────────────────────────────────────────────────── */
+.ProseMirror .table-container-pro.zebra-striping tbody tr:nth-child(even) td,
+.ProseMirror .zebra-striping .table-nodecontent-pro tbody tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--color-surface) 45%, var(--color-background));
+}
+.ProseMirror .table-container-pro.zebra-striping tbody tr:nth-child(even) td:hover,
+.ProseMirror .zebra-striping .table-nodecontent-pro tbody tr:nth-child(even) td:hover {
   background-color: var(--color-surface);
 }
 
-/* Cell selection */
+/* ── Selected cell (ProseMirror built-in) ───────────────────────────────── */
 .ProseMirror .selectedCell {
-  background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
-  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 14%, transparent) !important;
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
 }
 
-/* Column resize handle */
+/* ── Column resize handle ───────────────────────────────────────────────── */
 .ProseMirror .column-resize-handle {
   position: absolute;
   right: -2px;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 3px;
   background-color: var(--color-accent);
   cursor: col-resize;
   opacity: 0;
-  transition: opacity 0.2s;
+  border-radius: 9999px;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+.ProseMirror .table-container-pro th:hover .column-resize-handle,
+.ProseMirror .table-nodecontent-pro th:hover .column-resize-handle {
+  opacity: 0.7;
 }
 
-.ProseMirror th:hover .column-resize-handle {
-  opacity: 1;
+/* ── Last row bottom corners ────────────────────────────────────────────── */
+.ProseMirror .table-nodecontent-pro tr:last-child td:first-child,
+.ProseMirror .table-container-pro tr:last-child td:first-child {
+  border-bottom-left-radius: 0.625rem;
+}
+.ProseMirror .table-nodecontent-pro tr:last-child td:last-child,
+.ProseMirror .table-container-pro tr:last-child td:last-child {
+  border-bottom-right-radius: 0.625rem;
 }
 
-/* Table cell hover effect */
-.ProseMirror td:hover {
-  background-color: color-mix(in srgb, var(--color-surface) 50%, var(--color-background));
+/* ── Content inside cells ───────────────────────────────────────────────── */
+.ProseMirror .table-container-pro td p,
+.ProseMirror .table-nodecontent-pro td p,
+.ProseMirror .table-container-pro th p,
+.ProseMirror .table-nodecontent-pro th p {
+  margin: 0;
+  line-height: 1.5;
 }
 
-/* Empty cell placeholder */
-.ProseMirror td:empty::before,
-.ProseMirror th:empty::before {
-  content: ' ';
-  display: inline-block;
-}
-
-/* Table controls */
-.ProseMirror .table-controls {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-/* Responsive table */
+/* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .ProseMirror table {
-    font-size: 14px;
+  .ProseMirror .table-container-pro table,
+  .ProseMirror .table-nodecontent-pro table {
+    font-size: 0.8rem;
   }
-
-  .ProseMirror th,
-  .ProseMirror td {
-    padding: 0.5rem;
+  .ProseMirror .table-container-pro th,
+  .ProseMirror .table-nodecontent-pro th,
+  .ProseMirror .table-container-pro td,
+  .ProseMirror .table-nodecontent-pro td {
+    padding: 0.45rem 0.6rem;
     min-width: 80px;
   }
+}
+
+/* ── Toolbar focus polish ────────────────────────────────────────────────── */
+.table-toolbar-pro button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* ── Header cell: sortable cursor hint ──────────────────────────────────── */
+.ProseMirror .table-nodecontent-pro th:not(:empty) {
+  cursor: default;
+}
+
+/* ── Cell cursor while editing ──────────────────────────────────────────── */
+.ProseMirror .table-nodecontent-pro td {
+  cursor: text;
+}
+
+/* ── Edge insert indicators animation ──────────────────────────────────── */
+.ProseMirror .table-container-pro [style*="position: absolute"][style*="height: 2px"],
+.ProseMirror .table-container-pro [style*="position: absolute"][style*="width: 2px"] {
+  animation: insertIndicatorFadeIn 0.12s ease;
+}
+
+@keyframes insertIndicatorFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Zebra striping — override hover ────────────────────────────────────── */
+.ProseMirror .table-container-pro.zebra-striping .table-nodecontent-pro tbody tr:nth-child(even):hover td,
+.ProseMirror .zebra-striping .table-nodecontent-pro tbody tr:nth-child(even):hover td {
+  background-color: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
 }
 
 /* HU-020: Toggle/Accordion Block Styles */
@@ -934,6 +1143,7 @@ textarea {
 *:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+  border-radius: 4px;
   transition: outline 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -941,4 +1151,31 @@ textarea {
   *:focus-visible {
     transition: none;
   }
+}
+
+/* Text selection with accent color */
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  color: var(--color-text-primary);
+}
+
+/* Active block highlight in editor */
+.ProseMirror > *.is-active-block {
+  background-color: color-mix(in srgb, var(--color-accent) 4%, transparent);
+  border-radius: 4px;
+}
+
+/* Smooth scroll for the page */
+.h-full {
+  scroll-behavior: smooth;
+}
+
+/* Auto-save pulse dot animation */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
 }

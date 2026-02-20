@@ -63,7 +63,8 @@ export function Sidebar() {
   const archivedProjects = getArchivedProjects()
 
   // HU-067 & HU-073: Git integration
-  const { isRepo, totalChanges, hasUncommittedChanges } = useGit({ autoRefresh: true })
+  const { isRepo, totalChanges, hasUncommittedChanges, status } = useGit({ autoRefresh: true })
+  const currentBranch = status?.branch || 'main'
 
   // Drag and drop sensors
   const sensors = useSensors(
@@ -117,14 +118,29 @@ export function Sidebar() {
           duration: getAnimationDuration(animationDuration.normal) / 1000,
           ease: [0.4, 0, 0.2, 1]
         }}
-        className={`h-screen bg-surface/98 backdrop-blur-md border-r border-border flex flex-col shadow-2xl ${
-          isMobile ? 'fixed left-0 top-0 z-50 max-w-[320px]' : 'relative bg-surface'
+        className={`h-full bg-surface/98 backdrop-blur-md border-r border-border flex flex-col shadow-2xl ${
+          isMobile ? 'fixed left-0 top-0 z-50 max-w-[320px] h-screen' : 'relative bg-surface'
         }`}
       >
       {/* Header */}
-      <div className="p-4 border-b border-border flex items-center justify-between">
-        {!isCollapsed && <h1 className="text-xl font-bold text-text-primary">{t('app.name')}</h1>}
-        <div className="flex items-center gap-2">
+      <div className="px-3 py-2 border-b border-border flex items-center justify-between min-h-[44px]">
+        {/* Brand / Logo area — shown when expanded */}
+        {!isCollapsed && (
+          <div className="flex items-center gap-2 px-1">
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-sm flex-shrink-0">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="1" width="11" height="14" rx="2" fill="white" fillOpacity="0.9" />
+                <rect x="4" y="4" width="7" height="1.5" rx="0.75" fill="currentColor" className="text-accent" fillOpacity="0.7" />
+                <rect x="4" y="7.5" width="5" height="1.5" rx="0.75" fill="currentColor" className="text-accent" fillOpacity="0.5" />
+                <rect x="0.5" y="4" width="2" height="8" rx="1" fill="white" fillOpacity="0.6" />
+              </svg>
+            </div>
+            <span className="text-sm font-semibold text-text-primary">BlocNotas</span>
+            <span className="text-xs px-1.5 py-0.5 rounded bg-accent/10 text-accent font-medium">2</span>
+          </div>
+        )}
+
+        <div className="flex items-center gap-1 ml-auto">
           {/* HU-034: Mobile close button */}
           {isMobile && (
             <Button
@@ -143,8 +159,9 @@ export function Sidebar() {
               size="icon"
               onClick={() => setIsCollapsed(!isCollapsed)}
               title={isCollapsed ? t('sidebar.expand') : t('sidebar.collapse')}
+              className="opacity-60 hover:opacity-100 transition-opacity"
             >
-              {isCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+              {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </Button>
           )}
         </div>
@@ -152,18 +169,19 @@ export function Sidebar() {
 
       {/* Search Button */}
       {!isCollapsed && (
-        <div className="p-4">
-          <Button
-            variant="outline"
-            className="w-full justify-start gap-2"
+        <div className="px-3 py-2">
+          <button
             onClick={() => setSidebarSearchOpen(true)}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-accent/8 hover:bg-accent/15 border border-accent/20 hover:border-accent/40 text-sm text-text-secondary transition-all group"
           >
-            <Search className="w-4 h-4" />
-            <span className="text-text-secondary">{t('sidebar.search')}</span>
-            <kbd className="ml-auto px-2 py-1 text-xs bg-background border border-border rounded">
+            <Search className="w-3.5 h-3.5 text-accent group-hover:text-accent" />
+            <span className="flex-1 text-left text-text-secondary group-hover:text-text-primary transition-colors">
+              {t('sidebar.search')}
+            </span>
+            <kbd className="px-1.5 py-0.5 text-[10px] bg-background/80 border border-border rounded font-mono opacity-70">
               {navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl+K'}
             </kbd>
-          </Button>
+          </button>
         </div>
       )}
 
@@ -309,25 +327,29 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t border-border space-y-2">
+      <div className="p-3 border-t border-border space-y-1">
         {!isCollapsed ? (
           <>
             {/* HU-067: Git toggle button - only show if Git repo */}
             {isRepo && (
               <button
                 onClick={toggleGitPanel}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors relative ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all relative group ${
                   gitPanelOpen
-                    ? 'bg-accent/10 text-accent'
-                    : 'text-text-primary hover:bg-accent/5'
+                    ? 'bg-accent/12 text-accent'
+                    : 'text-text-secondary hover:bg-accent/8 hover:text-text-primary'
                 }`}
               >
-                <GitBranch className="w-5 h-5" />
-                <span>Git</span>
+                <GitBranch className="w-4 h-4 flex-shrink-0" />
+                <span className="flex-1 text-left">Git</span>
+                {/* Branch name badge */}
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-border text-text-secondary font-mono truncate max-w-[70px]">
+                  {currentBranch}
+                </span>
                 {hasUncommittedChanges && (
-                  <span className="ml-auto flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-                    <span className="text-xs px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-400">
+                  <span className="flex items-center gap-1 ml-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+                    <span className="text-[10px] px-1 py-0.5 rounded bg-orange-500/20 text-orange-600 dark:text-orange-400 font-medium">
                       {totalChanges}
                     </span>
                   </span>
@@ -335,7 +357,7 @@ export function Sidebar() {
               </button>
             )}
             <NavItem
-              icon={<Settings className="w-5 h-5" />}
+              icon={<Settings className="w-4 h-4" />}
               label={t('sidebar.settings')}
               collapsed={isCollapsed}
               onClick={() => setShowSettingsModal(true)}
@@ -347,19 +369,19 @@ export function Sidebar() {
             {isRepo && (
               <button
                 onClick={toggleGitPanel}
-                title="Git"
-                className={`w-full flex items-center justify-center p-2 rounded-md transition-colors relative ${
-                  gitPanelOpen ? 'bg-accent/10 text-accent' : 'text-text-primary hover:bg-border/50'
+                title={`Git — ${currentBranch}`}
+                className={`relative w-full flex items-center justify-center p-2 rounded-lg transition-all ${
+                  gitPanelOpen ? 'bg-accent/12 text-accent' : 'text-text-secondary hover:bg-accent/8'
                 }`}
               >
-                <GitBranch className="w-5 h-5" />
+                <GitBranch className="w-4 h-4" />
                 {hasUncommittedChanges && (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+                  <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
                 )}
               </button>
             )}
             <Button variant="ghost" size="icon" className="w-full" onClick={() => setShowSettingsModal(true)}>
-              <Settings className="w-5 h-5" />
+              <Settings className="w-4 h-4" />
             </Button>
           </>
         )}
@@ -382,12 +404,15 @@ function NavItem({ icon, label, active = false, collapsed = false, onClick }: Na
     return (
       <button
         onClick={onClick}
-        className={`w-full flex items-center justify-center p-2 rounded-md transition-colors ${
-          active ? 'bg-accent/10 text-accent' : 'text-text-primary hover:bg-border/50'
+        className={`relative w-full flex items-center justify-center p-2 rounded-lg transition-all ${
+          active ? 'bg-accent/15 text-accent shadow-sm' : 'text-text-secondary hover:bg-accent/8 hover:text-text-primary'
         }`}
         title={label}
       >
         {icon}
+        {active && (
+          <span className="absolute left-0 top-1 bottom-1 w-0.5 bg-accent rounded-r-full" />
+        )}
       </button>
     )
   }
@@ -395,13 +420,16 @@ function NavItem({ icon, label, active = false, collapsed = false, onClick }: Na
   return (
     <button
       onClick={onClick}
-      className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+      className={`relative w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all hover:translate-x-0.5 ${
         active
-          ? 'bg-accent/10 text-accent border-l-3 border-accent'
-          : 'text-text-primary hover:bg-accent/5 hover:text-text-primary'
+          ? 'bg-accent/12 text-accent'
+          : 'text-text-secondary hover:bg-accent/6 hover:text-text-primary'
       }`}
     >
-      {icon}
+      {active && (
+        <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-accent rounded-r-full" />
+      )}
+      <span className={active ? 'text-accent' : ''}>{icon}</span>
       <span>{label}</span>
     </button>
   )

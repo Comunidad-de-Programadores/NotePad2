@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { changelog } from '@/data/changelog'
 import type { ChangelogEntry } from '@/data/changelog'
@@ -10,8 +11,10 @@ interface ChangelogProps {
 
 export function Changelog({ maxEntries, showAllButton = false }: ChangelogProps) {
   const { t } = useTranslation()
+  const [showAll, setShowAll] = useState(false)
 
-  const displayedChangelog = maxEntries ? changelog.slice(0, maxEntries) : changelog
+  const displayedChangelog =
+    maxEntries && !showAll ? changelog.slice(0, maxEntries) : changelog
 
   const getVersionBadgeColor = (type: ChangelogEntry['type']) => {
     switch (type) {
@@ -132,10 +135,26 @@ export function Changelog({ maxEntries, showAllButton = false }: ChangelogProps)
         </div>
       ))}
 
-      {/* Show All Button */}
+      {/* Show All / Collapse Button */}
       {showAllButton && changelog.length > (maxEntries || 0) && (
-        <button className="w-full py-2 text-sm text-accent hover:text-accent-hover transition-colors">
-          {t('changelog.showAll')} ({changelog.length} {t('changelog.versions')})
+        <button
+          onClick={() => setShowAll((prev) => !prev)}
+          className="w-full py-2.5 text-sm font-medium rounded-xl transition-colors"
+          style={{
+            color: 'var(--color-accent)',
+            border: '1px solid var(--color-border)',
+            backgroundColor: 'transparent',
+          }}
+          onMouseOver={(e) => {
+            ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--color-surface)'
+          }}
+          onMouseOut={(e) => {
+            ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = 'transparent'
+          }}
+        >
+          {showAll
+            ? t('changelog.collapse', 'Mostrar menos')
+            : `${t('changelog.showAll', 'Ver todo')} (${changelog.length} ${t('changelog.versions', 'versiones')})`}
         </button>
       )}
     </div>

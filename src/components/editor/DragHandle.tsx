@@ -18,19 +18,21 @@ export const DragHandle = forwardRef<HTMLButtonElement, DragHandleProps>(
         type="button"
         className={cn(
           'drag-handle-button',
-          'w-5 h-6',
+          'w-5 h-7',
           'flex items-center justify-center',
-          'rounded',
-          'text-text-secondary hover:text-text-primary',
-          'hover:bg-surface-hover',
+          'rounded-md',
+          'text-text-secondary/50 hover:text-text-primary',
+          'hover:bg-accent/10',
           'cursor-grab active:cursor-grabbing',
           'transition-all duration-150',
+          'hover:scale-110',
           className
         )}
         aria-label="Arrastrar bloque"
+        title="Arrastrar para reordenar"
         {...props}
       >
-        <GripVertical className="w-4 h-4" />
+        <GripVertical className="w-3.5 h-3.5" />
       </button>
     )
   }
