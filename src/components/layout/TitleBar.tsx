@@ -1,11 +1,17 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Square, X, Maximize2 } from 'lucide-react'
+import { useNotesStore } from '@/store/useNotesStore'
 
 export function TitleBar() {
   const { t } = useTranslation()
   const [isMaximized, setIsMaximized] = useState(false)
   const [isElectron, setIsElectron] = useState(false)
+  const [closeHovered, setCloseHovered] = useState(false)
+  const { notes, selectedNoteId, selectedProjectId, projects } = useNotesStore()
+
+  const selectedPage = notes.find((n) => n.id === selectedNoteId)
+  const selectedProject = projects.find((p) => p.id === selectedProjectId)
 
   useEffect(() => {
     // Check if running in Electron
@@ -47,20 +53,49 @@ export function TitleBar() {
   }
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-8 bg-surface border-b border-border select-none">
-      {/* Draggable region - app title */}
+    <div className="w-full z-50 flex items-center justify-between h-8 bg-surface border-b border-border select-none flex-shrink-0">
+      {/* Draggable region - app title + breadcrumb */}
       <div
-        className="flex items-center gap-2 px-3 h-full flex-1"
+        className="flex items-center gap-2 px-3 h-full flex-1 min-w-0"
         style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
       >
-        {/* App icon */}
-        <div className="w-4 h-4 rounded bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center">
-          <span className="text-[10px] font-bold text-white">B</span>
+        {/* App icon — SVG notebook */}
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
+          <defs>
+            <linearGradient id="titlebar-logo-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="var(--color-accent)" />
+              <stop offset="100%" stopColor="var(--color-accent-hover)" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="1" width="11" height="14" rx="2" fill="url(#titlebar-logo-grad)" />
+          <rect x="4" y="4" width="7" height="1.2" rx="0.6" fill="white" fillOpacity="0.9" />
+          <rect x="4" y="7" width="7" height="1.2" rx="0.6" fill="white" fillOpacity="0.7" />
+          <rect x="4" y="10" width="4" height="1.2" rx="0.6" fill="white" fillOpacity="0.5" />
+          <rect x="0.5" y="3" width="2" height="10" rx="1" fill="var(--color-accent-hover)" />
+        </svg>
+
+        {/* Breadcrumb: App name > Project > Page */}
+        <div className="flex items-center gap-1 min-w-0">
+          <span className="text-xs font-medium text-text-secondary flex-shrink-0">
+            {t('app.name', { defaultValue: 'Bloc de Notas 2' })}
+          </span>
+          {selectedProject && (
+            <>
+              <span className="text-text-secondary opacity-40 text-xs flex-shrink-0">›</span>
+              <span className="text-xs text-text-secondary truncate max-w-[120px] flex-shrink-0">
+                {selectedProject.icon} {selectedProject.name}
+              </span>
+            </>
+          )}
+          {selectedPage && (
+            <>
+              <span className="text-text-secondary opacity-40 text-xs flex-shrink-0">›</span>
+              <span className="text-xs text-text-primary font-medium truncate max-w-[160px]">
+                {selectedPage.icon} {selectedPage.title}
+              </span>
+            </>
+          )}
         </div>
-        {/* App name */}
-        <span className="text-xs font-medium text-text-secondary">
-          {t('app.name', { defaultValue: 'Bloc de Notas 2' })}
-        </span>
       </div>
 
       {/* Window controls */}
@@ -96,7 +131,13 @@ export function TitleBar() {
         {/* Close button */}
         <button
           onClick={handleClose}
-          className="w-11 h-full flex items-center justify-center text-text-secondary hover:bg-red-500 hover:text-white transition-colors"
+          onMouseEnter={() => setCloseHovered(true)}
+          onMouseLeave={() => setCloseHovered(false)}
+          className="w-11 h-full flex items-center justify-center transition-colors"
+          style={{
+            backgroundColor: closeHovered ? '#ef4444' : 'transparent',
+            color: closeHovered ? '#ffffff' : 'var(--color-text-secondary)',
+          }}
           title={t('window.close', { defaultValue: 'Cerrar' })}
         >
           <X className="w-4 h-4" />

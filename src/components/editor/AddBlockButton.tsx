@@ -92,17 +92,19 @@ export function AddBlockButton({ blockIndex, editor, className }: AddBlockButton
         onClick={handleClick}
         className={cn(
           'add-block-button',
-          'w-5 h-6',
+          'w-5 h-7',
           'flex items-center justify-center',
-          'rounded',
-          'text-text-secondary hover:text-text-primary',
-          'hover:bg-surface-hover',
+          'rounded-md',
+          'text-text-secondary/50 hover:text-accent',
+          'hover:bg-accent/10',
           'transition-all duration-150',
+          'group',
           className
         )}
         aria-label="Añadir bloque"
+        title="Añadir bloque (clic)"
       >
-        <Plus className="w-4 h-4" />
+        <Plus className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-90" />
       </button>
 
       {/* Portal para el menú */}

@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '../ui/Button';
 import { FolderOpen, HardDrive, Check, ChevronRight, ChevronLeft, FileText } from 'lucide-react';
 import { useWorkspace } from '../../contexts/WorkspaceProvider';
+import { useNotesStore } from '../../store/useNotesStore';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface WizardStep {
@@ -32,6 +33,7 @@ const steps: WizardStep[] = [
 export const WorkspaceSetupWizard: React.FC = () => {
   const { isInitialized, fileSystemEnabled, initializeWorkspace, selectWorkspaceFolder } =
     useWorkspace();
+  const { addProject, addNote } = useNotesStore();
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
@@ -67,11 +69,31 @@ export const WorkspaceSetupWizard: React.FC = () => {
       const pathToUse = useDefaultPath ? undefined : selectedPath || undefined;
       await initializeWorkspace(pathToUse);
 
-      // HU-105: Create example project if requested
-      // TODO: Implement createExampleProject in the API
-      // if (createExampleProject && window.electronAPI?.fileSystem?.createExampleProject) {
-      //   await window.electronAPI.fileSystem.createExampleProject();
-      // }
+      // HU-105: Create example project using Zustand store (no Electron API needed)
+      if (createExampleProject) {
+        const projectId = addProject({
+          name: 'Proyecto de Ejemplo',
+          icon: '📝',
+          color: '#0066ff',
+          description: 'Un proyecto de ejemplo para explorar Bloc de Notas 2',
+        });
+        addNote({
+          title: 'Bienvenido a Bloc de Notas 2',
+          content: '<h1>¡Bienvenido!</h1><p>Esta es tu primera nota. Puedes editar el título y el contenido usando el editor enriquecido.</p><p>Prueba el menú slash (<strong>/</strong>) para insertar bloques como encabezados, listas, código y más.</p>',
+          icon: '👋',
+          projectId,
+          parentId: null,
+          tags: [],
+          isFavorite: false,
+          isPinned: false,
+          isArchived: false,
+          order: 0,
+          customProperties: [],
+          wordCount: 0,
+          characterCount: 0,
+          comments: [],
+        });
+      }
     } finally {
       setIsLoading(false);
     }

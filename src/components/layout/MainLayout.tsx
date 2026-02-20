@@ -1,7 +1,6 @@
 import { useEffect, lazy, Suspense } from 'react'
 import { Sidebar } from './Sidebar'
 import { SidebarSearchModal } from './SidebarSearchModal'
-import { Header } from './Header'
 import { TitleBar } from './TitleBar'
 import { CreateProjectModal } from '@/components/projects/CreateProjectModal'
 import { EditProjectModal } from '@/components/projects/EditProjectModal'
@@ -128,12 +127,8 @@ export function MainLayout({ children }: MainLayoutProps) {
         {/* Sidebar - hidden in focus mode */}
         {!focusModeEnabled && <Sidebar />}
 
-        {/* Modern Header Bar */}
-        <Header />
-
         <main className={`relative flex-1 overflow-y-auto ${focusModeEnabled ? 'focus-mode' : ''}`}>
-          {/* Main content with padding for header (when visible) and mobile nav */}
-          <div className={`${focusModeEnabled ? 'pt-0' : 'pt-16'} pb-20 md:pb-0`}>
+          <div className="pb-20 md:pb-0">
             {children}
           </div>
         </main>
